@@ -974,14 +974,29 @@ async function bootEntity() {
   const main = document.getElementById('entity-main');
   const id = new URLSearchParams(location.search).get('id');
   if (!id) { main.innerHTML = '<p class="notice">網址缺少 id 參數。</p>'; return; }
-  main.innerHTML = '<p class="notice">正在載入收錄的事物（資料較大，請稍候）…</p>';
-  let g;
-  try { g = await Store.graph(); }
-  catch (err) { main.innerHTML = `<p class="notice">載入失敗：${App.esc(err.message)}</p>`; return; }
+  main.innerHTML = '<p class="notice">正在載入事物詳情…</p>';
+  let idxList, edges, attrsMap;
+  try {
+    const mBk = id.match(/SHJ-(\d{2})-/);
+    const bk = mBk ? mBk[1] : 'misc';
+    [idxList, edges, attrsMap] = await Promise.all([
+      Store.graphIndex(), Store.graphEdges(), Store.graphShard(bk).catch(() => null),
+    ]);
+  } catch (err) { main.innerHTML = `<p class="notice">載入失敗：${App.esc(err.message)}</p>`; return; }
 
-  const byId = Object.fromEntries(g.nodes.map(n => [n.id, n]));
-  const n = byId[id];
-  if (!n) { main.innerHTML = '<p class="notice">找不到這個事物，它可能已被更名或合併。</p>'; return; }
+  const byId = Object.fromEntries(idxList.map(n => [n.id, n]));
+  const baseNode = byId[id];
+  if (!baseNode) { main.innerHTML = '<p class="notice">找不到這個事物，它可能已被更名或合併。</p>'; return; }
+  // 若所在卷與 ID 不一致（跨卷歸併節點），依 first_entry 再取對應分片
+  let attrs = attrsMap && attrsMap[id];
+  if (!attrs) {
+    const mEntryBk = String(baseNode.entry || '').match(/SHJ-(\d{2})-/);
+    if (mEntryBk) {
+      try { const sh = await Store.graphShard(mEntryBk[1]); attrs = sh[id]; } catch {}
+    }
+  }
+  const n = { ...baseNode, attrs: attrs || [] };
+  const g = { nodes: idxList, edges };
 
   function entrySource(entryId) {
     const parts = entryId.split('-');

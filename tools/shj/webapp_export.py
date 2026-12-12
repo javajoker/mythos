@@ -50,7 +50,9 @@ def write_dataset(name: str, payload, indent=None):
     """Write both <name>.json and matching <name>.js offline wrapper for file:// mode."""
     txt = json.dumps(payload, ensure_ascii=False, indent=indent,
                      separators=None if indent else (",", ":"))
-    (DATA / f"{name}.json").write_text(txt, encoding="utf-8")
+    jp = DATA / f"{name}.json"
+    jp.parent.mkdir(parents=True, exist_ok=True)
+    jp.write_text(txt, encoding="utf-8")
     js = f"window.SHJ_DATA=window.SHJ_DATA||{{}};window.SHJ_DATA[{json.dumps(name)}]={txt};\n"
     (DATA / f"{name}.js").write_text(js, encoding="utf-8")
 
@@ -147,6 +149,25 @@ def main():
         } for e in edges],
     }
     write_dataset("graph", graph)
+    write_dataset("graph-edges", graph["edges"])
+
+    # Per-book attribute shards for fast on-demand loading in entity.html & kg.html
+    shards = defaultdict(dict)
+    for gn in graph["nodes"]:
+        m_bk = re.search(r"SHJ-(\d{2})-", str(gn.get("entry") or gn["id"]))
+        bk = m_bk.group(1) if m_bk else "misc"
+        shards[bk][gn["id"]] = gn["attrs"]
+    shard_dir = DATA / "graph-shards"
+    shard_dir.mkdir(parents=True, exist_ok=True)
+    expected_shard_files = set()
+    for bk, mapping in sorted(shards.items()):
+        sname = f"graph-shards/book-{bk}"
+        write_dataset(sname, mapping)
+        expected_shard_files.add(f"book-{bk}.json")
+        expected_shard_files.add(f"book-{bk}.js")
+    for old in list(shard_dir.iterdir()):
+        if old.is_file() and old.name not in expected_shard_files:
+            old.unlink()
 
     # Lightweight index for fast entities.html search & filtering
     graph_index = []
@@ -192,7 +213,7 @@ def main():
     write_dataset("graph-index", graph_index)
     manifest["graph"] = {
         "nodes": len(nodes), "edges": len(edges), "attributes": len(attrs),
-        "index": len(graph_index), "sha": sha(KG / "nodes.jsonl"),
+        "index": len(graph_index), "shards": len(shards), "sha": sha(KG / "nodes.jsonl"),
     }
 
     # ---- 2. entries.json ----

@@ -33,12 +33,13 @@ const KG_LAYER_NAMES = { textual: '原文所述', interpretive: '研究推斷' }
 
 async function bootKg() {
   const main = document.getElementById('kg-main');
-  main.innerHTML = '<p class="notice">正在載入關係圖譜（資料較大，請稍候）…</p>';
-  let g;
-  try { g = await Store.graph(); }
-  catch (err) { main.innerHTML = `<p class="notice">載入失敗：${App.esc(err.message)}</p>`; return; }
+  main.innerHTML = '<p class="notice">正在載入關係圖譜索引…</p>';
+  let nodes, edges;
+  try {
+    [nodes, edges] = await Promise.all([Store.graphIndex(), Store.graphEdges()]);
+  } catch (err) { main.innerHTML = `<p class="notice">載入失敗：${App.esc(err.message)}</p>`; return; }
 
-  const nodes = g.nodes;
+  const g = { nodes, edges };
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
 
   /* 出邊／入邊索引與度數（關係多的排前面，方便挑有意思的看） */
@@ -94,10 +95,7 @@ async function bootKg() {
     };
   }
   function readingOf(n) {
-    const a = n.attrs.find(x => x.predicate === 'era.candidate');
-    if (!a) return '';
-    const v = a.value;
-    return typeof v === 'string' ? v : (v.name || '');
+    return n.reading || '';
   }
   function relName(t) { return KG_REL_NAMES[t] || t; }
   function layerBadge(layer) {
@@ -315,7 +313,7 @@ async function bootKg() {
     return `<div class="kg-viz-wrap">${parts.join('')}${extra}</div>`;
   }
 
-  function renderEntity(id) {
+  async function renderEntity(id) {
     const n = byId[id];
     if (!n) {
       body.innerHTML = `<p class="notice">找不到這個事物，它可能已被更名或合併。</p>`;
@@ -323,10 +321,8 @@ async function bootKg() {
     }
     const src = entrySource(n.entry);
     const out = outEdges[id] || [], inc = inEdges[id] || [];
-
-    const coordAttr = n.attrs.find(a => a.predicate === 'spatial.coordinates' && a.value && a.value.lon != null);
-    const mapHref = coordAttr
-      ? `index.html?lon=${coordAttr.value.lon}&lat=${coordAttr.value.lat}&z=6`
+    const mapHref = n.coords
+      ? `index.html?lon=${n.coords[0]}&lat=${n.coords[1]}&z=6`
       : (n.entry ? `index.html?entry=${encodeURIComponent(n.entry)}` : '');
 
     let h = `<p><a href="kg.html" class="kg-back">← 返回關係圖譜總覽</a></p>
@@ -344,19 +340,28 @@ async function bootKg() {
     h += radialGraphHtml(n, out, inc);
     h += relGroupHtml('它指向別的事物', out, true);
     h += relGroupHtml('別的事物指向它', inc, false);
+    h += `<div id="kg-attrs-slot"><p class="muted">正在載入詳細屬性…</p></div>`;
+    body.innerHTML = h;
 
-    /* 屬性按 predicate 分組 */
+    // 按需載入該卷分片（約 80–450 KB，替代整包 4.6 MB graph.json）
+    const mBk = String(n.entry || n.id).match(/SHJ-(\d{2})-/);
+    const bk = mBk ? mBk[1] : 'misc';
+    let attrs = [];
+    try {
+      const shard = await Store.graphShard(bk);
+      attrs = shard[id] || [];
+    } catch {}
+    const slot = document.getElementById('kg-attrs-slot');
+    if (!slot) return;
     const byPred = {};
-    n.attrs.forEach(a => { (byPred[a.predicate] = byPred[a.predicate] || []).push(a); });
+    attrs.forEach(a => { (byPred[a.predicate] = byPred[a.predicate] || []).push(a); });
     const preds = Object.keys(byPred).sort((a, b) => byPred[b].length - byPred[a].length);
-    h += `<h2 class="sub-head">屬性（共 ${n.attrs.length} 項，按類別分組）</h2>` +
+    slot.innerHTML = `<h2 class="sub-head">屬性（共 ${attrs.length} 項，按類別分組）</h2>` +
       (preds.length ? preds.map(p => `
         <div class="kg-rel-group"><h4>${App.esc(App.PREDICATE_NAMES[p] || p)}（${byPred[p].length}）</h4>` +
         (p === 'era.candidate' ? eraCandidateGroupHtml(byPred[p]) : byPred[p].map(attrCardHtml).join('')) +
         '</div>').join('')
       : '<p class="muted">（沒有屬性記錄）</p>');
-
-    body.innerHTML = h;
   }
 
   /* ── 路由與跳轉 ────────────────────────── */

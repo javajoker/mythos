@@ -27,11 +27,15 @@ def sha256(path):
         return hashlib.sha256(f.read()).hexdigest()
 
 
-# 1. data/*.json 與 file:// 回退 .js 同步核對
+# 1. data/*.json 與 file:// 回退 .js 同步核對（含分片）
 DATASETS = [
-    "entries", "graph", "graph-index", "map-chains", "map-points",
+    "entries", "graph", "graph-index", "graph-edges", "map-chains", "map-points",
     "basemap", "adjudications", "manifest", "timelapse",
 ]
+if os.path.isdir("data/graph-shards"):
+    for fn in sorted(os.listdir("data/graph-shards")):
+        if fn.endswith(".json"):
+            DATASETS.append("graph-shards/" + fn[:-5])
 for name in DATASETS:
     jp = f"data/{name}.json"
     jsp = f"data/{name}.js"

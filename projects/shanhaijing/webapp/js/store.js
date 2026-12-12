@@ -62,6 +62,8 @@ const Store = (() => {
     entries: () => load('entries'),
     graph: () => load('graph'),
     graphIndex: () => load('graph-index'),
+    graphEdges: () => load('graph-edges'),
+    graphShard: (book) => load('graph-shards/book-' + book),
     mapChains: () => load('map-chains'),
     mapPoints: () => load('map-points'),
     basemap: () => load('basemap'),
