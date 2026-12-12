@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <rect width="1700" height="900" fill="#f7f3e8"/>
-<clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath>
 <defs><clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath><pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>
 <text x="60" y="34" font-size="21" font-weight="bold" fill="#333">《海內經》（卷18）地理提及 × 山經復用錨定補丁圖</text>
 <text x="60" y="56" font-size="12" fill="#666">adapt-book18-1 ｜ 復用：西三流沙/黑水、南二赤水、中九江水、北三幽都之山、西一華山冢 ｜ 朝鮮/蒼梧/會稽系借名警示 ｜ 都廣之野雙假說並存 ｜ 全部映射 proposed_pending_review</text>
@@ -21,8 +20,8 @@
 <text x="942" y="328" font-size="10" fill="#7a6540">渤海/黃海</text>
 <ellipse cx="812" cy="104" rx="34" ry="11" fill="#bcd3e0" opacity="0.35"/>
 <text x="788" y="107" font-size="10" fill="#7a6540">貝加爾湖</text>
-<polyline points="786.0,418.0 793.3,407.6 796.8,402.8 802.0,402.8 812.4,402.8 826.2,402.8 843.6,402.8 851.0,392.5 859.7,392.5 870.1,392.5 875.3,392.5 880.2,385.6 885.4,385.6 890.3,385.6 897.2,385.6 903.1,385.6" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
-<polyline points="793.3,502.8 803.7,518.2 814.8,518.2 826.2,518.2 838.2,518.2 851.3,518.2 867.5,518.2 883.8,518.2 900.1,518.2 916.4,518.2 932.6,518.2 949.0,518.2 962.0,518.2 975.0,518.2 991.3,518.2 1007.6,518.2 1023.8,518.2" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
+<polyline points="786.0,418.0 793.2,407.6 796.7,402.8 801.9,402.8 812.2,402.8 826.0,402.8 843.2,402.8 850.5,392.5 859.1,392.5 869.4,392.5 874.6,392.5 879.5,385.6 884.6,385.6 889.5,385.6 896.3,385.6 902.2,385.6" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
+<polyline points="888.2,434.2 899.1,449.6 910.6,449.6 922.5,449.6 935.1,449.6 948.7,449.6 965.7,449.6 982.7,449.6 999.7,449.6 1016.8,449.6 1033.8,449.6 1050.9,449.6 1064.4,449.6 1078.0,449.6 1095.0,449.6 1112.1,449.6 1129.1,449.6" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
 <text x="73" y="381" font-size="9" fill="#7a6540">← 西三體系（埃及—利比亞）：流沙/黑水/青水復用區</text>
 <text x="436" y="507" font-size="9" fill="#7a6540">天毒＝身毒：印度河方向（窗口西緣）</text>
 <text x="641" y="381" font-size="9" fill="#b03a2e">都廣之野 conflict：成都平原說（圖示）vs 兩河—法雍說（窗口外）</text>
@@ -211,7 +210,7 @@
 <text x="1090" y="726" font-size="9.5" fill="#2c7fb8">華山·西一冢 → MTN:SHJ-02-1-020#3（區域指向，low）</text>
 <text x="1090" y="744" font-size="9.5" fill="#8e44ad">肇山 → 華山青水之東（待錨，天梯母題）</text>
 <text x="1090" y="762" font-size="9.5" fill="#8e44ad">青水（法雍方向說） → 西三西南隅（待錨，海內西互證）</text>
-<text x="1090" y="779" font-size="9.5" fill="#2c7fb8">赤水·南二 → 紅河方向（WAT:SHJ-01-2-001#2，炎帝妻族…</text>
+<text x="1090" y="779" font-size="9.5" fill="#2c7fb8">赤水·南二 → 西南向大河（紅河/紅水河待裁——RT-N8；W…</text>
 <text x="1090" y="796" font-size="9.5" fill="#2c7fb8">江水·中九 → 長江上游（WAT:SHJ-05-9-002#1，祝融/共…</text>
 <text x="1090" y="814" font-size="9.5" fill="#e67e22">都廣之野·成都說 → conflict：A 成都平原 vs B 兩河—…</text>
 <text x="1090" y="832" font-size="9.5" fill="#8e44ad">九丘·建木 → 以水絡之＋天梯神樹（新增/待錨，都廣關聯…</text>

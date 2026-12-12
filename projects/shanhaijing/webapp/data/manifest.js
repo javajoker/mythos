@@ -1,16 +1,25 @@
 window.SHJ_DATA=window.SHJ_DATA||{};window.SHJ_DATA["manifest"]={
  "graph": {
-  "nodes": 4336,
-  "edges": 1805,
-  "attributes": 9236,
-  "sha": "78b905306d12d2ac"
+  "nodes": 4348,
+  "edges": 1316,
+  "attributes": 13257,
+  "index": 4348,
+  "sha": "da54d7ec60f01d03"
  },
  "entries": {
   "sections": 869,
   "matched": 869,
-  "working_total": 869
+  "working_total": 869,
+  "with_unresolved": 82
  },
- "maps": 46,
- "adjudications": 18,
- "images": 114
+ "map_data": {
+  "chains": 26,
+  "stations": 448,
+  "points": 402,
+  "points_matched": 402,
+  "palaeo_features": 9
+ },
+ "adjudications": 38,
+ "images": 114,
+ "map_svgs": 46
 };

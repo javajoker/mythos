@@ -3,41 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>山海經現實映射 — 世界地圖</title>
-<link rel="stylesheet" href="css/app.css?v=20261028">
+<title>山海經現實映射 — 寫實世界地圖</title>
+<link rel="stylesheet" href="css/app.css?v=20261212">
 </head>
 <body data-page="index">
 <header class="site-header"></header>
 <main class="full">
   <div id="map">
-    <div class="map-hint" id="map-hint">第一次來？點地圖上的圓點或路線上的站點，看看每一座山、每一條河被對照到了今天的哪裏。（點這裏關閉提示）</div>
-    <div class="layer-panel">
-      <div class="lp-title">地圖上顯示什麼</div>
-      <label><input type="checkbox" data-layer="chains" checked> 《山經》記山路線（五種顏色）</label>
-      <label><input type="checkbox" data-layer="points" checked> 其他各卷提到的地點</label>
-      <label><input type="checkbox" data-layer="modern" checked> 現代地名（對照用）</label>
-      <label><input type="checkbox" data-layer="annotations" checked> 底圖上的地名標註</label>
-      <label><input type="checkbox" data-layer="basemap" checked> 海岸線與地貌</label>
-      <button id="map-reset" style="margin-top:4px">回到初始畫面</button>
+    <div class="map-hint" id="map-hint" role="status">第一次來？點地圖上的路線站點或地點標記，即可檢視 1:1 對應的古今解讀；可用左上角搜尋快速定位。（點此關閉）</div>
+
+    <div class="map-search-wrap" role="search">
+      <input type="search" id="map-search" class="map-search-input" placeholder="搜尋山名、地點、現代地名或條目號…" autocomplete="off" aria-label="在地圖上搜尋山名或地點">
+      <div id="map-search-results" class="map-search-results" hidden></div>
     </div>
-    <div class="map-legend">
-      <div><b>五部《山經》的顏色</b></div>
-      <div><span class="swatch" style="background:#6c3483"></span>西山經（紫）
-           <span class="swatch" style="background:#c0392b"></span>中山經（紅）</div>
-      <div><span class="swatch" style="background:#a07d1e"></span>北山經（金棕）
-           <span class="swatch" style="background:#1e8449"></span>東山經（綠）
-           <span class="swatch" style="background:#2e86c1"></span>南山經（藍）</div>
-      <div style="margin-top:4px"><b>地點標記</b></div>
-      <div><span class="dot" style="background:#2e86c1"></span>位置較有把握
-           <span class="dot" style="background:#b7950b"></span>大致區域
-           <span class="sq"></span>位置待定（紅色虛框）</div>
-      <div>路線上的雙圈是關鍵站點。點站點或地點標記，可以看書中對應的段落。</div>
+
+    <div class="map-mobile-toggles">
+      <button type="button" class="map-chip-btn" data-toggle-panel="layer-panel" aria-expanded="false">圖層</button>
+      <button type="button" class="map-chip-btn" data-toggle-panel="map-legend" aria-expanded="false">圖例</button>
+    </div>
+
+    <div class="layer-panel" id="layer-panel">
+      <div class="lp-title">地圖圖層（寫實底圖 · 1:1 正式映射）</div>
+      <label><input type="checkbox" data-layer="chains" checked> 《山經》26 條正式映射路線（448 站）</label>
+      <label><input type="checkbox" data-layer="points" checked> 海經／大荒經地點（402 處）</label>
+      <label><input type="checkbox" data-layer="palaeo"> 4000–1000 BCE 全新世古環境疊層</label>
+      <label><input type="checkbox" data-layer="gridCmp"> 對比 0.385 理論里程網格（檢視漂移）</label>
+      <label><input type="checkbox" data-layer="modern" checked> 現代城市參照</label>
+      <label><input type="checkbox" data-layer="annotations" checked> 研究核心注記</label>
+      <label><input type="checkbox" data-layer="basemap" checked> 寫實陸地、水系與地形暈渲</label>
+      <div class="lp-actions">
+        <button type="button" id="map-reset">回到全圖</button>
+      </div>
+    </div>
+
+    <div class="map-legend" id="map-legend">
+      <div><b>五部《山經》路線</b>（實線＝正式映射，虛線＝跨區跳接）</div>
+      <div>
+        <span class="swatch" style="background:#6c3483"></span>西山經
+        <span class="swatch" style="background:#c0392b"></span>中山經
+        <span class="swatch" style="background:#a07d1e"></span>北山經
+      </div>
+      <div>
+        <span class="swatch" style="background:#1e8449"></span>東山經
+        <span class="swatch" style="background:#2e86c1"></span>南山經
+      </div>
+      <div style="margin-top:4px"><b>海經／大荒經地點</b></div>
+      <div>
+        <span class="dot" style="background:#1f6fa8"></span>較有把握
+        <span class="dot" style="background:#b78908"></span>大致區域
+        <span class="sq"></span>待錨定
+      </div>
+      <div class="muted" style="font-size:11px;margin-top:2px">放大地圖將自動顯現各站山名；雙圈＝起始／關鍵錨點。</div>
     </div>
   </div>
 </main>
 <footer class="site-footer"></footer>
-<script src="js/store.js?v=20261028"></script>
-<script src="js/map.js?v=20261028"></script>
-<script src="js/app.js?v=20261028"></script>
+<script src="js/store.js?v=20261212"></script>
+<script src="js/map-core.js?v=20261212"></script>
+<script src="js/map.js?v=20261212"></script>
+<script src="js/app.js?v=20261212"></script>
 </body>
 </html>

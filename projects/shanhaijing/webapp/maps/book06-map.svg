@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <rect width="1700" height="900" fill="#f7f3e8"/>
-<clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath>
 <defs><clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath><pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>
 <text x="60" y="34" font-size="21" font-weight="bold" fill="#333">《山海經》卷06·海外南經——適配補丁地圖（book06）</text>
 <text x="60" y="56" font-size="12" fill="#666">區域調查卷：自西南陬至東南陬 · 復用錨定＋區域指向 · 假說A（南弧）與假說B（F-0007吉薩體系）並存 · 4000–1000 BCE</text>
@@ -10,15 +9,15 @@
 <polyline points="440.3,234.0 431.8,290.0 443.8,360.0 464.9,423.0" fill="none" stroke="#b03a5b" stroke-width="2.0"/>
 <text x="451" y="325" font-size="10" fill="#b03a5b">紅海（西三赤水）</text>
 <polyline points="894.5,257.8 903.7,290.0 914.2,312.4 923.4,326.4" fill="none" stroke="#b03a5b" stroke-width="1.8"/>
-<text x="877" y="249" font-size="10" fill="#b03a5b">紅河（南二赤水方向）</text>
+<text x="877" y="249" font-size="10" fill="#b03a5b">紅河（舊赤水候選·已撤存冊）</text>
 <ellipse cx="975" cy="486" rx="49" ry="98" fill="#a9cce3" opacity="0.35"/>
 <text x="951" y="489" font-size="10" fill="#7a6540">南海</text>
 <ellipse cx="799" cy="395" rx="42" ry="84" fill="#a9cce3" opacity="0.35"/>
 <text x="775" y="398" font-size="10" fill="#7a6540">孟加拉灣</text>
 <ellipse cx="92" cy="317" rx="18" ry="22" fill="#e2d9c8" opacity="0.35"/>
 <text x="68" y="320" font-size="10" fill="#7a6540">理查特構造（撒哈拉之眼）</text>
-<polyline points="903.7,264.8 912.2,280.2 921.3,280.2 930.7,280.2 940.6,280.2 951.4,280.2 964.8,280.2 978.2,280.2 991.6,280.2 1005.1,280.2 1018.5,280.2 1031.9,280.2 1042.6,280.2 1053.4,280.2 1066.8,280.2 1080.2,280.2 1093.6,280.2" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
-<polyline points="915.6,273.2 929.0,273.2 942.3,273.2 955.7,273.2 966.4,273.2 977.0,273.2 990.4,273.2 1003.7,273.2 1017.1,273.2 1027.8,273.2 1037.7,273.2 1053.2,273.2 1068.7,273.2" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
+<polyline points="981.8,196.2 990.8,211.6 1000.3,211.6 1010.1,211.6 1020.5,211.6 1031.7,211.6 1045.7,211.6 1059.7,211.6 1073.7,211.6 1087.8,211.6 1101.8,211.6 1115.8,211.6 1127.0,211.6 1138.2,211.6 1152.3,211.6 1166.3,211.6 1180.4,211.6" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
+<polyline points="920.6,287.9 933.8,287.9 947.0,287.9 960.3,287.9 970.9,287.9 981.5,287.9 994.7,287.9 1008.0,287.9 1021.3,287.9 1031.8,287.9 1041.6,287.9 1057.0,287.9 1072.4,287.9" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
 <polyline points="443.9,230.5 438.0,220.1 430.6,207.4 422.3,193.0 413.9,178.6 408.9,178.6 399.9,178.6 391.9,192.3 381.5,192.3 370.3,192.3 364.6,192.3 354.8,192.3 341.3,192.3 332.9,192.3 327.3,192.3 319.4,192.3 310.9,192.3 305.3,192.3 299.2,192.3 293.8,192.3 283.9,192.3 275.8,192.3 273.0,192.3" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
 <text x="842" y="227" font-size="9" fill="#8e44ad">假說A：南山經以南—中南半島—南洋群島族群弧</text>
 <text x="268" y="143" font-size="9" fill="#0e7c66">假說B（F-0007）：復用西三吉薩體系</text>
@@ -33,7 +32,7 @@
 <text x="64" y="356" font-size="10" font-weight="bold" fill="#8e44ad">青水</text>
 <rect x="115" y="305" width="10" height="10" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="3 2"/>
 <text x="127" y="293" font-size="10" font-weight="bold" fill="#8e44ad">壽華之野</text>
-<circle cx="904" cy="290" r="5.5" fill="#0e7c66" stroke="#fff" stroke-width="1.2"/>
+<rect x="899" y="285" width="10" height="10" fill="none" stroke="#0e7c66" stroke-width="2" stroke-dasharray="3 2"/>
 <text x="890" y="272" font-size="10" font-weight="bold" fill="#0e7c66">赤水·三株樹</text>
 <rect x="851" y="355" width="10" height="10" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="3 2"/>
 <text x="864" y="364" font-size="10" font-weight="bold" fill="#8e44ad">結匈國</text>
@@ -77,7 +76,7 @@
 <text x="909" y="589" font-size="9" fill="#34495e">新加坡</text>
 </g>
 <line x1="102" y1="640" x2="102" y2="80" stroke="#d9d2c0" stroke-width="0.6"/>
-<text x="94" y="656" font-size="9" fill="#999">-10°W</text>
+<text x="94" y="656" font-size="9" fill="#999">10°W</text>
 <line x1="173" y1="640" x2="173" y2="80" stroke="#d9d2c0" stroke-width="0.6"/>
 <text x="165" y="656" font-size="9" fill="#999">0°E</text>
 <line x1="243" y1="640" x2="243" y2="80" stroke="#d9d2c0" stroke-width="0.6"/>
@@ -144,35 +143,36 @@
 <line x1="1090" y1="184" x2="1116" y2="184" stroke="#2e6da4" stroke-width="2.5"/>
 <text x="1124" y="188" font-size="11" fill="#444">水系參照：尼羅河（西三河水）</text>
 <line x1="1090" y1="206" x2="1116" y2="206" stroke="#b03a5b" stroke-width="2.5"/>
-<text x="1124" y="210" font-size="11" fill="#444">水系參照：紅海（西三赤水）／紅河（南二赤水）</text>
-<text x="1090" y="236" font-size="10" fill="#666">假說A（本位）：南山經以南調查——中南半島—南洋群島族群弧；赤水復用南二＝紅河方向。</text>
-<text x="1090" y="254" font-size="10" fill="#666">假說B（F-0007）：畢方·青水·壽華復用西三吉薩體系；昆侖虛經 ADJ-002 裁決＝撒哈拉之眼（理查特構造），</text>
-<text x="1090" y="269" font-size="10" fill="#666">已移出吉薩簇。</text>
-<text x="1090" y="288" font-size="10" fill="#666">帝堯/帝嚳/文王葬地＝借名警示；羿殺鑿齒·二八神·祝融＝神話層。</text>
-<text x="1090" y="306" font-size="10" fill="#666">全部映射 proposed_pending_review。</text>
-<text x="1090" y="340.5" font-size="14" font-weight="bold" fill="#333">本卷地點/區域 → 現實候選（審核中）</text>
-<text x="1090" y="362" font-size="11" fill="#0e7c66">畢方鳥 → 復用西三·章莪之山（錫爾特東緣）</text>
-<text x="1090" y="384" font-size="11" fill="#0e7c66">昆侖虛 → ADJ-002＝理查特構造（撒哈拉之眼）主候選；吉薩合併否決</text>
-<text x="1090" y="405" font-size="11" fill="#8e44ad">青水 → 昆侖虛西南隅水（ADJ-002 隨理查特西移）</text>
-<text x="1090" y="426" font-size="11" fill="#8e44ad">壽華之野 → 昆侖虛（理查特）以東原野方向（羿殺鑿齒＝神話層）</text>
-<text x="1090" y="447" font-size="11" fill="#0e7c66">赤水·三株樹 → 復用南二赤水＝紅河方向（共名F-0011）</text>
-<text x="1090" y="468" font-size="11" fill="#8e44ad">結匈國 → 西南陬起點族群（方向性）</text>
-<text x="1090" y="490" font-size="11" fill="#8e44ad">南山 → 待定錨·結匈東南（與西一南山共名）</text>
-<text x="1090" y="511" font-size="11" fill="#8e44ad">比翼鳥 → 新增風物鳥（南山東）</text>
-<text x="1090" y="532" font-size="11" fill="#8e44ad">羽民國 → 羽飾族群（南島方向同域候選）</text>
-<text x="1090" y="553" font-size="11" fill="#8e44ad">二八神 → 司夜神格群（神話層）</text>
-<text x="1090" y="574" font-size="11" fill="#8e44ad">讙頭國 → 漁撈族群（讙朱＝借名警示）</text>
-<text x="1090" y="596" font-size="11" fill="#8e44ad">厭火國 → 火風物族群（火山帶方向候選）</text>
-<text x="1090" y="617" font-size="11" fill="#8e44ad">三苗國 → 赤水東族群（三苗史名借名警示）</text>
-<text x="1090" y="638" font-size="11" fill="#8e44ad">臷國 → 善射族群</text>
-<text x="1090" y="659" font-size="11" fill="#8e44ad">貫匈國 → 胸飾穿孔習俗族群</text>
-<text x="1090" y="681" font-size="11" fill="#8e44ad">交脛國 → 腿部風俗族群</text>
-<text x="1090" y="702" font-size="11" fill="#8e44ad">不死民 → 長壽傳聞族群（黑膚）</text>
-<text x="1090" y="723" font-size="11" fill="#8e44ad">反舌國 → 語俗族群（反/岐/支舌異文）</text>
-<text x="1090" y="744" font-size="11" fill="#8e44ad">三首國 → 多首賦形族群</text>
-<text x="1090" y="765" font-size="11" fill="#8e44ad">周饒國 → 短身冠帶族群（焦僥借名警示）</text>
-<text x="1090" y="787" font-size="11" fill="#8e44ad">長臂國 → 島嶼漁民（東南陬端點）</text>
-<text x="1090" y="808" font-size="11" fill="#8e44ad">狄山·湯山 → 待定錨·葬地借名警示＋范林三百里</text>
+<text x="1124" y="210" font-size="11" fill="#444">水系參照：紅海（西三赤水）／紅河（舊赤水候選·已撤存冊）</text>
+<text x="1090" y="236" font-size="10" fill="#666">假說A（本位）：南山經以南調查——中南半島—南洋群島族群弧；赤水復用南二紅河方向已撤（RT-N8：依名違 </text>
+<text x="1090" y="250" font-size="10" fill="#666">F-0011；南二新讀湘南丹霞紅層水系規模不合本卷大河語境）——改待錨，確指待裁。</text>
+<text x="1090" y="269" font-size="10" fill="#666">假說B（F-0007）：畢方·青水·壽華復用西三吉薩體系；昆侖虛經 ADJ-002 裁決＝撒哈拉之眼（理查特構造），</text>
+<text x="1090" y="284" font-size="10" fill="#666">已移出吉薩簇。</text>
+<text x="1090" y="302" font-size="10" fill="#666">帝堯/帝嚳/文王葬地＝借名警示；羿殺鑿齒·二八神·祝融＝神話層。</text>
+<text x="1090" y="320" font-size="10" fill="#666">全部映射 proposed_pending_review。</text>
+<text x="1090" y="355.0" font-size="14" font-weight="bold" fill="#333">本卷地點/區域 → 現實候選（審核中）</text>
+<text x="1090" y="377" font-size="11" fill="#0e7c66">畢方鳥 → 復用西三·章莪之山（錫爾特東緣）</text>
+<text x="1090" y="398" font-size="11" fill="#0e7c66">昆侖虛 → ADJ-002＝理查特構造（撒哈拉之眼）主候選；吉薩合併否決</text>
+<text x="1090" y="419" font-size="11" fill="#8e44ad">青水 → 昆侖虛西南隅水（ADJ-002 隨理查特西移）</text>
+<text x="1090" y="441" font-size="11" fill="#8e44ad">壽華之野 → 昆侖虛（理查特）以東原野方向（羿殺鑿齒＝神話層）</text>
+<text x="1090" y="462" font-size="11" fill="#0e7c66">赤水·三株樹 → 赤水復用撤銷（RT-N8·南二新讀規模不合）——確指待裁；三株樹依附赤水（點位＝失效…</text>
+<text x="1090" y="483" font-size="11" fill="#8e44ad">結匈國 → 西南陬起點族群（方向性）</text>
+<text x="1090" y="504" font-size="11" fill="#8e44ad">南山 → 待定錨·結匈東南（與西一南山共名）</text>
+<text x="1090" y="525" font-size="11" fill="#8e44ad">比翼鳥 → 新增風物鳥（南山東）</text>
+<text x="1090" y="547" font-size="11" fill="#8e44ad">羽民國 → 羽飾族群（南島方向同域候選）</text>
+<text x="1090" y="568" font-size="11" fill="#8e44ad">二八神 → 司夜神格群（神話層）</text>
+<text x="1090" y="589" font-size="11" fill="#8e44ad">讙頭國 → 漁撈族群（讙朱＝借名警示）</text>
+<text x="1090" y="610" font-size="11" fill="#8e44ad">厭火國 → 火風物族群（火山帶方向候選）</text>
+<text x="1090" y="631" font-size="11" fill="#8e44ad">三苗國 → 赤水東族群（三苗史名借名警示）</text>
+<text x="1090" y="653" font-size="11" fill="#8e44ad">臷國 → 善射族群</text>
+<text x="1090" y="674" font-size="11" fill="#8e44ad">貫匈國 → 胸飾穿孔習俗族群</text>
+<text x="1090" y="695" font-size="11" fill="#8e44ad">交脛國 → 腿部風俗族群</text>
+<text x="1090" y="716" font-size="11" fill="#8e44ad">不死民 → 長壽傳聞族群（黑膚）</text>
+<text x="1090" y="737" font-size="11" fill="#8e44ad">反舌國 → 語俗族群（反/岐/支舌異文）</text>
+<text x="1090" y="759" font-size="11" fill="#8e44ad">三首國 → 多首賦形族群</text>
+<text x="1090" y="780" font-size="11" fill="#8e44ad">周饒國 → 短身冠帶族群（焦僥借名警示）</text>
+<text x="1090" y="801" font-size="11" fill="#8e44ad">長臂國 → 島嶼漁民（東南陬端點）</text>
+<text x="1090" y="822" font-size="11" fill="#8e44ad">狄山·湯山 → 待定錨·葬地借名警示＋范林三百里</text>
 <text x="60" y="686" font-size="11" fill="#666">《海外南經》補丁地圖：自西南陬至東南陬——紫虛方＝待定錨（方向性位置，非精確坐標）；綠點＝復用五臧山經節點；淺灰線＝南二/南三/西三山經鏈參照。</text>
 <text x="60" y="708" font-size="11" fill="#666">雙假說並圖：東部族群弧（假說A）＋西部吉薩復用簇（假說B·F-0007）；葬地/譜系名＝借名警示。生成 2026-10-25；全部映射 proposed_pending_review。</text>
 </svg>

@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <rect width="1700" height="900" fill="#f7f3e8"/>
-<clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath>
 <defs><clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath><pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>
 <text x="60" y="34" font-size="21" font-weight="bold" fill="#333">《山海經》卷11 海內西經 — 適配補丁地圖（book11）</text>
 <text x="60" y="56" font-size="12" fill="#666">海內西南陬以北｜復用西三昆侖水系＋北三鴈門｜借名警示與 conflict 雙假說並存｜全部映射 proposed_pending_review｜2026-10-26</text>
@@ -28,7 +27,7 @@
 <text x="790" y="281" font-size="10" font-weight="bold" fill="#8e44ad">流沙</text>
 <circle cx="758" cy="298" r="5.5" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
 <text x="737" y="309" font-size="10" font-weight="bold" fill="#8e44ad">玉山·西王母</text>
-<circle cx="707" cy="295" r="5.5" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<rect x="702" y="290" width="10" height="10" fill="none" stroke="#8e44ad" stroke-width="2" stroke-dasharray="3 2"/>
 <text x="700" y="284" font-size="10" font-weight="bold" fill="#8e44ad">積石山</text>
 <circle cx="673" cy="295" r="5.5" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
 <text x="663" y="308" font-size="10" font-weight="bold" fill="#8e44ad">章莪·畢方</text>
@@ -98,7 +97,7 @@
 <text x="757" y="309" font-size="9" fill="#34495e">錫瓦</text>
 </g>
 <line x1="160" y1="640" x2="160" y2="80" stroke="#d9d2c0" stroke-width="0.6"/>
-<text x="152" y="656" font-size="9" fill="#999">-10°W</text>
+<text x="152" y="656" font-size="9" fill="#999">10°W</text>
 <line x1="327" y1="640" x2="327" y2="80" stroke="#d9d2c0" stroke-width="0.6"/>
 <text x="319" y="656" font-size="9" fill="#999">0°E</text>
 <line x1="493" y1="640" x2="493" y2="80" stroke="#d9d2c0" stroke-width="0.6"/>
@@ -154,7 +153,7 @@
 <text x="1090" y="380" font-size="9.5" fill="#8e44ad">昆侖之虛 → ADJ-002 主候選＝理查特構造（撒哈拉之眼）…</text>
 <text x="1090" y="398" font-size="9.5" fill="#8e44ad">流沙 → 復用西三＝蓋塔拉東緣沙沼</text>
 <text x="1090" y="415" font-size="9.5" fill="#8e44ad">玉山·西王母 → 復用西三玉山＝錫瓦綠洲</text>
-<text x="1090" y="432" font-size="9.5" fill="#8e44ad">積石山 → 復用西三＝卡蘭西奧古河道</text>
+<text x="1090" y="432" font-size="9.5" fill="#8e44ad">積石山 → F-0017 已裁決（2026-10-27）：「禹所導積石…</text>
 <text x="1090" y="450" font-size="9.5" fill="#8e44ad">章莪·畢方 → 復用西三＝錫爾特盆地東緣</text>
 <text x="1090" y="468" font-size="9.5" fill="#8e44ad">三危·三青鳥 → 復用西三＝哈魯傑火山原</text>
 <text x="1090" y="485" font-size="9.5" fill="#2471a3">赤水 → 復用西三＝紅海</text>

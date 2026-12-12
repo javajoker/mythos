@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <rect width="1700" height="900" fill="#f7f3e8"/>
-<clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath>
 <defs><clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath><pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>
 <text x="60" y="34" font-size="21" font-weight="bold" fill="#333">《海內南經》（卷十）時代假想推理 × 現代映射參照圖</text>
 <text x="60" y="56" font-size="12" fill="#666">adapt-book10-1 ｜ 海內東南陬以西：閩甌沿海—嶺南—湘南—西向輻輳鏈（緬孟—喜馬拉雅東段方向）｜ 18 條目·32 地理提及 ｜ 全部映射 proposed_pending_review</text>
@@ -25,8 +24,8 @@
 <ellipse cx="696" cy="133" rx="41" ry="15" fill="#e2d9c8" opacity="0.35"/>
 <text x="672" y="136" font-size="10" fill="#7a6540">大巴山—巫山</text>
 <polyline points="277.9,448.4 306.4,448.4 342.3,448.4 377.4,448.4 405.9,448.4 443.6,448.4 472.1,448.4 500.5,448.4 533.6,448.4" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
-<polyline points="542.1,321.7 573.1,354.1 606.4,354.1 640.5,354.1 676.7,354.1 715.9,354.1 764.6,354.1 813.6,354.1 862.3,354.1 911.3,354.1 960.0,354.1 1009.0,354.1 1047.9,354.1 1087.2,354.1 1135.9,354.1 1184.9,354.1 1233.6,354.1" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
-<polyline points="727.9,163.7 731.5,167.2 740.8,176.7 747.9,176.7 751.5,180.5 766.7,180.5 775.4,189.1 788.2,202.0 802.8,216.5 814.1,228.0 821.3,235.3 841.8,235.3 850.3,243.9 850.3,253.3 873.6,253.3" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
+<polyline points="826.7,177.3 859.2,209.7 893.8,209.7 929.5,209.7 967.4,209.7 1008.2,209.7 1059.2,209.7 1110.3,209.7 1161.3,209.7 1212.6,209.7 1263.6,209.7 1314.6,209.7 1355.4,209.7 1396.2,209.7 1447.2,209.7 1498.5,209.7 1549.5,209.7" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
+<polyline points="727.9,163.7 731.5,167.2 741.0,176.7 748.2,176.7 751.8,180.2 767.2,180.2 775.9,189.1 789.0,202.0 803.6,216.5 815.1,228.0 822.3,235.3 842.8,235.3 851.5,243.9 851.5,253.0 875.1,253.0" fill="none" stroke="#b7a98c" stroke-width="1.4" opacity="0.85"/>
 <text x="322" y="101" font-size="9" fill="#a04040">甌/閩/桂林/番禺/蒼梧/湘陵/丹陽＝借名警示（後世坐實不作反證）</text>
 <text x="322" y="124" font-size="9" fill="#8e44ad">弱水 conflict：西四同名節點 vs 本卷西南內流（雙假說並存）</text>
 <text x="322" y="148" font-size="9" fill="#8e44ad">匈奴/開題/列人：異文或無此句（錯簡存疑→海內北方向）</text>

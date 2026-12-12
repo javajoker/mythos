@@ -61,6 +61,7 @@ const Store = (() => {
     reviewQueue, reviewSet, reviewClear, reviewExport,
     entries: () => load('entries'),
     graph: () => load('graph'),
+    graphIndex: () => load('graph-index'),
     mapChains: () => load('map-chains'),
     mapPoints: () => load('map-points'),
     basemap: () => load('basemap'),

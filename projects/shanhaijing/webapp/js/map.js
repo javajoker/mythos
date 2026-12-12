@@ -1,379 +1,333 @@
-/* map.js — 自研 SVG 世界視圖（太平洋中心，equirectangular）
- * 投影規則與渲染器同源：顯示經度 = lon < lon_wrap_below(-25) ? lon + 360 : lon。
- * 圖層：basemap（海岸線/地貌塊）→ chains（山經鏈）→ points（框架書點）→ 注記/現代點。
- * 交互：拖拽平移、滾輪/雙指縮放、點選回調、懸停提示。
+/* map.js — 《山海經》寫實世界地圖：五藏山經 26 條正式映射路線（448 站 1:1 對應）＋ 402 框架地點
+ * 依賴 map-core.js 提供 Natural Earth 50m 寫實底圖、4000–1000 BCE 古環境疊層、rAF 平滑縮放與動態比例尺。
+ * 支持：正式映射站位 (1:1) vs 理論里程網格 (0.385) 對照、斷裂跳接虛線、點選高亮環、站內搜尋定位、URL 深鏈。
  */
 const SHJMap = (() => {
-  const NS = 'http://www.w3.org/2000/svg';
-  const W = 1440; // 畫布寬；高依窗口緯度範圍等比
-  const CN_NUM = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10, '十一': 11, '十二': 12 };
-  const CHAIN_BOOK = { '西': '02', '中': '05', '北': '03', '東': '04', '南': '01' };
-
-  function el(tag, attrs) {
-    const e = document.createElementNS(NS, tag);
-    for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
-    return e;
-  }
-
   async function create(container, opts) {
-    const [base, chains, points] = await Promise.all([
+    const [base, chainsData, points] = await Promise.all([
       Store.basemap(), Store.mapChains(), Store.mapPoints(),
     ]);
-    return build(container, base, chains.chains, points, opts || {});
+    return build(container, base, chainsData.chains, points, opts || {});
   }
 
   function build(container, base, chains, points, opts) {
-    const win = base.window; // {lon0,lon1,lat0,lat1}
-    const wrapBelow = base.lon_wrap_below;
-    const H = Math.round(W * (win.lat1 - win.lat0) / (win.lon1 - win.lon0));
-
-    function project(lon, lat) {
-      const d = lon < wrapBelow ? lon + 360 : lon;
-      return [(d - win.lon0) / (win.lon1 - win.lon0) * W,
-              (win.lat1 - lat) / (win.lat1 - win.lat0) * H];
-    }
-
-    container.classList.add('map-wrap');
-    const oldSvg = container.querySelector('svg');
-    if (oldSvg) oldSvg.remove();
-    const oldTip = container.querySelector('.map-tooltip');
-    if (oldTip) oldTip.remove();
-    const oldLoading = container.querySelector('.map-loading');
-    if (oldLoading) oldLoading.remove();
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '山海經現實映射世界地圖（太平洋中心）' });
-    const vp = el('g', { id: 'shj-viewport' });
-    svg.appendChild(vp);
-    const gridOv = el('g', { id: 'shj-grid-overlay', 'pointer-events': 'none' });
-    svg.appendChild(gridOv);  // 屏幕坐標疊加層：經緯網格（不隨 vp 變換，數值隨視圖更新）
+    const eng = SHJMapCore.createEngine(container, base, {
+      ariaLabel: '山海經現實映射世界地圖（26條山經鏈與402處框架地點）',
+    });
+    const { el, project, vp } = eng;
 
     const layers = {
-      basemap: el('g', {}), chains: el('g', {}), points: el('g', {}),
-      annotations: el('g', {}), modern: el('g', {}),
+      basemap: eng.basemapG,
+      palaeo: eng.palaeoG,
+      gridCmp: el('g', { class: 'layer-grid-cmp', style: 'display:none' }),
+      chains: el('g', { class: 'layer-chains' }),
+      points: el('g', { class: 'layer-points' }),
+      modern: el('g', { class: 'layer-modern' }),
+      annotations: el('g', { class: 'layer-annotations' }),
+      highlight: el('g', { class: 'layer-highlight', 'pointer-events': 'none' }),
     };
-    vp.appendChild(layers.basemap);
-    vp.appendChild(layers.annotations);
+    // 預設隱藏古環境疊層，可由圖層面板開啟
+    layers.palaeo.style.display = 'none';
+
+    vp.appendChild(layers.gridCmp);
     vp.appendChild(layers.chains);
     vp.appendChild(layers.points);
     vp.appendChild(layers.modern);
+    vp.appendChild(layers.annotations);
+    vp.appendChild(layers.highlight);
 
-    // ── 底圖 ──
-    for (const item of base.basemap) {
-      if (item[0] === 'line') {
-        const [, pts, color, width, name, labelPos] = item;
-        const d = pts.map((p, i) => {
-          const [x, y] = project(p[0], p[1]);
-          return (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
-        }).join(' ');
-        layers.basemap.appendChild(el('path', {
-          d, fill: 'none', stroke: color, 'stroke-width': width || 1.2, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke',
-        }));
-        if (name && labelPos) {
-          const [x, y] = project(labelPos[0], labelPos[1]);
-          const t = el('text', { x, y, 'font-size': 11, class: 'shj-label' });
-          t.dataset.fs = 11;
-          t.textContent = name;
-          layers.annotations.appendChild(t);
-        }
-      } else if (item[0] === 'blob') {
-        const [, lon, lat, rx, ry, color, name] = item;
-        const [x, y] = project(lon, lat);
-        const sx = rx / (win.lon1 - win.lon0) * W;
-        const sy = ry / (win.lat1 - win.lat0) * H;
-        layers.basemap.appendChild(el('ellipse', {
-          cx: x, cy: y, rx: sx, ry: sy, fill: color, opacity: 0.55, stroke: '#b8ad93', 'stroke-width': 0.6,
-        }));
-        if (name) {
-          const t = el('text', { x, y, 'font-size': 10, 'text-anchor': 'middle', class: 'shj-label' });
-          t.dataset.fs = 10;
-          t.textContent = name;
-          layers.annotations.appendChild(t);
-        }
-      }
-    }
+    const layerState = {
+      basemap: true, palaeo: false, gridCmp: false,
+      chains: true, points: true, modern: true, annotations: true,
+    };
 
-    // ── 底圖注記 ──
-    for (const [text, lon, lat, color] of (base.annotations || [])) {
-      const [x, y] = project(lon, lat);
-      const t = el('text', { x, y, 'font-size': 10.5, fill: color || '#666', class: 'shj-label' });
-      t.dataset.fs = 10.5;
-      t.textContent = text;
-      layers.annotations.appendChild(t);
-    }
+    const hitTargets = [];
+    const entryIndex = new Map(); // entryId -> { lon, lat, sel }
+    const chainIndex = new Map(); // slug -> chain
 
-    // ── 山經鏈 ──
+    // ── 理論里程網格對照層 (0.385 算術展開，用於檢視 F-0008 層累或方位漂移) ──
     for (const c of chains) {
-      const g = el('g', {});
-      const pts = c.points.map(p => project(p.lon, p.lat));
-      const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-      g.appendChild(el('path', {
-        d, fill: 'none', stroke: c.color, 'stroke-width': 2, opacity: 0.85, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke',
+      chainIndex.set(c.slug, c);
+      const gpts = c.points.map(p => project(p.grid_lon, p.grid_lat));
+      const d = gpts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      layers.gridCmp.appendChild(el('path', {
+        d, fill: 'none', stroke: c.color, 'stroke-width': 1.2,
+        'stroke-dasharray': '4,3', opacity: 0.45, 'vector-effect': 'non-scaling-stroke',
       }));
-      c.points.forEach((p, i) => {
-        const [x, y] = pts[i];
-        const dot = el('circle', {
-          cx: x, cy: y, r: 3, fill: '#fff', stroke: c.color, 'stroke-width': 1.6,
-          'pointer-events': 'none', class: 'shj-icon', 'data-base': 3, 'vector-effect': 'non-scaling-stroke',
-        });
-        g.appendChild(dot);
-        if (c.anchor_index === i) { // 錨站：雙圈
-          g.appendChild(el('circle', {
-            cx: x, cy: y, r: 6, fill: 'none', stroke: c.color, 'stroke-width': 1.4, 'pointer-events': 'none',
-            class: 'shj-icon', 'data-base': 6, 'vector-effect': 'non-scaling-stroke',
+      // 畫首尾漂移連線（僅當正式位與網格位距離 > 1°）
+      for (const p of [c.points[0], c.points[c.points.length - 1]]) {
+        if (!p) continue;
+        if (Math.hypot(p.lon - p.grid_lon, p.lat - p.grid_lat) > 1.2) {
+          const [x1, y1] = project(p.grid_lon, p.grid_lat);
+          const [x2, y2] = project(p.lon, p.lat);
+          layers.gridCmp.appendChild(el('line', {
+            x1, y1, x2, y2, stroke: c.color, 'stroke-width': 0.9,
+            'stroke-dasharray': '2,2', opacity: 0.55, 'vector-effect': 'non-scaling-stroke',
           }));
         }
-        // 透明擴大熱區，便於點選
-        const hit = el('circle', {
-          cx: x, cy: y, r: 9, fill: 'rgba(0,0,0,0)',
-          class: 'shj-station shj-icon', 'data-base': 9, 'data-chain': c.label, 'data-name': p.n, 'data-idx': i,
-        });
-        hit.appendChild(el('title', {})).textContent = `${c.label} ${p.n}`;
-        g.appendChild(hit);
-      });
-      if (c.label_pos) {
-        const [x, y] = project(c.label_pos[0], c.label_pos[1]);
-        const t = el('text', { x, y, 'font-size': 12, fill: c.color, class: 'shj-label shj-chain-label' });
-        t.dataset.fs = 12;
-        t.textContent = `${c.label}｜${c.short || ''}`;
-        g.appendChild(t);
       }
-      layers.chains.appendChild(g);
     }
 
-    // ── 框架書點 ──
-    points.forEach((p, idx) => {
-      const [x, y] = project(p.lon, p.lat);
-      const r = (p.size || 3.5) + 0.5;
-      let node;
-      if (p.status === 'pending_anchor') { // 紅虛框
-        node = el('rect', {
-          x: x - r, y: y - r, width: r * 2, height: r * 2,
-          fill: 'rgba(192,57,43,0.12)', stroke: '#c0392b', 'stroke-width': 1.2, 'stroke-dasharray': '3,2', 'vector-effect': 'non-scaling-stroke',
-          class: 'shj-icon-rect', 'data-cx': x, 'data-cy': y, 'data-base': r,
-        });
-      } else {
-        node = el('circle', { cx: x, cy: y, r, fill: p.color, opacity: 0.9, stroke: '#fff', 'stroke-width': 0.8,
-          class: 'shj-icon', 'data-base': r, 'vector-effect': 'non-scaling-stroke' });
-      }
-      node.setAttribute('pointer-events', 'none');
-      layers.points.appendChild(node);
-      const hit = el('circle', {
-        cx: x, cy: y, r: Math.max(r + 4, 9), fill: 'rgba(0,0,0,0)',
-        class: 'shj-point shj-icon', 'data-base': Math.max(r + 4, 9), 'data-idx': idx, 'data-name': p.name,
-      });
-      hit.appendChild(el('title', {})).textContent = p.note || p.name;
-      layers.points.appendChild(hit);
-    });
+    // ── 五藏山經 26 條正式映射路線（1:1 對應 primary_candidate）──
+    const SOURCE_ZH = {
+      recalibrated_fit: '重校擬合站位',
+      semantic_mapping: '正式映射站位',
+      grid_0385: '0.385 網格站位',
+    };
+    for (const c of chains) {
+      const cg = el('g', { 'data-chain': c.slug, 'data-book': c.book });
+      const breakSet = new Set((c.breaks || []).map(Number));
 
-    // ── 現代參照點 ──
+      // 逐段繪製路線：正常段實線，breaks 跨區跳接段虛線（如北次一 #17→#18→#19、北次二 #15→#16）
+      for (let i = 0; i < c.points.length - 1; i++) {
+        const a = c.points[i], b = c.points[i + 1];
+        const [x1, y1] = project(a.lon, a.lat);
+        const [x2, y2] = project(b.lon, b.lat);
+        const isBreak = breakSet.has(a.o);
+        cg.appendChild(el('line', {
+          x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1),
+          stroke: c.color, 'stroke-width': isBreak ? 1.3 : 2.1,
+          'stroke-dasharray': isBreak ? '5,4' : 'none',
+          'stroke-linecap': 'round', opacity: isBreak ? 0.55 : 0.85,
+          'vector-effect': 'non-scaling-stroke',
+        }));
+      }
+
+      // 站點圓點＋高亮錨點＋細部標籤（縮放 LOD 顯現）
+      c.points.forEach((p, i) => {
+        const [x, y] = project(p.lon, p.lat);
+        const isAnchor = c.anchor_index === i;
+        const r = isAnchor ? 4.4 : 2.5;
+        const tipText = `${c.label} #${p.o} ${p.n}` + (p.modern ? ` → ${p.modern}` : '') + `（${SOURCE_ZH[p.coord_source] || ''}）`;
+        cg.appendChild(el('circle', {
+          cx: x, cy: y, r, fill: isAnchor ? '#ffffff' : c.color,
+          stroke: isAnchor ? c.color : '#ffffff', 'stroke-width': isAnchor ? 1.9 : 0.65,
+          'vector-effect': 'non-scaling-stroke', class: 'shj-icon shj-hit',
+          'data-base': r, 'data-tip': tipText, style: 'cursor:pointer',
+        }));
+        if (isAnchor) {
+          cg.appendChild(el('circle', {
+            cx: x, cy: y, r: 2.0, fill: c.color, 'pointer-events': 'none',
+            class: 'shj-icon', 'data-base': 2.0,
+          }));
+        }
+        // 縮放進入精細層級（tier 2）時顯示各站山名
+        const stLbl = el('text', {
+          x: x + 4, y: y - 3.5, 'font-size': 8.5, fill: '#2c2822',
+          class: 'shj-label shj-lod-detail', 'pointer-events': 'none',
+        });
+        stLbl.dataset.fs = 8.5;
+        stLbl.textContent = p.n;
+        cg.appendChild(stLbl);
+
+        const sel = { kind: 'station', chain: c, pt: p, idx: i };
+        hitTargets.push({ x, y, layer: 'chains', sel, priority: isAnchor ? 2 : 1 });
+        if (p.entry && !entryIndex.has(p.entry)) {
+          entryIndex.set(p.entry, { lon: p.lon, lat: p.lat, sel });
+        }
+      });
+
+      // 路線簡稱標籤：取鏈條中點或指定 label_pos（若重校鏈已搬移則取鏈條實際中點，防止標籤漂離）
+      const midPt = c.points[Math.floor(c.points.length / 2)];
+      const [lx, ly] = project(midPt.lon, midPt.lat);
+      const t = el('text', {
+        x: lx, y: ly - 7, 'font-size': 9.8, fill: c.color, 'font-weight': '700',
+        'text-anchor': 'middle', class: 'shj-label shj-chain-tag', 'pointer-events': 'none',
+      });
+      t.dataset.fs = 9.8;
+      t.textContent = c.short || c.label;
+      cg.appendChild(t);
+      layers.chains.appendChild(cg);
+    }
+
+    // ── 402 框架地點（海外／海內／大荒經，100% 綁定同卷 entry）──
+    const PT_FILL = { mapped: '#1f6fa8', zone: '#b78908', pending_anchor: '#ffffff' };
+    for (const pt of points) {
+      const [x, y] = project(pt.lon, pt.lat);
+      const pending = pt.status === 'pending_anchor';
+      const tipText = `${pt.name}` + (pt.modern ? ` → ${pt.modern}` : '') + (pt.book ? `（卷${pt.book}）` : '');
+      if (pending) {
+        layers.points.appendChild(el('rect', {
+          x: x - 2.6, y: y - 2.6, width: 5.2, height: 5.2,
+          fill: '#ffffff', 'fill-opacity': 0.88, stroke: '#c0392b', 'stroke-width': 1.0,
+          'stroke-dasharray': '2,1', 'vector-effect': 'non-scaling-stroke',
+          class: 'shj-icon shj-hit', 'data-base': 5.2, 'data-cx': x, 'data-cy': y,
+          'data-tip': tipText, style: 'cursor:pointer',
+        }));
+      } else {
+        const r = pt.status === 'mapped' ? 3.5 : 2.9;
+        layers.points.appendChild(el('circle', {
+          cx: x, cy: y, r, fill: PT_FILL[pt.status] || pt.color || '#1f6fa8',
+          stroke: '#ffffff', 'stroke-width': 0.8, 'vector-effect': 'non-scaling-stroke',
+          class: 'shj-icon shj-hit', 'data-base': r,
+          'data-tip': tipText, style: 'cursor:pointer',
+        }));
+      }
+      if (pt.label) {
+        const t = el('text', {
+          x: x + 4.5, y: y + 3, 'font-size': 8.5, fill: '#35312b',
+          class: 'shj-label shj-lod-mid', 'pointer-events': 'none',
+        });
+        t.dataset.fs = 8.5;
+        t.textContent = pt.name;
+        layers.points.appendChild(t);
+      } else {
+        const t = el('text', {
+          x: x + 4.5, y: y + 3, 'font-size': 8.0, fill: '#4f4a40',
+          class: 'shj-label shj-lod-detail', 'pointer-events': 'none',
+        });
+        t.dataset.fs = 8.0;
+        t.textContent = pt.name;
+        layers.points.appendChild(t);
+      }
+      const sel = { kind: 'point', pt };
+      hitTargets.push({ x, y, layer: 'points', sel, priority: pending ? 0 : 1 });
+      if (pt.entry && !entryIndex.has(pt.entry)) {
+        entryIndex.set(pt.entry, { lon: pt.lon, lat: pt.lat, sel });
+      }
+    }
+
+    // ── 現代對照城市 ──
     for (const [name, lon, lat] of (base.modern || [])) {
       const [x, y] = project(lon, lat);
-      layers.modern.appendChild(el('circle', { cx: x, cy: y, r: 2.4, fill: '#7f8c8d', stroke: '#fff', 'stroke-width': 0.6, class: 'shj-icon', 'data-base': 2.4, 'vector-effect': 'non-scaling-stroke' }));
-      const t = el('text', { x: x + 4, y: y - 3, 'font-size': 9.5, class: 'shj-label' });
-      t.dataset.fs = 9.5;
+      layers.modern.appendChild(el('circle', {
+        cx: x, cy: y, r: 2.3, fill: '#4e5b66', stroke: '#ffffff', 'stroke-width': 0.7,
+        class: 'shj-icon', 'data-base': 2.3, 'vector-effect': 'non-scaling-stroke',
+      }));
+      const t = el('text', {
+        x: x + 4, y: y - 3, 'font-size': 9.2, fill: '#3b464f',
+        class: 'shj-label shj-modern-lbl', 'pointer-events': 'none',
+      });
+      t.dataset.fs = 9.2;
       t.textContent = name;
       layers.modern.appendChild(t);
     }
 
-    // ── 提示條 ──
-    const tip = document.createElement('div');
-    tip.className = 'map-tooltip';
-    container.appendChild(tip);
-
-    // ── pan / zoom ──
-    let scale = 1, tx = 0, ty = 0;
-    const pointers = new Map();
-    let pinchDist = 0, moved = false;
-
-    const labelEls = [];
-    const iconEls = [];
-    const iconRects = [];
-    // 比例尺（屏幕固定疊加層）
-    const scaleBar = document.createElement('div');
-    scaleBar.className = 'map-scalebar';
-    container.appendChild(scaleBar);
-    const latMid = (win.lat0 + win.lat1) / 2;
-    const kmPerDeg = 111.3 * Math.cos(latMid * Math.PI / 180);
-    function updateScaleBar() {
-      const { s: cssScale } = viewMetrics();
-      const pxPerDeg = cssScale * (W / (win.lon1 - win.lon0)) * scale;
-      const pxPerKm = pxPerDeg / kmPerDeg;
-      const seg = [25, 50, 100, 200, 500, 1000, 2000, 4000].find(k => k * pxPerKm >= 60 && k * pxPerKm <= 220) || 1000;
-      scaleBar.innerHTML = `<div class="bar" style="width:${(seg * pxPerKm).toFixed(0)}px"></div><span>${seg} km</span>`;
-    }
-    function apply() {
-      vp.setAttribute('transform', `translate(${tx},${ty}) scale(${scale})`);
-      for (const t of labelEls) t.style.fontSize = (parseFloat(t.dataset.fs) / scale) + 'px';
-      for (const c of iconEls) c.setAttribute('r', parseFloat(c.dataset.base) / scale);
-      for (const rc of iconRects) {
-        const b = parseFloat(rc.dataset.base) / scale, cx = parseFloat(rc.dataset.cx), cy = parseFloat(rc.dataset.cy);
-        rc.setAttribute('x', cx - b); rc.setAttribute('y', cy - b);
-        rc.setAttribute('width', b * 2); rc.setAttribute('height', b * 2);
-        const d = 3 / scale;  // dash 恆定（3,2 世界單位 → 屏幕恆定）
-        rc.setAttribute('stroke-dasharray', `${d},${(2 / 3 * d).toFixed(2)}`);
-      }
-      updateScaleBar();
-      drawGrid();
-    }
-    // 屏幕疊加網格：經緯線覆蓋視口、邊緣標註隨視圖更新數值
-    function drawGrid() {
-      const { s: cssScale } = viewMetrics();
-      const wx0 = (0 - tx) / scale, wx1 = (W - tx) / scale;
-      const wy0 = (0 - ty) / scale, wy1 = (H - ty) / scale;
-      const dLon0 = wx0 / W * (win.lon1 - win.lon0) + win.lon0;
-      const dLon1 = wx1 / W * (win.lon1 - win.lon0) + win.lon0;
-      const latTop = win.lat1 - wy0 / H * (win.lat1 - win.lat0);
-      const latBot = win.lat1 - wy1 / H * (win.lat1 - win.lat0);
-      const pxPerLon = W / (win.lon1 - win.lon0) * scale * cssScale;
-      const pxPerLat = H / (win.lat1 - win.lat0) * scale * cssScale;
-      const lonStep = [1, 2, 5, 10, 15, 30, 45].find(st => st * pxPerLon >= 70) || 45;
-      const latStep = [1, 2, 5, 10, 15, 30].find(st => st * pxPerLat >= 60) || 30;
-      gridOv.innerHTML = '';
-      for (let d = Math.ceil(dLon0 / lonStep) * lonStep; d <= dLon1; d += lonStep) {
-        const wx = (d - win.lon0) / (win.lon1 - win.lon0) * W;
-        const sx = wx * scale + tx;
-        if (sx < -5 || sx > W + 5) continue;
-        gridOv.appendChild(el('line', { x1: sx, y1: 0, x2: sx, y2: H, stroke: '#c9c2b0', 'stroke-width': 0.8 }));
-        const trueLon = d > 180 ? d - 360 : d;
-        const t = el('text', { x: sx + 3, y: H - 8, 'font-size': 9, fill: '#999' });
-        t.textContent = `${Math.abs(trueLon)}°${trueLon < 0 ? 'W' : 'E'}`;
-        gridOv.appendChild(t);
-      }
-      for (let lat = Math.ceil(latBot / latStep) * latStep; lat <= latTop; lat += latStep) {
-        const wy = (win.lat1 - lat) / (win.lat1 - win.lat0) * H;
-        const sy = wy * scale + ty;
-        if (sy < -5 || sy > H + 5) continue;
-        gridOv.appendChild(el('line', { x1: 0, y1: sy, x2: W, y2: sy, stroke: '#c9c2b0', 'stroke-width': 0.8 }));
-        const t = el('text', { x: 4, y: sy - 3, 'font-size': 9, fill: '#999' });
-        t.textContent = `${Math.abs(lat)}°${lat < 0 ? 'S' : 'N'}`;
-        gridOv.appendChild(t);
-      }
-    }
-    // 延遲收集（渲染完成後一次性抓取）
-    setTimeout(() => {
-      labelEls.push(...vp.querySelectorAll('.shj-label'));
-      iconEls.push(...vp.querySelectorAll('.shj-icon'));
-      iconRects.push(...vp.querySelectorAll('.shj-icon-rect'));
-      updateScaleBar();
-    }, 0);
-    function viewMetrics() {
-      const r = svg.getBoundingClientRect();
-      const s = Math.min(r.width / W, r.height / H);   // meet：等比縮放＋居中留白
-      return { r, s, ox: (r.width - W * s) / 2, oy: (r.height - H * s) / 2 };
-    }
-    function toWorld(cx, cy) {
-      const { r, s, ox, oy } = viewMetrics();
-      return {
-        x: (cx - r.left - ox) / s,
-        y: (cy - r.top - oy) / s,
-      };
-    }
-    function zoomAt(cx, cy, factor) {
-      const p = toWorld(cx, cy);
-      const ns = Math.min(24, Math.max(0.7, scale * factor));
-      const k = ns / scale;
-      tx = p.x - (p.x - tx) * k;
-      ty = p.y - (p.y - ty) * k;
-      scale = ns;
-      apply();
+    // ── 研究注記 ──
+    for (const [text, lon, lat, color] of (base.annotations || [])) {
+      const [x, y] = project(lon, lat);
+      const t = el('text', {
+        x, y, 'font-size': 9.8, fill: color || '#444', 'font-weight': '600',
+        class: 'shj-label shj-annot-lbl', 'pointer-events': 'none',
+      });
+      t.dataset.fs = 9.8;
+      t.textContent = text;
+      layers.annotations.appendChild(t);
     }
 
-    window.addEventListener('resize', updateScaleBar);
+    // ── 選中高亮環 ──
+    function highlightAt(lon, lat) {
+      layers.highlight.innerHTML = '';
+      if (lon === undefined || lat === undefined) return;
+      const [x, y] = project(lon, lat);
+      layers.highlight.appendChild(el('circle', {
+        cx: x, cy: y, r: 9.5, fill: 'rgba(139,38,53,0.14)', stroke: '#8b2635',
+        'stroke-width': 2.0, 'vector-effect': 'non-scaling-stroke',
+        class: 'shj-icon shj-pulse', 'data-base': 9.5,
+      }));
+      layers.highlight.appendChild(el('circle', {
+        cx: x, cy: y, r: 3.5, fill: '#8b2635', stroke: '#ffffff',
+        'stroke-width': 1.1, 'vector-effect': 'non-scaling-stroke',
+        class: 'shj-icon', 'data-base': 3.5,
+      }));
+      eng.collect();
+      eng.applyImmediate();
+    }
 
-    svg.addEventListener('wheel', e => {
-      e.preventDefault();
-      zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18);
-    }, { passive: false });
-
-    svg.addEventListener('pointerdown', e => {
-      svg.setPointerCapture(e.pointerId);
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      moved = false;
-      if (pointers.size === 2) {
-        const [a, b] = [...pointers.values()];
-        pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
-      }
-      svg.classList.add('dragging');
-    });
-    svg.addEventListener('pointermove', e => {
-      // 懸停提示
-      const t = e.target;
-      if (t.classList && (t.classList.contains('shj-point') || t.classList.contains('shj-station'))) {
-        tip.style.display = 'block';
-        tip.textContent = t.querySelector('title') ? t.querySelector('title').textContent : '';
-        const cr = container.getBoundingClientRect();
-        tip.style.left = Math.min(e.clientX - cr.left + 12, cr.width - 240) + 'px';
-        tip.style.top = (e.clientY - cr.top + 14) + 'px';
-      } else {
-        tip.style.display = 'none';
-      }
-      if (!pointers.has(e.pointerId)) return;
-      const prev = pointers.get(e.pointerId);
-      const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-      if (pointers.size === 1) {
-        const r = svg.getBoundingClientRect();
-        tx += dx / r.width * W;
-        ty += dy / r.height * H;
-        apply();
-      } else if (pointers.size === 2) {
-        const [a, b] = [...pointers.values()];
-        const nd = Math.hypot(a.x - b.x, a.y - b.y);
-        if (pinchDist > 0 && nd > 0) {
-          zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, nd / pinchDist);
+    // ── 點選拾取（嚴格尊重圖層開關狀態）──
+    eng.svg.addEventListener('click', e => {
+      if (eng.wasDragged() || !opts.onSelect) return;
+      const { wx, wy, thresh } = eng.clientToLogical(e.clientX, e.clientY, 15);
+      let best = null, bestScore = Infinity;
+      for (const h of hitTargets) {
+        if (!layerState[h.layer]) continue;
+        const d = Math.hypot(h.x - wx, h.y - wy);
+        if (d < thresh) {
+          // 距離優先，極近重疊時錨點／有把握點略優
+          const score = d - h.priority * (thresh * 0.08);
+          if (score < bestScore) { bestScore = score; best = h; }
         }
-        pinchDist = nd;
+      }
+      if (best) {
+        const pt = best.sel.kind === 'station' ? best.sel.pt : best.sel.pt;
+        highlightAt(pt.lon, pt.lat);
+        opts.onSelect(best.sel);
       }
     });
-    function endPointer(e) {
-      pointers.delete(e.pointerId);
-      if (pointers.size === 0) svg.classList.remove('dragging');
-    }
-    svg.addEventListener('pointerup', endPointer);
-    svg.addEventListener('pointercancel', endPointer);
 
-    // 點選（區分拖拽）：就近拾取——在屏幕 14px 閾值內找最近的站點/點位
-    const hitTargets = []; // {x, y, sel}（世界坐標）
+    eng.collect();
+    eng.applyImmediate();
+
+    // ── 搜尋索引（448 山站 + 402 框架地點 + 26 條路線）──
+    const searchItems = [];
     for (const c of chains) {
-      c.points.forEach((p, i) => {
-        const [x, y] = project(p.lon, p.lat);
-        hitTargets.push({
-          x, y,
-          sel: {
-            kind: 'station', chain: c.label,
-            book: CHAIN_BOOK[c.label[0]] || null,
-            sub: CN_NUM[c.label.slice(1)] || null,
-            name: p.n, anchor: c.anchor_index === i,
-          },
+      searchItems.push({ kind: 'chain', label: `${c.label}（${c.points.length} 站）`, sub: c.coord_note, slug: c.slug, q: `${c.label} ${c.short} ${c.slug}`.toLowerCase() });
+      for (const p of c.points) {
+        searchItems.push({
+          kind: 'station', label: `${p.n}（${c.short} #${p.o}）`, sub: p.modern || '',
+          lon: p.lon, lat: p.lat, sel: { kind: 'station', chain: c, pt: p },
+          q: `${p.n} ${p.modern || ''} ${p.entry || ''} ${c.label}`.toLowerCase(),
         });
+      }
+    }
+    for (const pt of points) {
+      searchItems.push({
+        kind: 'point', label: `${pt.name}（卷${pt.book || '?'}）`, sub: pt.modern || pt.note || '',
+        lon: pt.lon, lat: pt.lat, sel: { kind: 'point', pt },
+        q: `${pt.name} ${pt.modern || ''} ${pt.entry || ''} ${pt.note || ''}`.toLowerCase(),
       });
     }
-    points.forEach(p => {
-      const [x, y] = project(p.lon, p.lat);
-      hitTargets.push({ x, y, sel: { kind: 'point', point: p } });
-    });
-    svg.addEventListener('click', e => {
-      if (moved || !opts.onSelect) return;
-      const p = toWorld(e.clientX, e.clientY);
-      const wx = (p.x - tx) / scale, wy = (p.y - ty) / scale;
-      const { s: cssScale } = viewMetrics();
-      const thresh = 14 / cssScale / scale; // 屏幕 14px → 世界單位
-      let best = null, bestD = thresh;
-      for (const h of hitTargets) {
-        const d = Math.hypot(h.x - wx, h.y - wy);
-        if (d < bestD) { bestD = d; best = h; }
-      }
-      if (best) opts.onSelect(best.sel);
-    });
-
-    container.appendChild(svg);
-    apply();
 
     return {
-      svg,
-      setLayer(name, on) { layers[name].style.display = on ? '' : 'none'; },
-      layers: Object.keys(layers),
-      reset() { scale = 1; tx = 0; ty = 0; apply(); },
+      svg: eng.svg,
+      chains,
+      points,
+      search(query, limit) {
+        const q = (query || '').trim().toLowerCase();
+        if (!q) return [];
+        const res = [];
+        for (const it of searchItems) {
+          if (it.q.includes(q)) {
+            res.push(it);
+            if (res.length >= (limit || 12)) break;
+          }
+        }
+        return res;
+      },
+      setLayer(name, on) {
+        layerState[name] = !!on;
+        if (layers[name]) layers[name].style.display = on ? '' : 'none';
+      },
+      focusEntry(entryId, openCard) {
+        const rec = entryIndex.get(entryId);
+        if (!rec) return false;
+        eng.focusOn(rec.lon, rec.lat, 6.5);
+        highlightAt(rec.lon, rec.lat);
+        if (openCard && opts.onSelect) opts.onSelect(rec.sel);
+        return true;
+      },
+      focusChain(slug) {
+        const c = chainIndex.get(slug);
+        if (!c) return false;
+        eng.focusBounds(c.points.map(p => [p.lon, p.lat]), 1.6);
+        return true;
+      },
+      focusItem(item, openCard) {
+        if (item.kind === 'chain') {
+          this.focusChain(item.slug);
+          return true;
+        }
+        eng.focusOn(item.lon, item.lat, 6.5);
+        highlightAt(item.lon, item.lat);
+        if (openCard && opts.onSelect && item.sel) opts.onSelect(item.sel);
+        return true;
+      },
+      focusCoords(lon, lat, z) {
+        eng.focusOn(lon, lat, z || 5);
+        highlightAt(lon, lat);
+      },
+      clearHighlight() { layers.highlight.innerHTML = ''; },
+      reset() { layers.highlight.innerHTML = ''; eng.reset(); },
     };
   }
 

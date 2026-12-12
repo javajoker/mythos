@@ -184,11 +184,66 @@ const App = (() => {
     }
     return h;
   }
+  function fmtCoord(lon, lat) {
+    if (lon == null || lat == null) return '';
+    const ns = lat >= 0 ? 'N' : 'S';
+    const ew = lon >= 0 ? 'E' : 'W';
+    return `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lon).toFixed(2)}°${ew}`;
+  }
+
+  function stationHeaderCard(sel, entry) {
+    const p = sel.pt, c = sel.chain;
+    const srcLabel = p.coord_source === 'recalibrated_fit' ? '里程方位重校擬合'
+      : p.coord_source === 'semantic_mapping' ? '正式映射站位 (1:1)' : '0.385 網格站位';
+    const actions = [];
+    if (p.entry) actions.push(`<a class="card-btn" href="book.html?book=${esc(c.book)}#${esc(p.entry)}">在分卷中閱讀</a>`);
+    if (p.node) {
+      actions.push(`<a class="card-btn" href="entity.html?id=${encodeURIComponent(p.node)}">事物詳情</a>`);
+      actions.push(`<a class="card-btn" href="kg.html?id=${encodeURIComponent(p.node)}">關係圖譜</a>`);
+    }
+    const citeText = `《山海經》${p.entry || ''} ${c.label} #${p.o} ${p.n} → ${p.modern || '待考'}（${fmtCoord(p.lon, p.lat)}）`;
+    actions.push(`<button type="button" class="card-btn" data-copy-cite="${esc(citeText)}">複製引用</button>`);
+    let h = `<h3>${esc(p.n)} <small class="muted">（${esc(c.label)} · 第 ${p.o} 站）</small></h3>
+      <div class="detail-meta">
+        ${confBadge(p.conf)}
+        <span class="badge anchor">${esc(srcLabel)}</span>
+        <span class="badge review">研究假說 · 尚待覆核</span>
+      </div>
+      <div class="mapping-summary">
+        ${p.modern ? `<div><b>現代映射：</b>${esc(p.modern)}</div>` : ''}
+        <div><b>坐標：</b><span class="mono">${esc(fmtCoord(p.lon, p.lat))}</span>` +
+          (Math.hypot(p.lon - p.grid_lon, p.lat - p.grid_lat) > 0.6
+            ? ` <span class="muted">（0.385 網格：${esc(fmtCoord(p.grid_lon, p.grid_lat))}）</span>` : '') +
+        `</div>
+      </div>
+      <div class="card-actions">${actions.join('')}</div>`;
+    if (entry) h += entryCardBody(entry);
+    else h += `<p class="muted">本站在原典中對應條目 ${esc(p.entry || '（無）')}。</p>`;
+    return h;
+  }
+
   function pointCard(p, entry) {
+    const actions = [];
+    if (p.entry && p.book) actions.push(`<a class="card-btn" href="book.html?book=${esc(p.book)}#${esc(p.entry)}">在分卷中閱讀</a>`);
+    if (p.node) {
+      actions.push(`<a class="card-btn" href="entity.html?id=${encodeURIComponent(p.node)}">事物詳情</a>`);
+      actions.push(`<a class="card-btn" href="kg.html?id=${encodeURIComponent(p.node)}">關係圖譜</a>`);
+    }
+    const citeText = `《山海經》${p.entry || ''} ${p.name} → ${p.modern || p.note || ''}（${fmtCoord(p.lon, p.lat)}）`;
+    actions.push(`<button type="button" class="card-btn" data-copy-cite="${esc(citeText)}">複製引用</button>`);
     let h = `<h3>${esc(p.name)}</h3>
-      <div class="detail-meta">${pointStatusBadge(p.status)}</div>`;
+      <div class="detail-meta">
+        ${pointStatusBadge(p.status)}
+        ${p.conf ? confBadge(p.conf) : ''}
+        <span class="badge review">研究假說 · 尚待覆核</span>
+      </div>
+      <div class="mapping-summary">
+        ${p.modern ? `<div><b>現代映射：</b>${esc(p.modern)}</div>` : ''}
+        <div><b>坐標：</b><span class="mono">${esc(fmtCoord(p.lon, p.lat))}</span></div>
+      </div>
+      <div class="card-actions">${actions.join('')}</div>`;
     if (entry) return h + entryCardBody(entry);
-    h += `<p>${esc(p.note || '')}</p><p class="muted">這個地點暫時沒有對應到書中的具體段落；上方標籤表示把握程度，「位置待定」「大致區域」都只是初步推測。</p>`;
+    h += `<p>${esc(p.note || '')}</p><p class="muted">上方標籤表示把握程度，「位置待定」「大致區域」均為初步推測。</p>`;
     return h;
   }
   function entryCardBody(e) {
@@ -199,21 +254,50 @@ const App = (() => {
     return div.innerHTML;
   }
 
-  /* ── 詳情側欄 ──────────────────────────── */
+  /* ── 詳情側欄（無障礙：Escape 關閉 + 焦點恢復）──────────────────────────── */
   let cardEl = null;
+  let lastFocusEl = null;
   function openDetail(html) {
+    lastFocusEl = document.activeElement;
     if (!cardEl) {
       cardEl = document.createElement('aside');
       cardEl.className = 'detail-card';
       cardEl.setAttribute('role', 'dialog');
+      cardEl.setAttribute('aria-modal', 'false');
+      cardEl.setAttribute('aria-label', '詳情說明');
+      cardEl.hidden = true;
       document.body.appendChild(cardEl);
+      document.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape' && cardEl && !cardEl.hidden) closeDetail();
+      });
     }
-    cardEl.innerHTML = '<button class="detail-close" aria-label="關閉">關閉 ✕</button>' + html;
-    cardEl.querySelector('.detail-close').onclick = closeDetail;
+    cardEl.innerHTML = '<button type="button" class="detail-close" aria-label="關閉詳情">關閉 ✕</button>' + html;
+    const closeBtn = cardEl.querySelector('.detail-close');
+    closeBtn.onclick = closeDetail;
+    cardEl.querySelectorAll('[data-copy-cite]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const txt = btn.dataset.copyCite;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => {
+            btn.textContent = '已複製 ✓';
+            setTimeout(() => { btn.textContent = '複製引用'; }, 1600);
+          }).catch(() => {});
+        }
+      });
+    });
+    cardEl.hidden = false;
     cardEl.scrollTop = 0;
-    cardEl.classList.add('open');
+    requestAnimationFrame(() => cardEl.classList.add('open'));
+    closeBtn.focus();
   }
-  function closeDetail() { if (cardEl) cardEl.classList.remove('open'); }
+  function closeDetail() {
+    if (!cardEl) return;
+    cardEl.classList.remove('open');
+    cardEl.hidden = true;
+    if (lastFocusEl && typeof lastFocusEl.focus === 'function') {
+      try { lastFocusEl.focus(); } catch {}
+    }
+  }
 
   /* ── lightbox ──────────────────────────── */
   function lightbox(src, alt) {
@@ -256,8 +340,8 @@ const App = (() => {
 
   return {
     BOOKS, FAMILY, TYPE_NAMES, EDGE_NAMES, ATTR_KEY_NAMES, PREDICATE_NAMES, KIND_NAMES, CN,
-    esc, md, mdInline, confBadge, pointStatusBadge,
-    entryCard, pointCard, openDetail, closeDetail, chrome, subName, lightbox,
+    esc, md, mdInline, confBadge, pointStatusBadge, fmtCoord,
+    entryCard, stationHeaderCard, pointCard, openDetail, closeDetail, chrome, subName, lightbox,
   };
 })();
 
@@ -302,34 +386,38 @@ async function bootIndex() {
     });
   }
 
-  let entries = null, byId = null;
-  Store.entries().then(list => {
-    entries = list;
-    byId = Object.fromEntries(list.map(e => [e.id, e]));
-  }).catch(err => console.error(err));
+  const entriesReady = Store.entries().then(list => Object.fromEntries(list.map(e => [e.id, e])))
+    .catch(err => { console.error(err); return {}; });
+  let byId = {};
+  entriesReady.then(m => { byId = m; });
 
-  function findStationEntry(book, sub, name) {
-    if (!entries || !book || !sub) return null;
-    const base = name.replace(/（[一二三四五六七八九十]+）$/, '');
-    return entries.find(e =>
-      e.book === book && +e.id.split('-')[2] === sub &&
-      (e.title.includes(base) || e.original.includes(base))) || null;
-  }
-
-  function onSelect(sel) {
+  async function onSelect(sel) {
+    if (!Object.keys(byId).length) byId = await entriesReady;
     if (sel.kind === 'station') {
-      const e = findStationEntry(sel.book, sel.sub, sel.name);
-      if (e) { App.openDetail(App.entryCard(e)); return; }
-      App.openDetail(`<h3>${App.esc(sel.chain)}｜${App.esc(sel.name)}</h3>
-        <div class="detail-meta">${sel.anchor ? '<span class="badge anchor">關鍵站點</span>' : ''}
-        <span class="badge review">研究假說 · 尚待覆核</span></div>
-        <p class="muted">這是《山經》記山路線上的一個站點，沒有找到對應的書中段落（可能是重名站或純里程點）。地圖上的位置是推算出來的，所有定位都只是研究假說。</p>`);
+      const e = sel.pt.entry ? byId[sel.pt.entry] : null;
+      App.openDetail(App.stationHeaderCard(sel, e));
     } else {
-      const p = sel.point;
-      const e = p.entry && byId ? byId[p.entry] : null;
+      const p = sel.pt;
+      const e = p.entry ? byId[p.entry] : null;
       App.openDetail(App.pointCard(p, e));
     }
   }
+
+  // 移動端圖層／圖例折疊按鈕
+  document.querySelectorAll('[data-toggle-panel]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.togglePanel;
+      const panel = document.getElementById(targetId);
+      if (!panel) return;
+      const open = !panel.classList.contains('mobile-open');
+      document.querySelectorAll('.layer-panel, .map-legend').forEach(p => p.classList.remove('mobile-open'));
+      document.querySelectorAll('[data-toggle-panel]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (open) {
+        panel.classList.add('mobile-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
 
   try {
     const map = await SHJMap.create(container, { onSelect });
@@ -338,7 +426,63 @@ async function bootIndex() {
       cb.addEventListener('change', () => map.setLayer(cb.dataset.layer, cb.checked));
     });
     const resetBtn = document.getElementById('map-reset');
-    if (resetBtn) resetBtn.onclick = () => map.reset();
+    if (resetBtn) resetBtn.onclick = () => { map.reset(); App.closeDetail(); };
+
+    // 地圖即時搜尋與跳轉（448 山站 + 402 框架地點 + 26 條路線）
+    const searchInput = document.getElementById('map-search');
+    const searchResults = document.getElementById('map-search-results');
+    if (searchInput && searchResults) {
+      let timer = 0;
+      const renderHits = () => {
+        const q = searchInput.value.trim();
+        if (!q) { searchResults.hidden = true; searchResults.innerHTML = ''; return; }
+        const hits = map.search(q, 12);
+        if (!hits.length) {
+          searchResults.innerHTML = '<div class="ms-empty">找不到符合的山名、地點或條目</div>';
+          searchResults.hidden = false;
+          return;
+        }
+        searchResults.innerHTML = hits.map((it, idx) =>
+          `<button type="button" class="ms-item" data-idx="${idx}">
+            <span class="ms-name">${App.esc(it.label)}</span>
+            ${it.sub ? `<span class="ms-sub">${App.esc(it.sub).slice(0, 48)}</span>` : ''}
+          </button>`
+        ).join('');
+        searchResults.hidden = false;
+        searchResults.querySelectorAll('.ms-item').forEach(b => {
+          b.addEventListener('click', () => {
+            const it = hits[+b.dataset.idx];
+            map.focusItem(it, true);
+            searchResults.hidden = true;
+          });
+        });
+      };
+      searchInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(renderHits, 120);
+      });
+      searchInput.addEventListener('keydown', ev => {
+        if (ev.key === 'Escape') { searchResults.hidden = true; searchInput.blur(); }
+        if (ev.key === 'Enter') {
+          const first = searchResults.querySelector('.ms-item');
+          if (first) { ev.preventDefault(); first.click(); }
+        }
+      });
+      document.addEventListener('click', ev => {
+        if (!ev.target.closest('.map-search-wrap')) searchResults.hidden = true;
+      });
+    }
+
+    // URL 深鏈定位：?entry=SHJ-... / ?chain=nanci2 / ?lon=&lat=&z=
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('entry')) {
+      await entriesReady;
+      map.focusEntry(qs.get('entry'), true);
+    } else if (qs.get('chain')) {
+      map.focusChain(qs.get('chain'));
+    } else if (qs.get('lon') && qs.get('lat')) {
+      map.focusCoords(parseFloat(qs.get('lon')), parseFloat(qs.get('lat')), parseFloat(qs.get('z')) || 5.5);
+    }
   } catch (err) {
     loading.textContent = '地圖載入失敗：' + err.message;
   }
@@ -419,6 +563,16 @@ async function bootTimelapse() {
     });
     const resetBtn = document.getElementById('map-reset');
     if (resetBtn) resetBtn.onclick = () => map.reset();
+    document.querySelectorAll('[data-toggle-panel]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = document.getElementById(btn.dataset.togglePanel);
+        if (!panel) return;
+        const open = !panel.classList.contains('mobile-open');
+        document.querySelectorAll('.layer-panel, .map-legend').forEach(p => p.classList.remove('mobile-open'));
+        document.querySelectorAll('[data-toggle-panel]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+        if (open) { panel.classList.add('mobile-open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    });
     showPeriod('book'); // 首期說明（onPeriod 建構期觸發時 tlData 尚未就緒，此處補一次）
   } catch (err) {
     loading.textContent = '地圖載入失敗：' + err.message;
