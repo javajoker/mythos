@@ -37,7 +37,7 @@
 
 **白話解讀**：赤水以東有一片「蒼梧之野」，傳說是舜和叔均下葬的地方。提醒：舜葬蒼梧是後世層層疊加的傳說（漢代以後才繫於九嶷山），不能拿它定位；叔均又見於《海內經》「叔均始作耕」，是講農耕起源的人物，跨卷可對照。真正有價值的是後面那份物產清單：文貝（有花紋的海貝，應是寶螺一類）、離俞、𩿨久、鷹、賈（幾種鳥獸，確指還沒有定論）、委維（一種神蛇，第 28 條寫作延維）、熊羆象虎豹狼——**一套標準的華南動物群**，和「赤水以東的南方原野」方位相合；這份清單獨立於舜葬故事成立。視肉是「割了還能長」的奇幻物產，本卷出現四次，還沒有定論。
 
-![象＝亞洲象：蒼梧之野物產清單中的「象」，與華南—東南亞亞洲象分佈相容](images/Elephas_maximus__Bandipur_.jpg)（圖：Wikimedia Commons）
+![象＝亞洲象：蒼梧之野物產清單中的「象」，與華南—東南亞亞洲象分佈相容](images/Elephas_maximus_Bandipur_.jpg)（圖：Wikimedia Commons）
 
 ![文貝＝虎斑寶螺（Cypraea tigris）：有花紋的海貝，南方海濱物產](images/Cypraea_tigris_01.JPG)（圖：Wikimedia Commons）
 
@@ -50,7 +50,7 @@
 
 **白話解讀**：榮山發源榮水——這和第 6 條不庭之山「榮水窮焉」首尾呼應，是一條完整河流的兩端記錄（河流本身還沒有定論）。黑水沿用《南山經》第三列的黑水（南流注海方向，較有把握），「黑水之南」即南海北岸方向。最有意思的是「玄蛇食麈」：**能吞下麂鹿的大蛇，就是南方巨蟒的真實生態記錄**——華南蟒蛇吞麂是有實證的；第 5 條黃鳥「司此玄蛇」正與此鉤連。
 
-![玄蛇食麈＝南方巨蟒吞鹿：緬甸蟒（Python bivittatus）捕食斑鹿的實拍，「食麈」生態讀法的現實圖景](images/A_chital_doe_Axis_axis_nabbed_by_a_burmese_python_Python_bivittatus_at_Pilibhit_)（圖：Wikimedia Commons）
+![玄蛇食麈＝南方巨蟒吞鹿：緬甸蟒（Python bivittatus）捕食斑鹿的實拍，「食麈」生態讀法的現實圖景](images/A_chital_doe_burmese_python_Pilibhit.jpg)（圖：Wikimedia Commons）
 
 ---
 

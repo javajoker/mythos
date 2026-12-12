@@ -260,7 +260,7 @@
 
 **配圖**
 
-![貝加爾湖——「北海內有獸」的北海，我們判定為貝加爾湖（沿用北山經「是錞于北海」的定位）](images/Lake_Baikal_in_winter_sp.jpg)（圖：Wikimedia Commons）
+![貝加爾湖——「北海內有獸」的北海，我們判定為貝加爾湖（沿用北山經「是錞于北海」的定位）](images/Lake_Baikal_in_winter.jpg)（圖：Wikimedia Commons）
 
 ![普氏野馬——騊駼「其狀如馬」對應的蒙古—西伯利亞馬系](images/Przewalskis_horse_02.jpg)（圖：Wikimedia Commons）
 

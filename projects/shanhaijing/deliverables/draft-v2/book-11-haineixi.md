@@ -267,7 +267,7 @@
 
 **配圖**
 
-![西王母的現實對應：埃及錫瓦綠洲——西部沙漠中距利比亞邊境約 50 公里的大綠洲，阿蒙神諭所所在地](images/Siwa_Oasis__Sahara_Desert__Egypt.jpg)（圖：Wikimedia Commons）
+![西王母的現實對應：埃及錫瓦綠洲——西部沙漠中距利比亞邊境約 50 公里的大綠洲，阿蒙神諭所所在地](images/Siwa_Oasis_Sahara_Desert_Egypt.jpg)（圖：Wikimedia Commons）
 
 ---
 
