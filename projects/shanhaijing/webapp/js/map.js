@@ -40,17 +40,22 @@ const SHJMap = (() => {
       basemap: true, palaeo: false, gridCmp: false,
       chains: true, points: true, modern: true, annotations: true,
     };
+    const filterState = { book: '', pointStatus: 'all' };
 
     const hitTargets = [];
     const entryIndex = new Map(); // entryId -> { lon, lat, sel }
     const chainIndex = new Map(); // slug -> chain
+    const chainGroups = []; // { book, el, gridEl }
+    const pointGroups = []; // { status, el }
 
     // ── 理論里程網格對照層 (0.385 算術展開，用於檢視 F-0008 層累或方位漂移) ──
+    const gridGroupBySlug = new Map();
     for (const c of chains) {
       chainIndex.set(c.slug, c);
+      const gg = el('g', { 'data-book': c.book });
       const gpts = c.points.map(p => project(p.grid_lon, p.grid_lat));
       const d = gpts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-      layers.gridCmp.appendChild(el('path', {
+      gg.appendChild(el('path', {
         d, fill: 'none', stroke: c.color, 'stroke-width': 1.2,
         'stroke-dasharray': '4,3', opacity: 0.45, 'vector-effect': 'non-scaling-stroke',
       }));
@@ -60,12 +65,14 @@ const SHJMap = (() => {
         if (Math.hypot(p.lon - p.grid_lon, p.lat - p.grid_lat) > 1.2) {
           const [x1, y1] = project(p.grid_lon, p.grid_lat);
           const [x2, y2] = project(p.lon, p.lat);
-          layers.gridCmp.appendChild(el('line', {
+          gg.appendChild(el('line', {
             x1, y1, x2, y2, stroke: c.color, 'stroke-width': 0.9,
             'stroke-dasharray': '2,2', opacity: 0.55, 'vector-effect': 'non-scaling-stroke',
           }));
         }
       }
+      layers.gridCmp.appendChild(gg);
+      gridGroupBySlug.set(c.slug, gg);
     }
 
     // ── 五藏山經 26 條正式映射路線（1:1 對應 primary_candidate）──
@@ -142,6 +149,7 @@ const SHJMap = (() => {
       t.textContent = shortTag;
       cg.appendChild(t);
       layers.chains.appendChild(cg);
+      chainGroups.push({ book: c.book, el: cg, gridEl: gridGroupBySlug.get(c.slug) });
     }
 
     // ── 402 框架地點（海外／海內／大荒經，100% 綁定同卷 entry）──
@@ -150,8 +158,9 @@ const SHJMap = (() => {
       const [x, y] = project(pt.lon, pt.lat);
       const pending = pt.status === 'pending_anchor';
       const tipText = `${pt.name}` + (pt.modern ? ` → ${pt.modern}` : '') + (pt.book ? `（卷${pt.book}）` : '');
+      const pg = el('g', { 'data-status': pt.status || 'pending_anchor' });
       if (pending) {
-        layers.points.appendChild(el('rect', {
+        pg.appendChild(el('rect', {
           x: x - 2.6, y: y - 2.6, width: 5.2, height: 5.2,
           fill: '#ffffff', 'fill-opacity': 0.88, stroke: '#c0392b', 'stroke-width': 1.0,
           'stroke-dasharray': '2,1', 'vector-effect': 'non-scaling-stroke',
@@ -160,7 +169,7 @@ const SHJMap = (() => {
         }));
       } else {
         const r = pt.status === 'mapped' ? 3.5 : 2.9;
-        layers.points.appendChild(el('circle', {
+        pg.appendChild(el('circle', {
           cx: x, cy: y, r, fill: PT_FILL[pt.status] || pt.color || '#1f6fa8',
           stroke: '#ffffff', 'stroke-width': 0.8, 'vector-effect': 'non-scaling-stroke',
           class: 'shj-icon shj-hit', 'data-base': r,
@@ -174,7 +183,7 @@ const SHJMap = (() => {
         });
         t.dataset.fs = 8.5;
         t.textContent = pt.name;
-        layers.points.appendChild(t);
+        pg.appendChild(t);
       } else {
         const t = el('text', {
           x: x + 4.5, y: y + 3, 'font-size': 8.0, fill: '#4f4a40',
@@ -182,8 +191,10 @@ const SHJMap = (() => {
         });
         t.dataset.fs = 8.0;
         t.textContent = pt.name;
-        layers.points.appendChild(t);
+        pg.appendChild(t);
       }
+      layers.points.appendChild(pg);
+      pointGroups.push({ status: pt.status || 'pending_anchor', el: pg });
       const sel = { kind: 'point', pt };
       hitTargets.push({ x, y, layer: 'points', sel, priority: pending ? 0 : 1 });
       if (pt.entry && !entryIndex.has(pt.entry)) {
@@ -238,22 +249,30 @@ const SHJMap = (() => {
       eng.applyImmediate();
     }
 
-    // ── 點選拾取（嚴格尊重圖層開關狀態）──
+    function pointMatchesFilter(status) {
+      if (filterState.pointStatus === 'all') return true;
+      if (filterState.pointStatus === 'mapped') return status === 'mapped';
+      if (filterState.pointStatus === 'no_pending') return status !== 'pending_anchor';
+      return true;
+    }
+
+    // ── 點選拾取（嚴格尊重圖層開關＋五經/把握度篩選狀態）──
     eng.svg.addEventListener('click', e => {
       if (eng.wasDragged() || !opts.onSelect) return;
       const { wx, wy, thresh } = eng.clientToLogical(e.clientX, e.clientY, 15);
       let best = null, bestScore = Infinity;
       for (const h of hitTargets) {
         if (!layerState[h.layer]) continue;
+        if (h.layer === 'chains' && filterState.book && h.sel.chain.book !== filterState.book) continue;
+        if (h.layer === 'points' && !pointMatchesFilter(h.sel.pt.status || 'pending_anchor')) continue;
         const d = Math.hypot(h.x - wx, h.y - wy);
         if (d < thresh) {
-          // 距離優先，極近重疊時錨點／有把握點略優
           const score = d - h.priority * (thresh * 0.08);
           if (score < bestScore) { bestScore = score; best = h; }
         }
       }
       if (best) {
-        const pt = best.sel.kind === 'station' ? best.sel.pt : best.sel.pt;
+        const pt = best.sel.pt;
         highlightAt(pt.lon, pt.lat);
         opts.onSelect(best.sel);
       }
@@ -266,10 +285,11 @@ const SHJMap = (() => {
     const searchItems = [];
     for (const c of chains) {
       searchItems.push({ kind: 'chain', label: `${c.label}（${c.points.length} 站）`, sub: c.coord_note, slug: c.slug, q: `${c.label} ${c.short} ${c.slug}`.toLowerCase() });
-      for (const p of c.points) {
+      for (let i = 0; i < c.points.length; i++) {
+        const p = c.points[i];
         searchItems.push({
-          kind: 'station', label: `${p.n}（${c.short} #${p.o}）`, sub: p.modern || '',
-          lon: p.lon, lat: p.lat, sel: { kind: 'station', chain: c, pt: p },
+          kind: 'station', label: `${p.n}（${c.short || c.label} #${p.o}）`, sub: p.modern || '',
+          lon: p.lon, lat: p.lat, sel: { kind: 'station', chain: c, pt: p, idx: i },
           q: `${p.n} ${p.modern || ''} ${p.entry || ''} ${c.label}`.toLowerCase(),
         });
       }
@@ -301,6 +321,37 @@ const SHJMap = (() => {
       setLayer(name, on) {
         layerState[name] = !!on;
         if (layers[name]) layers[name].style.display = on ? '' : 'none';
+      },
+      setBookFilter(book) {
+        filterState.book = book || '';
+        for (const cg of chainGroups) {
+          const show = !filterState.book || cg.book === filterState.book;
+          cg.el.style.display = show ? '' : 'none';
+          if (cg.gridEl) cg.gridEl.style.display = show ? '' : 'none';
+        }
+        if (filterState.book) {
+          const pts = [];
+          for (const c of chains) {
+            if (c.book === filterState.book) c.points.forEach(p => pts.push([p.lon, p.lat]));
+          }
+          if (pts.length) eng.focusBounds(pts, 1.35);
+        }
+      },
+      setPointStatusFilter(mode) {
+        filterState.pointStatus = mode || 'all';
+        for (const pg of pointGroups) {
+          pg.el.style.display = pointMatchesFilter(pg.status) ? '' : 'none';
+        }
+      },
+      focusStation(slug, idx, openCard) {
+        const c = chainIndex.get(slug);
+        if (!c || idx < 0 || idx >= c.points.length) return false;
+        const p = c.points[idx];
+        const z = Math.max(eng.getScale(), 5.5);
+        eng.focusOn(p.lon, p.lat, z);
+        highlightAt(p.lon, p.lat);
+        if (openCard && opts.onSelect) opts.onSelect({ kind: 'station', chain: c, pt: p, idx });
+        return true;
       },
       focusEntry(entryId, openCard) {
         const rec = entryIndex.get(entryId);

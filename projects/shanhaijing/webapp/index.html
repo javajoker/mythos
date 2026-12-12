@@ -25,7 +25,24 @@
     <div class="layer-panel" id="layer-panel">
       <div class="lp-title">地圖圖層（寫實底圖 · 1:1 正式映射）</div>
       <label><input type="checkbox" data-layer="chains" checked> 《山經》26 條正式映射路線（448 站）</label>
+      <div class="lp-sub-row" role="group" aria-label="按五經篩選路線">
+        <span class="lp-sub-lbl">五經：</span>
+        <button type="button" class="lp-pill on" data-book-filter="">全</button>
+        <button type="button" class="lp-pill" data-book-filter="02" style="--c:#6c3483">西</button>
+        <button type="button" class="lp-pill" data-book-filter="05" style="--c:#c0392b">中</button>
+        <button type="button" class="lp-pill" data-book-filter="03" style="--c:#a07d1e">北</button>
+        <button type="button" class="lp-pill" data-book-filter="04" style="--c:#1e8449">東</button>
+        <button type="button" class="lp-pill" data-book-filter="01" style="--c:#2e86c1">南</button>
+      </div>
       <label><input type="checkbox" data-layer="points" checked> 海經／大荒經地點（402 處）</label>
+      <div class="lp-sub-row">
+        <label class="lp-select-lbl" for="point-status-filter">把握度：</label>
+        <select id="point-status-filter" class="lp-select" aria-label="篩選框架地點把握程度">
+          <option value="all">全部顯示（402）</option>
+          <option value="no_pending">隱藏待錨定方框</option>
+          <option value="mapped">僅較有把握</option>
+        </select>
+      </div>
       <label><input type="checkbox" data-layer="palaeo"> 4000–1000 BCE 全新世古環境疊層</label>
       <label><input type="checkbox" data-layer="gridCmp"> 對比 0.385 理論里程網格（檢視漂移）</label>
       <label><input type="checkbox" data-layer="modern" checked> 現代城市參照</label>

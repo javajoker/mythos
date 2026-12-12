@@ -201,6 +201,9 @@ const App = (() => {
 
   function stationHeaderCard(sel, entry) {
     const p = sel.pt, c = sel.chain;
+    const idx = typeof sel.idx === 'number' ? sel.idx : c.points.findIndex(x => x.o === p.o);
+    const prevPt = idx > 0 ? c.points[idx - 1] : null;
+    const nextPt = idx >= 0 && idx < c.points.length - 1 ? c.points[idx + 1] : null;
     const srcLabel = p.coord_source === 'recalibrated_fit' ? '里程方位重校擬合'
       : p.coord_source === 'semantic_mapping' ? '正式映射站位 (1:1)' : '0.385 網格站位';
     const actions = [];
@@ -211,7 +214,13 @@ const App = (() => {
     }
     const citeText = `《山海經》${p.entry || ''} ${c.label} #${p.o} ${p.n} → ${p.modern || '待考'}（${fmtCoord(p.lon, p.lat)}）`;
     actions.push(`<button type="button" class="card-btn" data-copy-cite="${esc(citeText)}">複製引用</button>`);
+    const roamBar = `<div class="chain-roam-bar" aria-label="沿山經路線漫遊">
+      <button type="button" class="roam-btn" data-roam-slug="${esc(c.slug)}" data-roam-idx="${idx - 1}"${prevPt ? '' : ' disabled'}>◀ ${prevPt ? esc(prevPt.n) : '首站'}</button>
+      <button type="button" class="roam-btn roam-mid" data-roam-fit="${esc(c.slug)}" title="檢視整條路線">${idx + 1}/${c.points.length} · 全鏈</button>
+      <button type="button" class="roam-btn" data-roam-slug="${esc(c.slug)}" data-roam-idx="${idx + 1}"${nextPt ? '' : ' disabled'}>${nextPt ? esc(nextPt.n) : '終站'} ▶</button>
+    </div>`;
     let h = `<h3>${esc(p.n)} <small class="muted">（${esc(c.label)} · 第 ${p.o} 站）</small></h3>
+      ${roamBar}
       <div class="detail-meta">
         ${confBadge(p.conf)}
         <span class="badge anchor">${esc(srcLabel)}</span>
@@ -445,23 +454,66 @@ async function bootIndex() {
       cb.addEventListener('change', () => map.setLayer(cb.dataset.layer, cb.checked));
     });
     const resetBtn = document.getElementById('map-reset');
-    if (resetBtn) resetBtn.onclick = () => { map.reset(); App.closeDetail(); };
+    if (resetBtn) resetBtn.onclick = () => {
+      document.querySelectorAll('[data-book-filter]').forEach(b => b.classList.toggle('on', b.dataset.bookFilter === ''));
+      const pf = document.getElementById('point-status-filter');
+      if (pf) pf.value = 'all';
+      map.setBookFilter('');
+      map.setPointStatusFilter('all');
+      map.reset();
+      App.closeDetail();
+    };
 
-    // 地圖即時搜尋與跳轉（448 山站 + 402 框架地點 + 26 條路線）
+    // 五經路線篩選按鈕
+    document.querySelectorAll('[data-book-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const bk = btn.dataset.bookFilter;
+        document.querySelectorAll('[data-book-filter]').forEach(b => b.classList.toggle('on', b === btn));
+        map.setBookFilter(bk);
+        if (!bk) map.reset();
+      });
+    });
+
+    // 框架地點把握程度篩選
+    const ptStatusSel = document.getElementById('point-status-filter');
+    if (ptStatusSel) {
+      ptStatusSel.addEventListener('change', () => map.setPointStatusFilter(ptStatusSel.value));
+    }
+
+    // 沿山經路線漫遊（詳情卡內「上一站／全鏈／下一站」委派監聽）
+    document.addEventListener('click', ev => {
+      const roamBtn = ev.target.closest && ev.target.closest('[data-roam-slug]');
+      if (roamBtn && !roamBtn.disabled) {
+        map.focusStation(roamBtn.dataset.roamSlug, parseInt(roamBtn.dataset.roamIdx, 10), true);
+        return;
+      }
+      const fitBtn = ev.target.closest && ev.target.closest('[data-roam-fit]');
+      if (fitBtn) {
+        map.focusChain(fitBtn.dataset.roamFit);
+      }
+    });
+
+    // 地圖即時搜尋與鍵盤 ↑↓ 選取（448 山站 + 402 框架地點 + 26 條路線）
     const searchInput = document.getElementById('map-search');
     const searchResults = document.getElementById('map-search-results');
     if (searchInput && searchResults) {
-      let timer = 0;
+      let timer = 0, curHits = [], activeIdx = -1;
+      function syncActive() {
+        const btns = [...searchResults.querySelectorAll('.ms-item')];
+        btns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+        if (btns[activeIdx]) btns[activeIdx].scrollIntoView({ block: 'nearest' });
+      }
       const renderHits = () => {
         const q = searchInput.value.trim();
-        if (!q) { searchResults.hidden = true; searchResults.innerHTML = ''; return; }
-        const hits = map.search(q, 12);
-        if (!hits.length) {
+        activeIdx = -1;
+        if (!q) { curHits = []; searchResults.hidden = true; searchResults.innerHTML = ''; return; }
+        curHits = map.search(q, 12);
+        if (!curHits.length) {
           searchResults.innerHTML = '<div class="ms-empty">找不到符合的山名、地點或條目</div>';
           searchResults.hidden = false;
           return;
         }
-        searchResults.innerHTML = hits.map((it, idx) =>
+        searchResults.innerHTML = curHits.map((it, idx) =>
           `<button type="button" class="ms-item" data-idx="${idx}">
             <span class="ms-name">${App.esc(it.label)}</span>
             ${it.sub ? `<span class="ms-sub">${App.esc(it.sub).slice(0, 48)}</span>` : ''}
@@ -470,7 +522,7 @@ async function bootIndex() {
         searchResults.hidden = false;
         searchResults.querySelectorAll('.ms-item').forEach(b => {
           b.addEventListener('click', () => {
-            const it = hits[+b.dataset.idx];
+            const it = curHits[+b.dataset.idx];
             map.focusItem(it, true);
             searchResults.hidden = true;
           });
@@ -481,10 +533,19 @@ async function bootIndex() {
         timer = setTimeout(renderHits, 120);
       });
       searchInput.addEventListener('keydown', ev => {
-        if (ev.key === 'Escape') { searchResults.hidden = true; searchInput.blur(); }
-        if (ev.key === 'Enter') {
-          const first = searchResults.querySelector('.ms-item');
-          if (first) { ev.preventDefault(); first.click(); }
+        if (ev.key === 'Escape') { searchResults.hidden = true; searchInput.blur(); return; }
+        if (ev.key === 'ArrowDown' && curHits.length) {
+          ev.preventDefault();
+          activeIdx = (activeIdx + 1) % curHits.length;
+          syncActive();
+        } else if (ev.key === 'ArrowUp' && curHits.length) {
+          ev.preventDefault();
+          activeIdx = (activeIdx - 1 + curHits.length) % curHits.length;
+          syncActive();
+        } else if (ev.key === 'Enter') {
+          const idx = activeIdx >= 0 ? activeIdx : 0;
+          const btn = searchResults.querySelector(`.ms-item[data-idx="${idx}"]`);
+          if (btn) { ev.preventDefault(); btn.click(); }
         }
       });
       document.addEventListener('click', ev => {
