@@ -52,7 +52,10 @@ const SHJTimelapse = (() => {
         cx: x, cy: y, r: 2.3, fill: '#4e5b66', stroke: '#ffffff', 'stroke-width': 0.7,
         class: 'shj-icon', 'data-base': 2.3, 'vector-effect': 'non-scaling-stroke',
       }));
-      const t = el('text', { x: x + 4, y: y - 3, 'font-size': 9.2, fill: '#3b464f', class: 'shj-label', 'pointer-events': 'none' });
+      const t = el('text', {
+        x: x + 5, y: y - 3, 'font-size': 9.2, fill: '#3b464f', class: 'shj-label', 'pointer-events': 'none',
+        'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5, 'data-oy': -3,
+      });
       t.dataset.fs = 9.2;
       t.textContent = name;
       layers.modern.appendChild(t);

@@ -118,10 +118,11 @@ const SHJMap = (() => {
             class: 'shj-icon', 'data-base': 2.0,
           }));
         }
-        // 縮放進入精細層級（tier 2）時顯示各站山名
+        // 縮放進入精細層級（tier 2）時顯示各站山名（螢幕等距偏移，不隨縮放拉遠）
         const stLbl = el('text', {
-          x: x + 4, y: y - 3.5, 'font-size': 8.5, fill: '#2c2822',
+          x: x + 5, y: y + 3, 'font-size': 8.5, fill: '#2c2822',
           class: 'shj-label shj-lod-detail', 'pointer-events': 'none',
+          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5.5, 'data-oy': 3,
         });
         stLbl.dataset.fs = 8.5;
         stLbl.textContent = p.n;
@@ -142,8 +143,9 @@ const SHJMap = (() => {
       const midPt = c.points[Math.floor(c.points.length / 2)];
       const [lx, ly] = project(midPt.lon, midPt.lat);
       const t = el('text', {
-        x: lx, y: ly - 6, 'font-size': 9.5, fill: c.color, 'font-weight': '700',
+        x: lx, y: ly - 7, 'font-size': 9.5, fill: c.color, 'font-weight': '700',
         'text-anchor': 'middle', class: 'shj-label shj-chain-tag shj-lod-mid', 'pointer-events': 'none',
+        'data-ax': lx.toFixed(2), 'data-ay': ly.toFixed(2), 'data-ox': 0, 'data-oy': -7,
       });
       t.dataset.fs = 9.5;
       t.textContent = shortTag;
@@ -178,16 +180,18 @@ const SHJMap = (() => {
       }
       if (pt.label) {
         const t = el('text', {
-          x: x + 4.5, y: y + 3, 'font-size': 8.5, fill: '#35312b',
+          x: x + 5.5, y: y + 3, 'font-size': 8.5, fill: '#35312b',
           class: 'shj-label shj-lod-mid', 'pointer-events': 'none',
+          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5.5, 'data-oy': 3,
         });
         t.dataset.fs = 8.5;
         t.textContent = pt.name;
         pg.appendChild(t);
       } else {
         const t = el('text', {
-          x: x + 4.5, y: y + 3, 'font-size': 8.0, fill: '#4f4a40',
+          x: x + 5.5, y: y + 3, 'font-size': 8.0, fill: '#4f4a40',
           class: 'shj-label shj-lod-detail', 'pointer-events': 'none',
+          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5.5, 'data-oy': 3,
         });
         t.dataset.fs = 8.0;
         t.textContent = pt.name;
@@ -210,8 +214,9 @@ const SHJMap = (() => {
         class: 'shj-icon', 'data-base': 2.3, 'vector-effect': 'non-scaling-stroke',
       }));
       const t = el('text', {
-        x: x + 4, y: y - 3, 'font-size': 9.2, fill: '#3b464f',
+        x: x + 5, y: y - 3, 'font-size': 9.2, fill: '#3b464f',
         class: 'shj-label shj-modern-lbl', 'pointer-events': 'none',
+        'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5, 'data-oy': -3,
       });
       t.dataset.fs = 9.2;
       t.textContent = name;

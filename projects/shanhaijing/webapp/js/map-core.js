@@ -283,6 +283,10 @@ const SHJMapCore = (() => {
       if (svg.getAttribute('data-zoom-tier') !== tier) svg.setAttribute('data-zoom-tier', tier);
       for (const t of labelEls) {
         t.style.fontSize = (parseFloat(t.dataset.fs) / scale) + 'px';
+        if (t.dataset.ax !== undefined) {
+          t.setAttribute('x', (parseFloat(t.dataset.ax) + (parseFloat(t.dataset.ox) || 0) / scale).toFixed(2));
+          t.setAttribute('y', (parseFloat(t.dataset.ay) + (parseFloat(t.dataset.oy) || 0) / scale).toFixed(2));
+        }
       }
       for (const c of iconEls) {
         const baseR = parseFloat(c.dataset.base);
