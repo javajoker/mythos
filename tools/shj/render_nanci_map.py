@@ -15,6 +15,8 @@ import html as _html
 def esc(s):
     return _html.escape(str(s), quote=False)
 import json, math, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import basemap_ne
 
 HERE = os.path.join(os.path.dirname(__file__), "..", "..", "projects", "shanhaijing", "data", "derived", "era", "adaptation")
 
@@ -74,7 +76,10 @@ def render(cfg):
     # ---- map content group: clipped to the main frame, nothing may spill ----
     S.append('<g clip-path="url(#mapclip)">')
 
-    # ---- spec-driven basemap (simplified示意 geometry) ----
+    # ---- realistic Natural Earth 50m vector basemap (ocean, land, relief, rivers, lakes) ----
+    basemap_ne.emit_svg(S, MX, MY, MW, MH, LON0, LON1, LAT0, LAT1, X, Y, wrap=None)
+
+    # ---- spec-driven topical overlays (local rivers, ridges, blobs) ----
     for feat in cfg.get("basemap", []):
         kind = feat[0]
         if kind == "line":
@@ -172,14 +177,16 @@ def render(cfg):
     v = math.ceil(LON0 / lon_step) * lon_step
     if v <= LON0: v += lon_step
     while v < LON1:
-        S.append(f'<line x1="{X(v):.0f}" y1="{Y(LAT0):.0f}" x2="{X(v):.0f}" y2="{Y(LAT1):.0f}" stroke="#d9d2c0" stroke-width="0.6"/>')
-        S.append(f'<text x="{X(v)-8:.0f}" y="{Y(LAT0)+16:.0f}" font-size="9" fill="#999">{v:g}°E</text>')
+        S.append(f'<line x1="{X(v):.0f}" y1="{Y(LAT0):.0f}" x2="{X(v):.0f}" y2="{Y(LAT1):.0f}" stroke="#9ab1c2" stroke-width="0.55" opacity="0.5"/>')
+        lon_lbl = f"{abs(v):g}°{'W' if v < 0 else 'E'}" if v != 0 else "0°"
+        S.append(f'<text x="{X(v)-10:.0f}" y="{Y(LAT0)+16:.0f}" font-size="9" fill="#5d564a">{lon_lbl}</text>')
         v += lon_step
     v = math.ceil(LAT0 / lat_step) * lat_step
     if v <= LAT0: v += lat_step
     while v < LAT1:
-        S.append(f'<line x1="{X(LON0):.0f}" y1="{Y(v):.0f}" x2="{X(LON1):.0f}" y2="{Y(v):.0f}" stroke="#d9d2c0" stroke-width="0.6"/>')
-        S.append(f'<text x="{X(LON0)-26:.0f}" y="{Y(v)+3:.0f}" font-size="9" fill="#999">{v:g}°N</text>')
+        S.append(f'<line x1="{X(LON0):.0f}" y1="{Y(v):.0f}" x2="{X(LON1):.0f}" y2="{Y(v):.0f}" stroke="#9ab1c2" stroke-width="0.55" opacity="0.5"/>')
+        lat_lbl = f"{abs(v):g}°{'S' if v < 0 else 'N'}" if v != 0 else "0°"
+        S.append(f'<text x="{X(LON0)-28:.0f}" y="{Y(v)+3:.0f}" font-size="9" fill="#5d564a">{lat_lbl}</text>')
         v += lat_step
 
     # ---- main frame border (above grid, below scale bar) ----

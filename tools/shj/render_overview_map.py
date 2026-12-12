@@ -13,6 +13,8 @@ import html as _html
 def esc(s):
     return _html.escape(str(s), quote=False)
 import json, math, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import basemap_ne
 
 HERE = os.path.join(os.path.dirname(__file__), "..", "..", "projects", "shanhaijing", "data", "derived", "era", "adaptation")
 
@@ -65,9 +67,16 @@ def render(cfg):
 
     S.append('<g clip-path="url(#mapclip)">')
 
+    # ---- realistic Natural Earth 50m vector basemap (ocean, land, relief, rivers, lakes) ----
+    basemap_ne.emit_svg(S, MX, MY, MW, MH, LON0, LON1, LAT0, LAT1, X, Y, wrap=WRAP)
+
     for feat in cfg.get("basemap", []):
         kind = feat[0]
         if kind == "line":
+            # Global Pacific-centered specs previously used schematic blue coastline polylines;
+            # Natural Earth polygons now provide those coastlines cleanly.
+            if WRAP is not None:
+                continue
             _, seq, color, width, label, lpos = feat
             S.append(f'<polyline points="{pts(seq)}" fill="none" stroke="{color}" stroke-width="{width}"/>')
             if label and lpos and in_win(lpos[0], lpos[1]):
@@ -92,11 +101,14 @@ def render(cfg):
                     continue
                 g = r["grid"]["0.385"]
                 stations.append({"name": r["station"], "order": r["order"], "lat": g["lat"], "lon": g["lon"]})
+        breaks = set()
         if ch.get("fit"):
             sp = os.path.join(HERE, "specs", f"{slug}-map.json")
             if os.path.exists(sp):
                 with open(sp, encoding="utf-8") as fh:
-                    fit = {int(k): tuple(v) for k, v in json.load(fh).get("fit_coords", {}).items()}
+                    sp_data = json.load(fh)
+                    fit = {int(k): tuple(v) for k, v in sp_data.get("fit_coords", {}).items()}
+                    breaks = set(sp_data.get("breaks", []))
                 for s in stations:
                     if s["order"] in fit:
                         s["lon"], s["lat"] = fit[s["order"]]
@@ -104,7 +116,15 @@ def render(cfg):
         color = "#b7a98c" if context else ch.get("color", "#c0392b")
         width = 1.4 if context else 2.6
         route = [(s["lon"], s["lat"]) for s in stations]
-        S.append(f'<polyline points="{pts(route)}" fill="none" stroke="{color}" stroke-width="{width}" opacity="0.85"/>')
+        if breaks:
+            for i in range(1, len(route)):
+                seg = [route[i - 1], route[i]]
+                if stations[i]["order"] in breaks:
+                    S.append(f'<polyline points="{pts(seg)}" fill="none" stroke="{color}" stroke-width="{width * 0.8:.1f}" opacity="0.6" stroke-dasharray="7 4"/>')
+                else:
+                    S.append(f'<polyline points="{pts(seg)}" fill="none" stroke="{color}" stroke-width="{width}" opacity="0.85"/>')
+        else:
+            S.append(f'<polyline points="{pts(route)}" fill="none" stroke="{color}" stroke-width="{width}" opacity="0.85"/>')
         if context:
             continue
         for i, s in enumerate(stations):
@@ -157,16 +177,18 @@ def render(cfg):
     v = math.ceil(LON0 / lon_step) * lon_step
     if v <= LON0: v += lon_step
     while v < LON1:
-        S.append(f'<line x1="{X(v):.0f}" y1="{Y(LAT0):.0f}" x2="{X(v):.0f}" y2="{Y(LAT1):.0f}" stroke="#d9d2c0" stroke-width="0.6"/>')
+        S.append(f'<line x1="{X(v):.0f}" y1="{Y(LAT0):.0f}" x2="{X(v):.0f}" y2="{Y(LAT1):.0f}" stroke="#9ab1c2" stroke-width="0.55" opacity="0.5"/>')
         true_lon = v - 360 if (WRAP is not None and v > 180) else v
         if X(v) + 30 < MX + MW - 8:
-            S.append(f'<text x="{X(v)-8:.0f}" y="{Y(LAT0)+16:.0f}" font-size="9" fill="#999">{abs(true_lon):g}°{esc("W" if true_lon<0 else "E")}</text>')
+            lon_lbl = "0°" if true_lon == 0 else f'{abs(true_lon):g}°{esc("W" if true_lon < 0 else "E")}'
+            S.append(f'<text x="{X(v)-10:.0f}" y="{Y(LAT0)+16:.0f}" font-size="9" fill="#5d564a">{lon_lbl}</text>')
         v += lon_step
     v = math.ceil(LAT0 / lat_step) * lat_step
     if v <= LAT0: v += lat_step
     while v < LAT1:
-        S.append(f'<line x1="{X(LON0):.0f}" y1="{Y(v):.0f}" x2="{X(LON1):.0f}" y2="{Y(v):.0f}" stroke="#d9d2c0" stroke-width="0.6"/>')
-        S.append(f'<text x="{X(LON0)-26:.0f}" y="{Y(v)+3:.0f}" font-size="9" fill="#999">{v:g}°N</text>')
+        S.append(f'<line x1="{X(LON0):.0f}" y1="{Y(v):.0f}" x2="{X(LON1):.0f}" y2="{Y(v):.0f}" stroke="#9ab1c2" stroke-width="0.55" opacity="0.5"/>')
+        lat_lbl = "0°" if v == 0 else f'{abs(v):g}°{"S" if v < 0 else "N"}'
+        S.append(f'<text x="{X(LON0)-28:.0f}" y="{Y(v)+3:.0f}" font-size="9" fill="#5d564a">{lat_lbl}</text>')
         v += lat_step
 
     S.append(f'<rect x="{MX}" y="{MY}" width="{MW}" height="{MH}" fill="none" stroke="#b8ad92" stroke-width="1.4"/>')
