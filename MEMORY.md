@@ -1,41 +1,39 @@
 # Mythos 核心記憶庫 / Project Memory
 
-> 更新：2026-10-26
+> 更新：2026-12-12
 > 本文件只記錄已核驗狀態與下一步，不保存未經審查的地理結論。
 
-## 1. 已確認的方法
+## 1. 已確認的方法（框架 v4.1）
 
-- 框架 v4，時代窗口 **4000–1000 BCE**。
-- 所有現實對應均為競爭假說；名稱遮蔽、對立候選、逐屬性證據與紅隊審查是必要條件。
-- 基礎判斷邏輯（`docs/research-framework.md`）：靜態形狀優先／禁止因果倒置／古代通用詞義／文化斷層保持未知／統一推論順序／**名類判別**（ADJ-005：山名同名唯一，水名為性狀類名可多實例）。
-- 里數以 **0.35–0.42 km/里** 為擬合區間（中值 0.385）。
-- 黃河改道規則：河＝黃河中游穩定段錨定，下游改道不否決不鎖定。
-- 卷六至十八地理提及復用山經節點或保持 `pending_anchor`；新實體標注 `new_entity`。
-- 流程：工作文本 → 實體抽取 → 地理語義擬合 → KG v1 → 五臧草稿 → 屬性補充 → 後續經卷 → 圖譜更新 → LLM 衝突裁決 → 迭代交付。
-- 程序做檢查與計算，LLM 做語義裁決；人工覆核高於 LLM，LLM 高於自動提議。衝突裁決配套級聯見 `.claude/skills/conflict-adjudication/SKILL.md`。
+- 時代窗口 **4000–1000 BCE**；所有現實對應均為競爭假說（`proposed_pending_review`），待項目發起人終審覆核。
+- 基礎判斷邏輯（`docs/research-framework.md`、`projects/shanhaijing/docs/methodology-spec.md`）：
+  - **五層名稱證據禁令（§3.9）**：今名、漢以後地名、先秦戰國文獻名（禹貢/爾雅/周禮/楚辭）、俗名、音轉比附一律不作定位證據。
+  - **統一證據順序**：靜態地理形狀與水系拓撲 ＋ 嚴格經文八方位走向（`±22.5°` via `audit_bearings.py`，非山脈走勢） ＋ 4000–1000 BCE 物理/生態/人文特徵。
+  - **名類判別（ADJ-005＋F-0022）**：山名預設同一（同經重名或屬性衝突顯式裁決拆分）；水名為性狀類名可多實例（須附實測性狀依據）；「河」採 **F-0013 規則 A**（區域性強大水系通名，黃河僅為中原鏈預設實例）。
+  - **歷史變遷寫實底線**：分層交代長窗口內氣候演變（如非洲濕潤期早晚段）、核對窗口期原生生物分布（如撤銷美國境內九帶犰狳、保留北美負鼠）、區分地面可視與軌道視角、區分本地觀察者在場與遠距傳播未知。
+- 比例尺採 **0.35–0.42 km/里** 三檔帶符號並列（中值 0.385）；方案②算術網格自首站前向展開，僅作否定檢核帶（G-3）；層累只解釋放大不解釋縮水（F-0008）。
+- 卷六至十八地理提及復用山經節點，無法對齊者建 `status: "pending_anchor"` 佔位節點，新人文風物標 `new_entity`。
+- 程序做結構驗證、數值計算、覆蓋檢查與回寫執行；LLM 做語義判斷；**human > llm > auto**（人工覆核經 `apply_review.py` 持久化於 `ledgers/review-decisions.jsonl`）。
 
-唯一權威規格：`docs/research-framework.md`、`projects/shanhaijing/docs/methodology-spec.md`、`projects/shanhaijing/docs/data-model.md`。
+## 2. 已完成（截至 2026-12-12）
 
-## 2. 已完成（截至 2026-10-26）
+- **文本層**：三見證本對勘、872 條 `working-text.jsonl`（869 base 條目＋3 `witness-only`；`reading_status` 仍 `unreviewed`）、448 站點、26 篇概況。
+- **時代世界庫（`projects/shanhaijing/data/era/`）**：全量升級為 4000–1000 BCE 結構化卡片（`regions` 41、`region-properties` 38、`waters-era` 308、`courses` 55、`fauna-era` 156、`cultures-era` 63 含窗口外標記、`sites` 24、`palaeo-coast.json` 9 組古環境特徵，零未定義區域碼）。
+- **適配層與紅隊／走向校準**：五臧山經 26 子經全量適配包＋卷六至十八 13 卷三件套＋46 張 SVG 地圖；首輪六路紅隊完成（T-RT04–T-RT21 全結案）；2026-10-29 9 鏈嚴格走向重校準＋北二腿錯位修復結案（`audit_bearings.py --strict-b` A/B 層 **0 違背**）；2026-12-12 完成 5 鏈殘留水體/地標同步、5 張概要圖更新、13 份 `findings/` 歷史變遷與科學舉證勘誤。
+- **知識圖譜 KG v1**：**4,348 節點／4,620 提及／1,316 邊／13,257 屬性**（含 `spatial.coordinates` 828 條、`era.period` 1,791 條、卷 6–18 跨卷邊 11 條與聯想/演繹屬性 40 條；移除 28 條過期 `anchors.jsonl` 屬性；`kg_validate.py` 0 錯）。
+- **工具與 Agent/Skill**：26 個現役工具腳本（刪除 4 個廢棄/一次性腳本，修復 17 處工具缺陷），9 個 Agent（合併 `era-world-curator`）、12 個 Skill（合併 `name-semantics` 至 `semantic-correlation-matching`）。
+- **草稿**：`deliverables/draft-v1/`（18 卷結構版）＋ `deliverables/draft-v2/`（18 卷白話版，114 張本地圖含新增 11 張古地理/地景復原意象圖，零斷鏈、零重複、零孤兒圖）。
+- **一鍵回歸**：`python3 tools/shj/check_all.py --with-webapp`。
 
-- 文本層：三見證本對勘、869 條目 working text、異文分類、路線抽取（447 站點）。
-- 五臧山經 26 子經全量適配包（網格/映射/報告/逐句文檔/地圖五件套）＋分經概要圖 5＋五臧總體圖 1。
-- KG v1：4,334 節點／4,618 提及／1,805 邊／9,234 屬性——山經地理映射（980/980 全覆蓋）＋人文風物讀法（2,606 節點）＋associative/deductive 566 條＋框架書 739 待定錨節點＋786 條框架書關係邊。`kg_validate.py` 通過。
-- 卷六至十八 13 卷框架書適配三件套＋補丁地圖（復用 75／待錨 325／新增 408）。
-- 全書概要圖（太平洋中心視圖：美洲在中原以東）。
-- 草稿：`deliverables/draft-v1/`（結構版）＋ `deliverables/draft-v2/`（白話通順版，111 張本地實拍配圖，各卷嵌地圖）。
-- 裁決在案：ADJ-002 昆侖虛＝撒哈拉之眼（吉薩合併否決）；ADJ-003 燭龍＝極晝極夜＋極光（章尾山 60–70°N）；ADJ-004 兩河空檔採納 F-0007；ADJ-005 名類判別原則。全部 `proposed_pending_review`。
+## 3. 注意事項與已知張力
 
-## 3. 注意事項
-
-- working text 的 base 讀法仍為 `unreviewed`；不得宣稱讀法已全部確認。
-- 全部映射與裁決維持 `proposed_pending_review`，待項目發起人覆核。
-- 2026-10-26 清理：舊「映射組」方案工具與產物（kg_mapping_build/kg_mapping_review/kg_water_registry/kg_export_geography 及其 era/、review/ 產物）已刪除；render_dongci/zhongci 一次性渲染器已刪除；xici 四圖已補 spec 遷移至通用渲染器。
-- `review/` 僅存 `undirected-review.json`（kg_build 現役依賴）與 `semantic-referents.jsonl`（data-model 正式組件）。
+- `working-text.jsonl` 基礎讀法仍為 `unreviewed`，正式定稿前須確認實質異文讀法。
+- 全部映射與裁決維持 `proposed_pending_review`，待項目發起人終審確認。
+- `audit_bearings.py` 揭示 17 條非重校準鏈目前尚未設置 `fit_coords`（其中 `beici2`/`dongci1`/`xici3` 積石存在真實語義方位張力，已於 `AUDIT-2026-10-29` 公開留痕）。
+- `review/` 僅存 `undirected-review.json`；`ledgers/` 存 `cross-entry-links.jsonl`、`working-order-overrides.jsonl`、`variant-overrides.jsonl`（及後續人工覆核 `review-decisions.jsonl`）。
 
 ## 4. 下一步
 
-- 發起人覆核全部適配與裁決（ADJ-002–005）。
-- 紅隊審查（devils-advocate）與交付評估。
-- 山海經 web app（PRD/UI/UX/tech spec 文檔先行）。
-- `sites.jsonl`／`palaeo-coast.json`（時代世界庫擴建，需要時）。
+- Web App 寫實世界底圖升級、全 26 鏈 1:1 正式語義映射對齊與界面交互優化（進行中）。
+- 發起人終審覆核全部適配與裁決（使用 Web App 覆核標記＋`apply_review.py` 寫入帳本）。
+- 針對 17 條純網格鏈（特別是 `beici2`、`dongci1`、`xici3` 積石）之方位張力做後續專項裁決。

@@ -1,6 +1,6 @@
 # 架構 v4 / Architecture v4
 
-> 2026-10-21 · 對應研究框架 v4 與山海經規格 v4。
+> 2026-12-12（v4.1）· 對應研究框架 v4.1 與山海經規格 v4.1。
 
 ## 1. 分層 / Layers
 
@@ -40,51 +40,48 @@ docs/                 公共方法與規範，不含語料專用固定答案
 | 階段 / Stage | 主責 / Lead | 支援 / Support | 產物 / Output |
 |---|---|---|---|
 | 工作文本 | `textual-critic` | `devils-advocate` | entries、working text、異文與移段記錄 |
-| 實體抽取 | `entity-extractor` | `textual-critic` | nodes、mentions、textual edges |
-| 全量水體映射 | `semantic-matcher`、`palaeo-geographer` | 項目發起人、 `cross-validator` | 每個水體的候選、共享關係與歷史狀態，經人工確認 |
-| 時代世界 | `civilization-scout`、`palaeo-geographer` | `devils-advocate` | 有年代與來源的候選卡 |
-| 地理語義擬合 | `semantic-matcher` | `cross-validator` | candidates、judgments、semantic-fit attributes |
-| 初版圖譜 | `entity-extractor` | `cross-validator` | KG v1 與結構校驗結果 |
-| 草稿與屬性補充 | `shj-lead` | `entity-extractor`、`semantic-matcher` | 底層卷草稿、associative/deductive attributes |
-| 後續卷與圖譜更新 | `shj-lead`、`entity-extractor` | `semantic-matcher` | 後續卷草稿、復用與錨定關係 |
-| 衝突解決與迭代 | `cross-validator` | `textual-critic`、`devils-advocate` | LLM 裁決、合併記錄、指定草稿修訂 |
-| 交付與地圖 | `shj-lead` | `devils-advocate`、`palaeo-geographer` | 審查後的草稿、對照表與示意地圖 |
+| 實體抽取 | `entity-extractor` | `textual-critic` | 卷 1–5 基礎 nodes、mentions、textual edges |
+| 時代世界 | `era-world-curator` | `devils-advocate` | 有年代與來源的 4000–1000 BCE 卡片、`sites.jsonl`、`palaeo-coast.json` |
+| 子經與框架適配 | `classic-adapter` | `atlas-renderer`、`semantic-matcher` | 26 子經五件套＋13 框架卷三件套＋SVG 地圖 |
+| 初版圖譜與回歸 | `entity-extractor` | `cross-validator` | KG v1（4,348 節點）與 `check_all.py --with-webapp` 全綠 |
+| 盲評、衝突解決與紅隊 | `cross-validator`、`devils-advocate` | `semantic-matcher`、`textual-critic` | 盲測重判、`findings/F-*`、`adjudication-rec-*`、五步閉環回寫 |
+| 交付與 Web App | `shj-lead` | `atlas-renderer`、`devils-advocate` | `deliverables/draft-v1/v2/`、寫實互動 Web App 與審閱報告 |
 
-## 4. 現有工具 / Current tools
+## 4. 現有工具 / Current tools（26 支現役腳本）
 
 | 工具 / Tool | 職責 / Role |
 |---|---|
-| `fetch_sources.py` | 下載見證本；另可離線生成快照 manifest |
-| `ingest.py` | 從 base 建立穩定條目、主文與注疏分欄 |
-| `collate.py` | 見證本差異定位 |
-| `align_witness.py` | 條目定位、明成化本次序與讀法狀態 |
-| `classify_variants.py` | 異文分類提議與人工／LLM overrides |
-| `extract_routes.py` | 從 working text 抽取山經站點、方向、里數與水系 |
-| `era_frame.py` | 各篇獨立相對幾何、概況與里程差異報告 |
-| `cn_numerals.py` | 中文數字解析 |
-| `kg_build.py` | 將 LLM 抽取記錄展開為圖譜；無方向邊只接受已有 LLM 審核的輸出 |
-| `kg_v1_assemble.py` | 山經適配包映射 → era.candidate/era.state 屬性（冪等；覆蓋必須 100%） |
-| `kg_readings_build.py` | 逐句文檔的人文風物 LLM 讀法 → era.candidate/era.state（非 DOC 節點零遺漏） |
-| `kg_assoc_ded_build.py` | 賦義/功用（associative/deductive）記錄入庫 |
-| `kg_framework_build.py` | 卷六至十八實體入庫（pending_anchor 節點＋復用提及＋屬性） |
-| `kg_edges_build.py` | 框架書關係邊入庫（REL:FW；動態流向保留原文於 quote） |
-| `render_nanci_map.py` | 通用 spec 驅動子經地圖渲染（fit_coords/key_labels/雙列/溢出審計） |
-| `render_overview_map.py` | 概要圖與框架書補丁圖（多鏈/點位/context 鏈/經度環繞太平洋中心視圖） |
-| `build_shanjing_overview.py` | 全書概要 spec 彙編（26 鏈＋框架書點位） |
-| `draft_wuzang_build.py` | 草稿 draft-v1 組裝（18 卷；實體零遺漏核對） |
-| `localize_draft_images.py` / `embed_draft_maps.py` | 草稿配圖本地化／地圖嵌入 |
-| `kg_validate.py` | 本體、schema、引用、類型及第一版地理約束校驗；只報告語義衝突 |
+| `fetch_sources.py` / `ingest.py` | 下載見證本、生成快照 manifest、解析穩定條目與乾淨文本 |
+| `collate.py` / `align_witness.py` / `classify_variants.py` | 見證本差異定位、明成化本次序與異文分類 |
+| `cn_numerals.py` / `extract_routes.py` / `era_frame.py` | 中文數字解析、站點/水系抽取與各篇獨立相對幾何 |
+| `chain_grid.py` | 方案②算術里程網格展開（0.35/0.385/0.42 檢核帶） |
+| `kg_build.py` | 卷 1–5 基礎文本事實圖構建 |
+| `kg_v1_assemble.py` | 山經地理映射 → `era.candidate`/`era.state`/`era.period`/`spatial.coordinates` |
+| `kg_readings_build.py` | 逐句文檔人文風物 LLM 讀法入庫（非 DOC 節點零遺漏） |
+| `kg_assoc_ded_build.py` | 賦義/功用層入庫（涵蓋五臧 26 鏈＋框架書 13 卷） |
+| `kg_framework_build.py` | 卷 6–18 實體入庫（`pending_anchor` 節點＋復用提及＋坐標/窗口屬性） |
+| `kg_edges_build.py` | 框架書關係邊（`REL:FW`）與跨條目裁決邊（`REL:XLINK`）入庫 |
+| `apply_review.py` | 人工覆核決定寫入持久化帳本 `ledgers/review-decisions.jsonl` 並回套 KG |
+| `kg_validate.py` | 本體、schema、引用、類型及第一版地理約束校驗 |
+| `audit_bearings.py` | 五臧 26 鏈嚴格走向（A 層 `±22.5°`）、原文腿（B 層）與語義覆蓋（C 層）審計 |
+| `blind_pack.py` | 生成無名稱/無先驗盲測重判包（T-RT05） |
+| `render_nanci_map.py` / `render_overview_map.py` / `build_shanjing_overview.py` | Spec 驅動子經圖、概要圖、補丁圖與全書總圖渲染（內置溢出審計） |
+| `draft_wuzang_build.py` | 結構版草稿 `draft-v1` 組裝（18 卷） |
+| `s2t_convert.py` | 語料域優先簡轉繁與簡體殘留檢查工具 |
+| `webapp_export.py` | 導出 Web App JSON/JS 離線包、圖譜索引、SVG 與配圖同步 |
+| `check_all.py` | 一鍵全量回歸腳本（支援 `--with-webapp` 連同 `webapp/check_refs.py` 一併驗證） |
 
-語義候選生成、判斷、合併與草稿推理由 agent 產生結構化記錄；不得以硬編碼腳本代替。後續需要的任務生成、求解、交付與地圖工具，須在相應資料契約可用後新增，不引用已刪除的舊工具名。
+語義候選生成、判斷、合併與草稿推理由 LLM agent 產生結構化記錄；不得以硬編碼腳本代替。
 
-## 5. Agent 與 skill / Catalogue
+## 5. Agent 與 skill / Catalogue（9 名 Agent · 12 個 Skill）
 
-- 主持：`shj-lead`；runbook：`shj-era-mapping`。
+- 主持：`shj-lead`；總控 runbook：`shj-era-mapping`。
 - 文本：`textual-critic`；`source-ingest`、`witness-collation`、`transmission-error-tolerance`。
-- 實體與名稱：`entity-extractor`；`entity-graph-extraction`、`name-semantics`。
-- 時代世界：`civilization-scout`、`palaeo-geographer`；`era-world-modelling`。
-- 語義與框架：`semantic-matcher`；`semantic-correlation-matching`、`observer-frame`。
-- 一致性與紅隊：`cross-validator`、`devils-advocate`；`graph-cross-validation`。
+- 實體與圖譜：`entity-extractor`；`entity-graph-extraction`。
+- 時代世界：`era-world-curator`（合併原 `palaeo-geographer`＋`civilization-scout`）；`era-world-modelling`。
+- 適配與地圖：`classic-adapter`、`atlas-renderer`；`classic-adaptation`、`framework-books`。
+- 語義與框架：`semantic-matcher`；`semantic-correlation-matching`（整合原 `name-semantics`）、`observer-frame`。
+- 驗證、裁決與紅隊：`cross-validator`、`devils-advocate`；`graph-cross-validation`、`conflict-adjudication`。
 
 ## 6. 可重現與語義裁決 / Reproducibility and adjudication
 

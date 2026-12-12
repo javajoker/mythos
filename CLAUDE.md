@@ -9,7 +9,7 @@ Mythos tests ancient texts as possible records of real observations using reprod
 - **Scale**: evaluate 0.35–0.42 km/li as a range with sensitivity analysis, never a fixed 0.400 conversion.
 - **Sections**: model each section independently. Cross-section links need textual or accepted relational evidence; summed li is not automatically geographic span.
 - **Observer origin and anchors**: provisional candidates may seed the search as `initialization` anchors, with no evidential priority. Calibrate or replace them iteratively; only mutually confirmed landmarks become the consensus observer origin. Do not hardcode a conflated city datum.
-- **v1 geography constraint**: Books 1–5 are the only source of new `MTN/WAT/LND` nodes. Books 6–18 must reuse those nodes. Unresolved mentions become `pending_anchor` and go to LLM adjudication; code must not create a replacement node or select a mapping.
+- **v1 geography constraint**: Books 1–5 are the only source of `active` `MTN/WAT/LND` nodes. Books 6–18 reuse those nodes where justified; unresolved geographic mentions create `status: "pending_anchor"` placeholder nodes (validated by `kg_validate.py`) and go to LLM adjudication; code must never select a mapping.
 
 ## Foundational judgment logic for every corpus and agent
 
@@ -39,16 +39,21 @@ The authoritative details are `docs/research-framework.md` and `projects/shanhai
 - **Layered assertions**: separate `textual`, `semantic_fit`, `associative` and `deductive` attributes; use `stated/proposed/accepted/contested/rejected` honestly.
 - **Extensible ontology**: use `TYPE:SHJ-BB-S-EEE#n` node IDs and register predicates by entity type in `projects/shanhaijing/data/kg-ontology.json`.
 - **LLM-only semantics**: all entity/relation interpretation, candidate generation, mapping, merge/split and conflict adjudication are performed by LLM. Code only preserves memory, expands LLM-authored structure, validates references and counts coverage. It must not perform semantic processing.
-- **Water mappings before other anchors**: every WAT node first receives an LLM-reviewed real-world mapping with historical course/state changes and is confirmed by the initiator. Only then may other anchors be calibrated. Shared waters can anchor multiple mountains.
+- **Name-evidence ban (§3.9)**: Modern names, post-window literary toponyms (e.g., *Yugong*, *Erya*, *Zhouli*, *Chuci*), folk names, and phonetic matches are NEVER locating evidence. Use strictly: static shape & hydrological topology + strict per-leg text bearings (`±22.5°` via `audit_bearings.py`) + 4000–1000 BCE physical/ecological/human traits.
+- **Whole-scroll packages & historical states**: Every MTN/WAT/LND node receives an LLM-reviewed real-world candidate with verifiable 4000–1000 BCE historical states (`living/changed_course/diminished/marsh/ruin/gone/unknown`) and ≥1 tested rival (else capped `low`). When recalibrating any mountain chain, always sync associated `WAT`/`LND` records and overview specs simultaneously. Never hallucinate unverified paleochannels, anachronistic species ranges, or orbital-only landforms.
 - **Referent distinctions**: names sharing a root are not automatically one object. Specific hills, ranges, hollows and named neighbours need separate `reference.scope`; hydrological names may denote segments, branches, vanished parts or alternatives. Linked configurations remain hypotheses until every component is reviewed.
 - **No generated prose by scripts**: interpretation and reasoning are produced by LLM, not Python templates. Python may generate deterministic data products and verify counts.
 - **Coverage is not correctness**: every entry and mention must be accounted for, but unresolved items remain explicit.
 - **Reproducibility**: standard-library Python 3.9+, run from the repository root with `python3 -I`; preserve source manifests and judgment hashes.
 - Commit each finished task. Keep one concern per commit and run the relevant validation before committing.
 
-## Current state
+## Current state (updated 2026-12-12)
 
-Old interpretive drafts, maps, renderers and legacy graph outputs have been removed. The text pipeline has been rerun and its missing derived outputs restored. The new KG, drafts, semantic judgments and maps have not been generated. The era base remains seed data and no v4 red-team review has occurred.
+- **Text layer**: 3 witnesses collated, `working-text.jsonl` (872 rows: 869 base + 3 witness-only; `unreviewed` base readings permitted for `proposed_pending_review` hypotheses), 448 stations, 26 sub-classic profiles.
+- **Era World Base (`projects/shanhaijing/data/era/`)**: Upgraded to 4000–1000 BCE schema (`from/to/state/source` across all tables, 0 undefined region codes), including `sites.jsonl` (24 sites) and `palaeo-coast.json` (9 Holocene features).
+- **Adaptation & KG v1**: All 26 Mountain Classic sub-packages + 13 Framework Book packages completed, red-team Round-1 adjudicated, 2026-10-29 strict-bearing recalibration closed (`audit_bearings.py` A/B layers 0 violations), and 2026-12-12 WAT/LND & palaeogeographical audit completed. KG v1 = **4,348 nodes / 4,620 mentions / 1,316 edges / 13,257 attributes** (incl. `spatial.coordinates` & `era.period` + Books 6–18 `associative`/`deductive` attributes).
+- **Deliverables & Webapp**: `deliverables/draft-v1/` (18 books), `deliverables/draft-v2/` (18 vernacular books, 114 unique images, 0 broken/orphan links), 46 SVG maps, `projects/shanhaijing/webapp/`. All mappings remain `proposed_pending_review` pending initiator final confirmation.
+- **Regression command**: `python3 tools/shj/check_all.py --with-webapp`.
 
 ## Layout
 

@@ -72,43 +72,34 @@
 - 值格式：`geo_point` 為 `{"lat": 25.5, "lon": 111.5}`；`year_range` 為 `[from, to]` 兩個整數年，BCE 為負且 `from <= to`；`geometry` 為含 `type` 與 `coordinates` 的 GeoJSON 類物件；`object` 為 JSON 物件；`string` 為字串；`any` 可為任何 JSON 值。
 - `confidence` 可為空；沒有判斷記錄時不得填入確定數值或把 `proposed` 改為 `accepted`。
 
-## 3. 時代語義判斷 / Era and semantic judgments
+## 3. 時代語義判斷與適配包 / Era adaptation packages（2026-12-12 現行架構）
 
-位於 `projects/shanhaijing/data/derived/era/`：
+位於 `projects/shanhaijing/data/derived/era/adaptation/`（早期草案中的 `candidates.jsonl`、`judgments.jsonl`、`relation-judgments.jsonl`、`water-mappings.jsonl`、`mountain-mappings.jsonl`、`mapping-groups.jsonl`、`water-hypotheses.jsonl`、`anchors.jsonl`、`mapping.jsonl` 與 `review/semantic-referents.jsonl` 已隨整包適配流水線取代而廢止）：
 
 | 檔案 / File | 必要內容 / Required content |
 |---|---|
-| `candidates.jsonl（已廢止，ADJ-2026-10-26：判斷記錄改由適配包 mappings＋attributes.jsonl 承載）` | 實體、候選、年代、當時狀態、物理屬性、一般性來源與對立候選組 |
-| `judgments.jsonl（已廢止，同上）` | 遮蔽輸入雜湊、模型、提示版本、樣本、逐維分數、證據與理由 |
-| `relation-judgments.jsonl（已廢止，同上）` | 兩個候選之間的關係是否成立、證據、樣本與理由 |
-| `water-hypotheses.jsonl` | LLM／發起人提出的水體候選假說，可含分段、部分重合、消失、改道與人工渠道狀態 |
-| `semantic-referents.jsonl` | 名稱相近但指稱不同的對象、scope、來源條目與未決候選；位於 `data/derived/review/` |
-| `mapping-groups.jsonl` | LLM 授權的篇段與錨點映射組，含競爭候選、歷史狀態、理由與限制 |
-| `water-mappings.jsonl` | 每個水體的完整映射審核記錄：共享山體、候選、歷史狀態、證據與人工決定 |
-| `mountain-mappings.jsonl` | 每個山體的完整映射審核記錄：篇段、候選、歷史狀態、證據與人工決定 |
-| `anchors.jsonl` | 錨點實體與候選、角色、坐標、推進方向、支持條目、校準狀態、迭代記錄與共識狀態 |
-| `mapping.jsonl` | 目前有效的對應、狀態、可信度、對立候選、支持與違反關係 |
+| `specs/<slug>.json` | 方案②站點清單、腿程方位/里數、首站語義錨、`breaks`（多源拼接點）與 `deviations`（走向偏差豁免） |
+| `<slug>-station-grid.jsonl` | 0.35 / 0.385 / 0.42 km/里三檔展開與經緯檢核帶（G-3 否定工具） |
+| `<slug>-mappings.jsonl`（26 山經＋13 框架卷） | 每實體主候選、`rival_candidates`、演化邏輯、`modern_mountain`/`modern_water`、置信度、衝突與未知 |
+| `<slug>-adaptation.md` | 里程三檔帶符號核算表、山系段粒度對照表、水系拓撲與衝突總結 |
+| `<slug>-sentence-analysis.md` | 四段式逐條展開（人文風物讀法來源，由 `kg_readings_build.py` 結構化入庫） |
+| `*-assoc-ded.jsonl`（26 山經＋`framework-books-assoc-ded.jsonl`） | `associative.symbolism` 與 `deductive.utility` 記錄 |
+| `bookNN-edges.jsonl` | 卷 6–18 LLM 抽取關係邊（`kg_edges_build.py` 入庫為 `REL:FW`） |
+| `specs/<slug>-map.json` / `specs/*-overview.json` | SVG 地圖唯一事實源（含 `fit_coords`、`breaks`、圖例、頁腳） |
+| `projects/shanhaijing/ledgers/cross-entry-links.jsonl` | LLM/人工裁決之跨條目同實體或共享水體連接邊（入庫為 `REL:XLINK`） |
+| `projects/shanhaijing/ledgers/review-decisions.jsonl` | 項目發起人覆核決定持久化帳本（由 `apply_review.py` 維護，重建 KG 自動回套） |
 
-`water-mappings.jsonl` 必須覆蓋全部 WAT 節點。每筆初始為 `mapping_status: pending`、`candidates: []`、`historical_states: []`，由 LLM 填入競爭候選與狀態，項目發起人確認後才可更新為接受。共用同一水體的山體記入 `shared_mountains`，可作跨山系語義錨點。
-
-水體歷史狀態至少區分 `living`、`changed_course`、`diminished`、`marsh`、`ruin`、`gone`、`unknown`；人工運河、環狀渠道、沼澤化與水質或含沙量改變用 `hydrology.history` 和 `hydrology.formation` 記錄。動態流向只作原文線索，候選比較可用無方向連接。
-
-初始化錨點使用 `role: initialization`、`status: provisional`，只作演算法起點，不增加證據權重。每筆另記 `direction`（如 `backward`）、`seed_sections`、對立候選和 `calibration_history`；後續可改為 `calibrated`、`replaced` 或 `rejected`。多個初始化錨點可聯合求解，只有經共同關係驗證者才進入共識。
-
-每個實體至少三個候選、至少兩個大區；沒有對立候選的結果只能保留為未決，不得標為接受。
+水體歷史狀態至少區分 `living`、`changed_course`、`diminished`、`marsh`、`ruin`、`gone`、`unknown`；每個實體至少記錄一個已測試的對立候選或書面說明（否則置信度封頂 `low`）。KG 屬性已啟用 `era.candidate`、`era.state`、`era.period`（`[-4000, -1000]`）、`spatial.coordinates`（優先取 `fit_coords`）、`associative.symbolism` 與 `deductive.utility`。
 
 ## 4. LLM 衝突與合併 / LLM conflict decisions
 
-`data/derived/kg/conflict-decisions.jsonl`：
+LLM 衝突裁決與完整證據鏈分別記錄於：
+- 專項裁決與發現：`projects/shanhaijing/findings/adjudication-rec-NNN.md` 與 `F-NNNN-*.md`；
+- 總裁決日誌：`projects/shanhaijing/findings/conflict-resolutions.md`；
+- 機器可執行跨條目邊：`projects/shanhaijing/ledgers/cross-entry-links.jsonl`；
+- 發起人覆核帳本：`projects/shanhaijing/ledgers/review-decisions.jsonl`。
 
-```json
-{"conflict":"CFT:example","subjects":["MTN:SHJ-02-3-008#1"],"predicate":"era.candidate","decision":"unresolved","rationale":"……","evidence":[{"entry":"SHJ-02-3-008","quote":"……"}],"decided_by":"llm","model":"……","prompt_version":"……","input_hash":"……","review_status":"pending","updates":[]}
-```
-
-- `decision`：`merge`、`split`、`accept_variant`、`keep_both`、`revise`、`unresolved`。
-- 合併保留首發節點 ID，其他節點標為 `merged`；不得刪除歷史提及。
-- 人工覆核高於 LLM，LLM 高於自動提議。程序只驗證並執行 `updates`，不生成語義理由。
-- 人可讀日誌為 `projects/shanhaijing/findings/conflict-resolutions.md`。
+人工覆核高於 LLM，LLM 裁決高於自動提議；程序只驗證並執行已登記的結構變更，不生成語義理由。
 
 ## 5. 類型與擴展 / Types and extensibility
 

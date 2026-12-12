@@ -39,9 +39,9 @@ Mythos 是一個開放研究項目：把古籍、神話與傳說視為可能保�
 | [tools/shj/](tools/shj) | 文本處理、路線分析與圖譜結構校驗工具 |
 | [.claude/](.claude/) | 研究 agent 與 skill |
 
-## 目前狀態
+## 目前狀態（2026-12-12 更新）
 
-舊解釋草稿、舊地圖和舊圖譜已清除。文本層已重新生成；新知識圖譜、草稿、語義判斷和地圖待依框架 v4 建立。時代世界庫仍是種子資料，新版本尚未進行紅隊審查。
+《山海經》子項目已完成文本對勘（869 條目／448 站點）、4000–1000 BCE 時代世界庫升級（含 `sites.jsonl` 與 `palaeo-coast.json`）、全 18 卷適配包（26 山經鏈＋13 框架卷）、KG v1（4,348 節點／1,316 邊／13,257 屬性）、首輪六路紅隊審查、嚴格走向重校準（`audit_bearings.py` A/B 層零違背）、白話配圖讀本（`draft-v2`，114 張配圖）及互動式 Web App。全部地理對應仍維持 `proposed_pending_review`，待項目發起人終審覆核；詳見 [審閱與更新報告](docs/audit-report-2026-12.md) 與 [山海經子項目狀態](projects/shanhaijing/README.md)。
 
 ---
 
@@ -56,7 +56,11 @@ The iterative v4 pipeline is: working text → entity extraction → geographic 
 
 Every corpus follows the same judgment order: source evidence → static shape and physical features → ancient general semantics → period candidates → symmetric evaluation → confidence and unknowns. Later names and modern classifications cannot reverse causality; modern flow and missing transmission chains are not standalone vetoes, and unknown mechanisms remain unknown.
 
-See the [research framework](docs/research-framework.md), [SHJ specification](projects/shanhaijing/docs/methodology-spec.md), and [current SHJ status](projects/shanhaijing/README.md).
+## Current Status (2026-12-12)
+
+The Shanhaijing sub-project has completed witness collation (869 base entries / 448 stations), the upgraded 4000–1000 BCE era-world base (including `sites.jsonl` and `palaeo-coast.json`), all 18-book adaptation packages (26 mountain chains + 13 framework books), KG v1 (4,348 nodes / 1,316 edges / 13,257 attributes), Round-1 six-track red-team review, strict bearing recalibration (0 A/B-layer violations), illustrated vernacular drafts (`draft-v2`, 114 images), and the interactive Web App. All mappings remain `proposed_pending_review` pending initiator confirmation.
+
+See the [research framework](docs/research-framework.md), [SHJ specification](projects/shanhaijing/docs/methodology-spec.md), [2026-12 audit report](docs/audit-report-2026-12.md), and [current SHJ status](projects/shanhaijing/README.md).
 
 ## License
 

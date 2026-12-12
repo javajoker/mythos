@@ -21,20 +21,21 @@
 
 ## 目前狀態 / Current state
 
-> 2026-10-26 更新。全部映射與裁決為競爭假說（`proposed_pending_review`），待發起人覆核。
+> 2026-12-12 更新。全部映射與裁決為競爭假說（`proposed_pending_review`），待發起人終審覆核。
 
-- 文本層：三見證本快照 manifest、869 條 working text（base 讀法仍 `unreviewed`）、對勘/移段/異文分類、447 個山經站點與 26 個篇末總數。
-- 適配層：五臧山經 26 子經五件套（站點網格/逐實體映射/適配報告/逐句文檔/SVG 地圖，見 `data/derived/era/adaptation/`）＋卷六至十八 13 卷框架書三件套＋補丁圖；概要圖 7 張（分經 5＋五臧總體＋全書太平洋中心視圖）。
-- 圖譜：KG v1 = 4,334 節點／4,618 提及／1,805 邊／9,234 屬性（地理映射全覆蓋＋人文風物讀法＋associative/deductive＋框架書待定錨與關係）。
-- 草稿：`deliverables/draft-v1/`（結構版）與 `deliverables/draft-v2/`（白話通順版，869 條目、111 張本地配圖、各卷嵌地圖）。
-- 裁決：ADJ-002 昆侖虛＝撒哈拉之眼；ADJ-003 燭龍＝極晝極夜＋極光；ADJ-004 兩河採納 F-0007；ADJ-005 名類判別（見 `findings/`）。
-- Web App：`webapp/`（文檔在 `webapp/docs/`；本地 `python3 -m http.server` 於 webapp/ 後開 index.html——世界地圖/卷目錄/實體庫/裁決記錄）。
-- 待完成：發起人覆核全部適配與裁決；紅隊審查。
+- **文本層**：三見證本快照 manifest、872 條 `working-text.jsonl`（869 base 條目＋3 `witness-only`，base 讀法仍 `unreviewed`）、對勘/移段/異文分類、448 個山經站點與 26 個篇末總數。
+- **時代世界庫（`data/era/`）**：全量補齊 4000–1000 BCE `from/to/state/source`，零未定義區域碼；新建 `sites.jsonl`（24 遺址/地標）與 `palaeo-coast.json`（9 組古環境特徵）。
+- **適配層**：五臧山經 26 子經五件套（含 2026-10-29 嚴格走向重校準與 2026-12-12 殘留水體/地標全量同步）＋卷六至十八 13 卷框架書三件套＋46 張 SVG 地圖；`audit_bearings.py --strict-b` A/B 層 0 違背。
+- **知識圖譜 KG v1**：**4,348 節點／4,620 提及／1,316 邊／13,257 屬性**（含 `spatial.coordinates` 828、`era.period` 1,791、卷 6–18 跨卷邊 11 與聯想/演繹屬性 40；`kg_validate.py` 0 錯）。
+- **草稿與配圖**：`deliverables/draft-v1/`（18 卷結構版）與 `deliverables/draft-v2/`（18 卷白話配圖版，114 張本地圖含 11 張古地理/地景復原圖，零斷鏈、零重複、零孤兒圖）。
+- **紅隊與裁決**：首輪六路紅隊完成（T-RT04–T-RT21 結案），`findings/` 38 份檔案完成歷史變遷與科學勘誤同步（詳 `docs/audit-report-2026-12.md`）。
+- **Web App**：`webapp/`（世界地圖、卷閱讀、事物庫、關係圖譜、時光地圖、研究檔案、覆核工具；本地 `python3 -m http.server` 於 `webapp/` 運行，亦支援 `file://` 離線開啟）。
+- **待完成**：發起人終審覆核全部適配與裁決；17 條純網格鏈方位張力後續專項裁決。
 
-## 重現文本層 / Reproduce the text layer
+## 一鍵回歸與重現 / Reproduce & validate
 
 ```bash
-# 文本層
+# 文本層（僅原始見證本變動時重跑）
 python3 -I tools/shj/fetch_sources.py --manifest-only
 python3 -I tools/shj/ingest.py
 python3 -I tools/shj/collate.py
@@ -43,18 +44,9 @@ python3 -I tools/shj/classify_variants.py
 python3 -I tools/shj/extract_routes.py
 python3 -I tools/shj/era_frame.py
 python3 -I tools/shj/kg_build.py
-# 適配與圖譜（語義內容由 LLM 產生於 era/adaptation/，工具只做組裝與核對）
-python3 tools/shj/kg_v1_assemble.py        # 山經地理映射屬性
-python3 tools/shj/kg_readings_build.py     # 人文風物讀法
-python3 tools/shj/kg_assoc_ded_build.py    # 賦義/功用層
-python3 tools/shj/kg_framework_build.py    # 卷六至十八實體
-python3 tools/shj/kg_edges_build.py        # 框架書關係邊
-python3 -I tools/shj/kg_validate.py --require-graph
-# 地圖與草稿
-python3 tools/shj/render_nanci_map.py <specs/…-map.json>     # 子經圖
-python3 tools/shj/render_overview_map.py <specs/…json>       # 概要/補丁圖
-python3 tools/shj/build_shanjing_overview.py                 # 全書概要 spec
-python3 tools/shj/draft_wuzang_build.py                      # draft-v1
+
+# 一鍵全量回歸（KG 組裝＋人工覆核帳本＋本體校驗＋走向審計＋46 張 SVG 渲染與溢出審計＋草稿重建＋Web App 導出與引用檢查）
+python3 tools/shj/check_all.py --with-webapp
 ```
 
 
