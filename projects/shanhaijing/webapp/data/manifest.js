@@ -20,7 +20,7 @@ window.SHJ_DATA=window.SHJ_DATA||{};window.SHJ_DATA["manifest"]={
   "points_matched": 402,
   "palaeo_features": 9
  },
- "adjudications": 38,
+ "adjudications": 39,
  "images": 114,
  "map_svgs": 46
 };

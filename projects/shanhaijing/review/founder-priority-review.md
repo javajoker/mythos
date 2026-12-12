@@ -1,0 +1,46 @@
+# 發起人高優先終審覆核清單（Founder Priority Review Pack）
+
+> 生成日期：2026-12-12 · 原則：`human > llm > auto`
+> 使用方式：在 Web App 的 [review.html](../webapp/review.html) 或各實體詳情頁標記「採納／存疑／否決」，匯出 `review-actions.jsonl` 後執行：
+> ```bash
+> python3 tools/shj/apply_review.py review-actions.jsonl
+> python3 tools/shj/check_all.py --with-webapp
+> ```
+> 所有人工決定將自動持久化至 `projects/shanhaijing/ledgers/review-decisions.jsonl`，後續重跑 `check_all.py` 不會覆蓋遺失。
+
+---
+
+## 一、核心框架與關鍵錨點（優先級 P0 — 影響全局）
+
+| 編號 | 議題 | 現行假說（`proposed_pending_review`） | 核心張力／待裁決點 | 檔案與入口 |
+|---|---|---|---|---|
+| **PR-01** | 昆侖之丘（ANC-01） | 吉薩高地金字塔—陵寢群（`SHJ-02-3-008`） | 全西山經與舊大陸西段起始坐標錨 | `findings/adjudication-rec-001.md` / `MTN:SHJ-02-3-008#1` |
+| **PR-02** | 昆侖之虛（ADJ-002） | 撒哈拉之眼／理查特構造（`SHJ-11-1-012`） | (a) 40 km 地面步行可視限度；(b) 非洲濕潤期水系 vs 晚段流沙跨期層累 | `findings/adjudication-rec-002.md` |
+| **PR-03** | 兩河文明空檔（F-0007） | 山經體例性缺席（全新世沖積平原無山鏈）；框架書「承擔說」降為假說 | 鎖定「全書未覆蓋盲區」或重做不依賴「昆侖虛東南」方位的獨立物產檢索 | `findings/F-0007-mesopotamia-gap-survey.md` |
+| **PR-04** | 「河」字通名規則（F-0013） | 規則 A：區域性強水系通名（黃河為中原預設、尼羅/塔里木為西/北實例） | 影響西三、北一、中五多條水系解讀 | `findings/F-0013-he-generic-adjudication.md` |
+| **PR-05** | 東山經美洲主體（F-0019） | 維持美洲四鏈（東一阿巴拉契亞、東二美東→佛州礁島、東三佛州→哥倫比亞水路、東四佛州聖約翰斯河） | 已撤銷美國九帶犰狳、保留原生負鼠；確認東二/東三/東四 10-29 重校準終案 | `findings/F-0019-dongshan-six-candidate-test.md` |
+
+---
+
+## 二、十七條非重校鏈結構性方位張力（優先級 P1 — 見 `F-0025`）
+
+| 編號 | 子經 | 實測 `>45°` 腿數 | 待裁決選項 | 檔案 |
+|---|---|---:|---|---|
+| **PR-06** | `dongci1`（東次一經） | 4 / 11（僅 1 腿 `≤22.5°`） | A：維持阿巴拉契亞並登記山脊斜走簡記正南；B：西移五大湖西側嚴格正南線 | `findings/F-0025-17chains-bearing-review.md` |
+| **PR-07** | `beici2`（北次二經） | 9 / 15 | A：調整 #13 姑灌位置並正式登記 `breaks: [15]`（跨戈壁至貝加爾南）；B：沿 112°E 嚴格正北重配 | `findings/F-0025-17chains-bearing-review.md` |
+| **PR-08** | `zhongci8` & `zhongci11`（中八／中十一） | 9/22 與 29/47 | A：確立「水系拓撲錨優先於多源長鏈八方位」分級規則；B：拆分中十一（48 站）為 2–3 層累片段重驗 | `findings/F-0025-17chains-bearing-review.md` |
+| **PR-09** | `zhongci9` & `zhongci12`（中九／中十二） | 7/15 與 8/14 | 確認岷山—三峽與洞庭—幕阜以長江/洞庭水系拓撲為主導 | `findings/F-0025-17chains-bearing-review.md` |
+| **PR-10** | `xici3` #14 積石之山（F-0017） | 反向南偏東 ~680 km | 維持阿斯旺（文本插條）或降回利比亞沙漠西行線內候選 | `findings/F-0017-jishi-aswan-conflict.md` |
+
+---
+
+## 三、關鍵區域與文本校勘終審（優先級 P1–P2）
+
+| 編號 | 議題 | 現況摘要 | 檔案 |
+|---|---|---|---|
+| **PR-11** | 南山二/三經分工（F-0014 / 10-29 重校） | 南二改幕阜山→天目山（良渚）→舟山；南三嶺南—越北沿海 | `findings/F-0014-nanci2-3-coverage-conflict.md` |
+| **PR-12** | 北三終點與章尾山極圈候選（F-0018 / RT-B04） | 北三終點改北貝加爾湖北岸；章尾山＝泰梅爾（主）／科拉（對立） | `findings/F-0018-zhangwei-arctic-decoupling.md` |
+| **PR-13** | 洞庭與中五玄扈之水（F-0020 / F-0021） | 玄扈＝黃河三門峽—孟津段；洞庭＝全新世河網澤國（撤回糈用稌） | `findings/F-0020-xuanhu-water.md`、`findings/F-0021-dongting-vs-poyang.md` |
+| **PR-14** | 跨經同名山水總表（F-0022 / ADJ-005） | 豐/衡/丙/共/少/嚻/肥/箕尾拆分；滽滿之水與食水跨鏈共享 | `findings/F-0022-homonym-cross-classic.md` |
+| **PR-15** | 基礎工作本實質異文讀法（`working-text.jsonl`） | 872 條記錄目前 `reading_status: "unreviewed"`，待依 `data/derived/collation/` 逐批確認實質異文並寫入 `ledgers/variant-overrides.jsonl` | `data/derived/working-text.jsonl`、`ledgers/variant-overrides.jsonl` |
+| **PR-16** | `undirected-review.json` 跨經複核項 | 定期複核無向衝突隊列並透過 `apply_review.py` 結案 | `review/undirected-review.json` |

@@ -939,23 +939,53 @@ async function bootEntities() {
 }
 
 /* ── 事物詳情 ───────────────────────────── */
-/* ── 覆核工具（研究者用）─────────────────── */
+/* ── 覆核工具（研究者用：含發起人高優先待審核心清單）─────────────────── */
 async function bootReview() {
   const main = document.getElementById('review-main');
   const NAMES = { accepted: '採納', contested: '存疑', rejected: '否決' };
+  const PRIORITY_ITEMS = [
+    { id: 'PR-01', title: '昆侖之丘（ANC-01 起始坐標錨）', note: '吉薩高地金字塔—陵寢群（西三核心錨）', map: 'index.html?entry=SHJ-02-3-008', entity: 'entity.html?id=MTN%3ASHJ-02-3-008%231', doc: 'adjudications.html' },
+    { id: 'PR-02', title: '昆侖之虛（ADJ-002）', note: '撒哈拉之眼／理查特構造（地面可視限度與濕期分層）', map: 'index.html?entry=SHJ-11-1-012', entity: 'entity.html?id=LND%3ASHJ-11-1-012%231', doc: 'adjudications.html' },
+    { id: 'PR-03', title: '兩河文明空檔（F-0007）', note: '山經體例性缺席（波斯灣海侵沖積平原無山鏈）與框架書定位', map: 'index.html?lon=45&lat=32&z=5', entity: '', doc: 'adjudications.html' },
+    { id: 'PR-04', title: '東山經美洲四鏈（F-0019）', note: '東一阿巴拉契亞、東二佛州礁島、東三哥倫比亞水路、東四聖約翰斯河', map: 'index.html?chain=dongci3', entity: '', doc: 'adjudications.html' },
+    { id: 'PR-05', title: '東次一經走向偏折（F-0025）', note: '阿巴拉契亞西南偏南 215°–235° vs 原文記正南（4/11 腿 >45°）', map: 'index.html?chain=dongci1', entity: '', doc: 'adjudications.html' },
+    { id: 'PR-06', title: '北次二經多折與跳接（F-0025）', note: '呂梁→內蒙多折（9/15 腿 >45°）＋ #15→#16 跨戈壁至貝加爾南', map: 'index.html?chain=beici2', entity: '', doc: 'adjudications.html' },
+    { id: 'PR-07', title: '中次八／十一經水系優先（F-0025）', note: '雎漳洈三級嵌套＆淮漢分水嶺 vs 長鏈 2.4× 層累與方位偏折', map: 'index.html?chain=zhongci11', entity: '', doc: 'adjudications.html' },
+    { id: 'PR-08', title: '積石之山阿斯旺反向張力（F-0017）', note: '阿斯旺距吉薩 ~680 km 南偏東 vs 西三西行主軸', map: 'index.html?entry=SHJ-02-3-014', entity: 'entity.html?id=MTN%3ASHJ-02-3-014%231', doc: 'adjudications.html' },
+    { id: 'PR-09', title: '南次二經重校（F-0014 / 10-29）', note: '幕阜山→天目山（良渚太湖）→舟山島鏈', map: 'index.html?chain=nanci2', entity: 'entity.html?id=MTN%3ASHJ-01-2-002%231', doc: 'adjudications.html' },
+    { id: 'PR-10', title: '北次三經終點與章尾山（F-0018）', note: '北貝加爾湖北岸終點；章尾山＝泰梅爾／科拉極圈候選', map: 'index.html?chain=beici3', entity: '', doc: 'adjudications.html' },
+  ];
   function render() {
     const q = Object.values(Store.reviewQueue());
     main.innerHTML = `<h1>覆核工具（研究者用）</h1>
-      <p class="notice">這是給研究者使用的頁面，一般讀者可以略過。</p>
-      <p class="muted">在實體頁對候選屬性點「採納／存疑／否決」後在此匯出覆核包（JSONL），
-      放入倉庫後執行 <span class="mono">python3 tools/shj/apply_review.py &lt;文件&gt;</span> 回寫 KG（status: accepted/contested/rejected）。</p>
-      <p>隊列中：<strong>${q.length}</strong> 條</p>
-      ${q.length ? `<table class="attr-table"><thead><tr><th>屬性 ID</th><th>決定</th><th>日期</th></tr></thead><tbody>` +
+      <p class="notice">這是給研究者與項目發起人使用的覆核入口；全庫所有古今對應在未經人工簽核前均維持 <code>proposed_pending_review</code>。</p>
+      <p class="muted">在任意實體詳情頁點「採納／存疑／否決」後在此匯出 JSONL，放入倉庫執行
+      <span class="mono">python3 tools/shj/apply_review.py review-actions.jsonl</span>，決定會持久化至 <span class="mono">ledgers/review-decisions.jsonl</span> 並經 <span class="mono">check_all.py</span> 自動保留。</p>
+
+      <h2 class="sub-head">目前本機覆核隊列（${q.length} 條）</h2>
+      ${q.length ? `<div class="table-wrapper" tabindex="0" role="region" aria-label="覆核隊列表"><table class="attr-table"><thead><tr><th>屬性 ID</th><th>決定</th><th>日期</th></tr></thead><tbody>` +
         q.map(a => `<tr><td class="mono">${App.esc(a.attribute_id)}</td><td>${NAMES[a.decision] || a.decision}</td><td>${App.esc(a.date)}</td></tr>`).join('') +
-        '</tbody></table>' : '<p class="muted">（空——到「收錄的事物」逐條覆核）</p>'}
-      <p style="margin-top:14px">
-        <button id="rev-export" class="rev-btn on" ${q.length ? '' : 'disabled'}>導出覆核包（review-actions.jsonl）</button>
-        <button id="rev-clear" class="rev-btn" ${q.length ? '' : 'disabled'}>清空隊列</button></p>`;
+        '</tbody></table></div>' : '<p class="muted">（隊列目前為空——可從下方優先清單或「收錄的事物」進入實體頁逐條標記）</p>'}
+      <p style="margin-top:12px">
+        <button type="button" id="rev-export" class="rev-btn on" ${q.length ? '' : 'disabled'}>導出覆核包（review-actions.jsonl）</button>
+        <button type="button" id="rev-clear" class="rev-btn" ${q.length ? '' : 'disabled'}>清空隊列</button></p>
+
+      <h2 class="sub-head">發起人高優先待審核心議題（Top ${PRIORITY_ITEMS.length}）</h2>
+      <p class="muted">完整 16 項優先清單（含 872 條基礎文本異文校勘待審說明）見倉庫 <span class="mono">projects/shanhaijing/review/founder-priority-review.md</span>。</p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="高優先待審議題清單">
+      <table class="attr-table">
+        <thead><tr><th>編號</th><th>核心議題</th><th>張力／裁決要點</th><th>快捷入口</th></tr></thead>
+        <tbody>${PRIORITY_ITEMS.map(it => `<tr>
+          <td class="mono">${it.id}</td>
+          <td><strong>${App.esc(it.title)}</strong></td>
+          <td>${App.esc(it.note)}</td>
+          <td class="rev-cell">
+            <a class="card-btn" href="${it.map}">地圖定位</a>
+            ${it.entity ? `<a class="card-btn" href="${it.entity}">實體覆核</a>` : ''}
+            <a class="card-btn" href="${it.doc}">研究檔案</a>
+          </td>
+        </tr>`).join('')}</tbody>
+      </table></div>`;
     const ex = document.getElementById('rev-export');
     if (ex) ex.onclick = () => {
       const blob = new Blob([Store.reviewExport()], { type: 'application/jsonl' });
