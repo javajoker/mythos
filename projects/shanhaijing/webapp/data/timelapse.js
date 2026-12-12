@@ -360,7 +360,7 @@ window.SHJ_DATA=window.SHJ_DATA||{};window.SHJ_DATA["timelapse"]={
       "entry": "SHJ-03-3-001",
       "lon": 117.6,
       "lat": 38.8,
-      "label": true,
+      "label": false,
       "shapes": {
         "wet": {
           "rx": 2.3,
@@ -381,7 +381,7 @@ window.SHJ_DATA=window.SHJ_DATA||{};window.SHJ_DATA["timelapse"]={
       "id": "w-taihu",
       "name": "具區—古太湖濕地",
       "reading": "太湖—杭嘉湖全新世潟湖與良渚水網",
-      "entry": "SHJ-01-2-002",
+      "entry": "SHJ-01-2-007",
       "lon": 120.2,
       "lat": 31.1,
       "label": true,

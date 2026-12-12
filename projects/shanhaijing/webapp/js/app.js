@@ -285,6 +285,7 @@ const App = (() => {
       cardEl.setAttribute('role', 'dialog');
       cardEl.setAttribute('aria-modal', 'false');
       cardEl.setAttribute('aria-label', '詳情說明');
+      cardEl.setAttribute('tabindex', '-1');
       cardEl.hidden = true;
       document.body.appendChild(cardEl);
       document.addEventListener('keydown', ev => {
@@ -307,8 +308,10 @@ const App = (() => {
     });
     cardEl.hidden = false;
     cardEl.scrollTop = 0;
-    requestAnimationFrame(() => cardEl.classList.add('open'));
-    closeBtn.focus();
+    requestAnimationFrame(() => {
+      cardEl.classList.add('open');
+      cardEl.focus({ preventScroll: true });
+    });
   }
   function closeDetail() {
     if (!cardEl) return;
@@ -542,10 +545,15 @@ async function bootIndex() {
           ev.preventDefault();
           activeIdx = (activeIdx - 1 + curHits.length) % curHits.length;
           syncActive();
-        } else if (ev.key === 'Enter') {
+        } else if (ev.key === 'Enter' && curHits.length) {
+          ev.preventDefault();
+          ev.stopPropagation();
           const idx = activeIdx >= 0 ? activeIdx : 0;
-          const btn = searchResults.querySelector(`.ms-item[data-idx="${idx}"]`);
-          if (btn) { ev.preventDefault(); btn.click(); }
+          const it = curHits[idx];
+          if (it) {
+            searchResults.hidden = true;
+            map.focusItem(it, true);
+          }
         }
       });
       document.addEventListener('click', ev => {
@@ -944,15 +952,15 @@ async function bootReview() {
   const main = document.getElementById('review-main');
   const NAMES = { accepted: '採納', contested: '存疑', rejected: '否決' };
   const PRIORITY_ITEMS = [
-    { id: 'PR-01', title: '昆侖之丘（ANC-01 起始坐標錨）', note: '吉薩高地金字塔—陵寢群（西三核心錨）', map: 'index.html?entry=SHJ-02-3-008', entity: 'entity.html?id=MTN%3ASHJ-02-3-008%231', doc: 'adjudications.html' },
+    { id: 'PR-01', title: '昆侖之丘（ANC-01 起始坐標錨）', note: '吉薩高地金字塔—陵寢群（西三核心錨）', map: 'index.html?entry=SHJ-02-3-008', entity: 'entity.html?id=MTN%3ASHJ-02-3-005%231', doc: 'adjudications.html' },
     { id: 'PR-02', title: '昆侖之虛（ADJ-002）', note: '撒哈拉之眼／理查特構造（地面可視限度與濕期分層）', map: 'index.html?entry=SHJ-11-1-012', entity: 'entity.html?id=LND%3ASHJ-11-1-012%231', doc: 'adjudications.html' },
     { id: 'PR-03', title: '兩河文明空檔（F-0007）', note: '山經體例性缺席（波斯灣海侵沖積平原無山鏈）與框架書定位', map: 'index.html?lon=45&lat=32&z=5', entity: '', doc: 'adjudications.html' },
     { id: 'PR-04', title: '東山經美洲四鏈（F-0019）', note: '東一阿巴拉契亞、東二佛州礁島、東三哥倫比亞水路、東四聖約翰斯河', map: 'index.html?chain=dongci3', entity: '', doc: 'adjudications.html' },
     { id: 'PR-05', title: '東次一經走向偏折（F-0025）', note: '阿巴拉契亞西南偏南 215°–235° vs 原文記正南（4/11 腿 >45°）', map: 'index.html?chain=dongci1', entity: '', doc: 'adjudications.html' },
     { id: 'PR-06', title: '北次二經多折與跳接（F-0025）', note: '呂梁→內蒙多折（9/15 腿 >45°）＋ #15→#16 跨戈壁至貝加爾南', map: 'index.html?chain=beici2', entity: '', doc: 'adjudications.html' },
     { id: 'PR-07', title: '中次八／十一經水系優先（F-0025）', note: '雎漳洈三級嵌套＆淮漢分水嶺 vs 長鏈 2.4× 層累與方位偏折', map: 'index.html?chain=zhongci11', entity: '', doc: 'adjudications.html' },
-    { id: 'PR-08', title: '積石之山阿斯旺反向張力（F-0017）', note: '阿斯旺距吉薩 ~680 km 南偏東 vs 西三西行主軸', map: 'index.html?entry=SHJ-02-3-014', entity: 'entity.html?id=MTN%3ASHJ-02-3-014%231', doc: 'adjudications.html' },
-    { id: 'PR-09', title: '南次二經重校（F-0014 / 10-29）', note: '幕阜山→天目山（良渚太湖）→舟山島鏈', map: 'index.html?chain=nanci2', entity: 'entity.html?id=MTN%3ASHJ-01-2-002%231', doc: 'adjudications.html' },
+    { id: 'PR-08', title: '積石之山阿斯旺反向張力（F-0017）', note: '阿斯旺距吉薩 ~680 km 南偏東 vs 西三西行主軸', map: 'index.html?entry=SHJ-02-3-013', entity: 'entity.html?id=MTN%3ASHJ-02-3-013%231', doc: 'adjudications.html' },
+    { id: 'PR-09', title: '南次二經重校（F-0014 / 10-29）', note: '幕阜山→天目山（良渚太湖）→舟山島鏈', map: 'index.html?chain=nanci2', entity: 'entity.html?id=MTN%3ASHJ-01-2-007%231', doc: 'adjudications.html' },
     { id: 'PR-10', title: '北次三經終點與章尾山（F-0018）', note: '北貝加爾湖北岸終點；章尾山＝泰梅爾／科拉極圈候選', map: 'index.html?chain=beici3', entity: '', doc: 'adjudications.html' },
   ];
   function render() {

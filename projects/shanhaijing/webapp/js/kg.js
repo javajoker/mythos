@@ -273,8 +273,8 @@ async function bootKg() {
     if (!items.length) return '';
     const cap = 16;
     const shown = items.slice(0, cap);
-    const W = 720, H = 360, cx = W / 2, cy = H / 2;
-    const rx = 255, ry = 132;
+    const W = 860, H = 390, cx = W / 2, cy = H / 2;
+    const rx = 240, ry = 136;
     const parts = [
       `<svg class="kg-radial-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${App.esc(centerNode.name)} 的一跳關係示意圖">`,
       `<defs><marker id="kg-arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7d6608"/></marker></defs>`,
@@ -285,6 +285,7 @@ async function bootKg() {
       const ny = cy + Math.sin(ang) * ry;
       const other = byId[it.id];
       const lbl = other ? other.name : it.id;
+      const shortLbl = lbl.length > 10 ? lbl.slice(0, 9) + '…' : lbl;
       const col = other ? (NODE_COLORS[other.type] || '#555') : '#666';
       const dash = it.layer === 'interpretive' ? ' stroke-dasharray="4,3"' : '';
       const dx = nx - cx, dy = ny - cy, dist = Math.hypot(dx, dy) || 1;
@@ -298,9 +299,9 @@ async function bootKg() {
       const anchor = Math.cos(ang) > 0.25 ? 'start' : (Math.cos(ang) < -0.25 ? 'end' : 'middle');
       const tx = nx + (anchor === 'start' ? 14 : anchor === 'end' ? -14 : 0);
       const ty = ny + (anchor === 'middle' ? (Math.sin(ang) < 0 ? -14 : 20) : 4);
-      parts.push(`<a href="kg.html?id=${encodeURIComponent(it.id)}" class="kg-node-link">`);
+      parts.push(`<a href="kg.html?id=${encodeURIComponent(it.id)}" class="kg-node-link"><title>${App.esc(lbl)}</title>`);
       parts.push(`<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="10" fill="${col}" stroke="#fffdf6" stroke-width="2"/>`);
-      parts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="600" fill="#2b2620">${App.esc(lbl.slice(0, 12))}</text>`);
+      parts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="600" fill="#2b2620">${App.esc(shortLbl)}</text>`);
       parts.push(`</a>`);
     });
     const cCol = NODE_COLORS[centerNode.type] || '#8b2635';
