@@ -142,6 +142,10 @@ def main():
                 "id": f"ATTFW:{slug}:{nid}:state", "predicate": "era.state",
                 "value": f"{pc.get('period_state')}→{pc.get('present_state')}", **base})
             stats[disp] += 1
+    if errors:
+        for e in errors:
+            print("ERROR:", e)
+        return 1
     nodes.extend(new_nodes)
 
     write_jsonl(KG / "nodes.jsonl", nodes)
@@ -164,10 +168,6 @@ def main():
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"framework nodes +{len(new_nodes)}; reuse links {stats['reuse']}; "
           f"nodes={len(nodes)} mentions={len(mentions)} attributes={len(attributes)}")
-    if errors:
-        for e in errors:
-            print("ERROR:", e)
-        return 1
     return 0
 
 

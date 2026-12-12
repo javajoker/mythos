@@ -20,21 +20,25 @@ CHARS = HERE / "data" / "s2t-chars.tsv"
 
 
 def load_phrases():
-    pairs = []
+    # Domain overrides take precedence over OpenCC STPhrases for equal-length keys.
+    phrase_map = {}
     for path in (PHRASES, HERE / "data" / "s2t-domain.tsv"):
         if not path.exists():
             continue
-        for line in path.open(encoding="utf-8"):
-            line = line.rstrip("\n")
-            if not line or line.startswith("#"):
-                continue
-            parts = line.split("\t")
-            if len(parts) < 2:
-                continue
-            src, dst = parts[0], parts[1].split(" ")[0]
-            if src != dst:
-                pairs.append((src, dst))
-    pairs.sort(key=lambda p: -len(p[0]))
+        with path.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.rstrip("\n")
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) < 2:
+                    continue
+                src, dst = parts[0], parts[1].split(" ")[0]
+                if src == dst:
+                    phrase_map.pop(src, None)  # explicit identity lock in domain table
+                else:
+                    phrase_map[src] = dst
+    pairs = sorted(phrase_map.items(), key=lambda p: (-len(p[0]), p[0]))
     # 首字索引：每個位置只試同首字的短語
     by_first = {}
     for src, dst in pairs:
@@ -56,7 +60,7 @@ def load_chars():
 # 轉換後修正規則：專名保護與字形統一
 POST_RULES = [
     ("後稷", "后稷"), ("後羿", "后羿"), ("後土", "后土"), ("夏後", "夏后"),
-    ("後啟", "后啟"), ("王後", "王后"), ("皇後", "皇後"), ("後妃", "后妃"),
+    ("後啟", "后啟"), ("王後", "王后"), ("皇後", "皇后"), ("後妃", "后妃"),
     ("後夔", "后夔"),
     ("公裏", "公里"),  # 「里外→裏外」短語誤傷「公里外」；全書統一作公里
     ("裡", "裏"),  # 統一為古典字形（裏為正體，裡為臺灣標準變體）
@@ -97,6 +101,15 @@ def main():
     files = [a for a in args if a != "--check"]
     phrases = load_phrases()
     chars = load_chars()
+    # Simplified-only characters: characters that actually change at the same position in STPhrases
+    simp_only = set(chars.keys())
+    for lst in phrases.values():
+        for src, dst in lst:
+            if len(src) == len(dst):
+                for a, b in zip(src, dst):
+                    if a != b and a not in dst:
+                        simp_only.add(a)
+    had_uncovered = False
     for f in files:
         p = Path(f)
         text = p.read_text(encoding="utf-8")
@@ -121,12 +134,16 @@ def main():
                 converted.append(convert(ln, phrases, chars, missing))
         out = "\n".join(converted)
         if check:
-            # 只報「簡化字特有字形」（出現在 phrases 來源側或已知會被轉換的）
-            need = sorted(c for c in missing if any(c in s for lst in phrases.values() for s, _ in lst))
+            # 只報「轉換後仍殘留的簡化字特有字形」
+            need = sorted(c for c in missing if c in simp_only)
+            if need:
+                had_uncovered = True
             print(p.name, "uncovered chars:", "".join(need) if need else "（無）")
         else:
             p.write_text(out, encoding="utf-8")
             print("converted", p)
+    if check and had_uncovered:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

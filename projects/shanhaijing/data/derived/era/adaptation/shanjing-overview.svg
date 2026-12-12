@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <rect width="1700" height="900" fill="#f7f3e8"/>
-<clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath>
 <defs><clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath><pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>
 <text x="60" y="34" font-size="21" font-weight="bold" fill="#333">《山海經》全書概要圖：五臧山經 26 鏈 × 框架書 13 卷 時代假想推理 × 世界映射參照</text>
 <text x="60" y="56" font-size="12" fill="#666">鏈＝山經里程鏈（西紫/中紅/北金棕/東綠/南藍）｜點＝框架書地理提及（藍＝復用錨定／金＝區域方向／紅虛框＝待定錨）｜全部映射 proposed_pending_review</text>
@@ -556,7 +555,7 @@
 <text x="185" y="307" font-size="9" fill="#6c3483">昆侖之丘＝吉薩（ANC-01 起始座標錨）</text>
 <text x="63" y="362" font-size="9" fill="#6c3483">昆侖虛＝撒哈拉之眼（ADJ-002）</text>
 <text x="252" y="313" font-size="9" fill="#8e44ad">兩河空檔 F-0007（大夏/月支/白玉山/都廣之野/西周之國待錨群）</text>
-<text x="457" y="93" font-size="9" fill="#7d6608">北三終點＝北貝加爾湖北岸（RT-B04）；楚科奇/白令＝延伸對立候選（里程否決）</text>
+<text x="435" y="151" font-size="9" fill="#7d6608">北三終點＝北貝加爾湖北岸（RT-B04）；楚科奇/白令＝延伸對立候選（里程否決）</text>
 <text x="857" y="253" font-size="9" fill="#196f3d">東山經＝美洲四鏈</text>
 <text x="485" y="406" font-size="9" fill="#196f3d">大荒東＝日月所出觀測鏈</text>
 <text x="213" y="615" font-size="9" fill="#666">五經分域＋框架書 13 卷區域調查</text>
@@ -1077,59 +1076,58 @@
 <rect x="1078" y="70" width="560" height="800" fill="#fffdf5" stroke="#cbb"/>
 <text x="1090" y="96" font-size="14" font-weight="bold" fill="#333">圖例</text>
 <line x1="1090" y1="118" x2="1116" y2="118" stroke="#6c3483" stroke-width="2.5"/>
-<text x="1124" y="122" font-size="11" fill="#444">西山經 4 鏈（藏東→阿特拉斯）</text>
+<text x="1124" y="122" font-size="11" fill="#444">西山經 4 鏈（川西藏東→阿特拉斯）</text>
 <line x1="1090" y1="140" x2="1116" y2="140" stroke="#c0392b" stroke-width="2.5"/>
-<text x="1124" y="144" font-size="11" fill="#444">中山經 12 鏈（昆侖源頭→中原→江南）</text>
+<text x="1124" y="144" font-size="11" fill="#444">中山經 12 鏈（河洛—秦嶺—桐柏大別—岷巫—江南）</text>
 <line x1="1090" y1="162" x2="1116" y2="162" stroke="#a07d1e" stroke-width="2.5"/>
-<text x="1124" y="166" font-size="11" fill="#444">北山經 3 鏈（→圖瓦／貝加爾南岸／北貝加爾湖北岸）</text>
+<text x="1124" y="166" font-size="11" fill="#444">北山經 3 鏈（晉西南/晉北/甘南→蒙古—北貝加爾湖北岸）</text>
 <line x1="1090" y1="184" x2="1116" y2="184" stroke="#1e8449" stroke-width="2.5"/>
-<text x="1124" y="188" font-size="11" fill="#444">東山經 4 鏈（美洲）</text>
+<text x="1124" y="188" font-size="11" fill="#444">東山經 4 鏈（美洲：阿巴拉契亞—佛州—加勒比—哥倫比亞）</text>
 <line x1="1090" y1="206" x2="1116" y2="206" stroke="#2e86c1" stroke-width="2.5"/>
-<text x="1124" y="210" font-size="11" fill="#444">南山經 3 鏈（中南半島→嶺南）</text>
+<text x="1124" y="210" font-size="11" fill="#444">南山經 3 鏈（中南半島／江南—舟山／嶺南—閩粵）</text>
 <rect x="1098" y="223" width="8" height="8" fill="#2e86c1"/>
-<text x="1124" y="232" font-size="11" fill="#444">框架書·復用錨定點</text>
+<text x="1124" y="232" font-size="11" fill="#444">框架書·復用錨定點（43）</text>
 <rect x="1098" y="245" width="8" height="8" fill="#b7950b"/>
-<text x="1124" y="254" font-size="11" fill="#444">框架書·區域/族群方向</text>
+<text x="1124" y="254" font-size="11" fill="#444">框架書·區域/族群方向（147）</text>
 <rect x="1098" y="267" width="8" height="8" fill="#c0392b"/>
-<text x="1124" y="276" font-size="11" fill="#444">框架書·待定錨（虛框）</text>
+<text x="1124" y="276" font-size="11" fill="#444">框架書·待定錨虛框（212）</text>
 <rect x="1098" y="289" width="8" height="8" fill="#34495e"/>
 <text x="1124" y="298" font-size="11" fill="#444">現代地點參照點</text>
-<text x="1090" y="324" font-size="10" fill="#666">推理主軸：西三昆侖之丘＝吉薩為起始座標錨（ANC-01）；昆侖虛＝撒哈拉之眼（ADJ-002）。山經 26 鏈定骨</text>
-<text x="1090" y="338" font-size="10" fill="#666">架，框架書 13 卷以復用錨（75）＋區域方向＋待定錨（325）鋪陳族群與地標。</text>
-<text x="1090" y="357" font-size="10" fill="#666">留白裁定：兩河流域（F-0007 框架書待錨群）、印度半島/撒哈拉以南非洲（v1.4）、賀蘭山/唐古拉山等（待</text>
-<text x="1090" y="372" font-size="10" fill="#666">框架書判定）。</text>
-<text x="1090" y="390" font-size="10" fill="#666">框架書點位共 402（book06–18 各卷 14–46 點；分卷明細見各卷補丁圖）：藍＝復用錨定、金＝區域方向、</text>
-<text x="1090" y="404" font-size="10" fill="#666">紅虛框＝待定錨（僅方向性位置，非定位）。</text>
-<text x="1090" y="423" font-size="10" fill="#666">全部記錄 proposed_pending_review。</text>
-<text x="1090" y="457.5" font-size="14" font-weight="bold" fill="#333">子經鏈 → 現實區域（審核中）</text>
-<text x="1090" y="480" font-size="9.5" fill="#8e44ad">西一（19）→ 橫斷山北段—藏東（昌都方向）</text>
-<text x="1090" y="497" font-size="9.5" fill="#9b59b6">西二（17）→ 喜馬拉雅南麓→印度河中游（古印度方向）</text>
-<text x="1090" y="514" font-size="9.5" fill="#6c3483">西三（23）→ 希斯馬→吉薩（昆侖之丘 ANC-01）→利比亞</text>
-<text x="1090" y="532" font-size="9.5" fill="#af7ac5">西四（19）→ 紹拉河谷→阿特拉斯→大西洋</text>
-<text x="1090" y="550" font-size="9.5" fill="#c0392b">中一（15）→ 中條—太岳—太行南段</text>
-<text x="1090" y="567" font-size="9.5" fill="#e74c3c">中二（9）→ 嵩山西緣—熊耳外方</text>
-<text x="1090" y="584" font-size="9.5" fill="#a93226">中三（5）→ 河洛短鏈（太室錨）</text>
-<text x="1090" y="602" font-size="9.5" fill="#cd6155">中四（9）→ 熊耳—伏牛東段</text>
-<text x="1090" y="620" font-size="9.5" fill="#922b21">中五（15）→ 東昆侖東南緣→豫西（起點帶）</text>
-<text x="1090" y="637" font-size="9.5" fill="#d98880">中六（14）→ 崤山—陝州—宜陽</text>
-<text x="1090" y="654" font-size="9.5" fill="#b03a2e">中七（19）→ 登封—嵩山主鏈</text>
-<text x="1090" y="672" font-size="9.5" fill="#cb4335">中八（23）→ 桐柏—大別—皖山</text>
-<text x="1090" y="690" font-size="9.5" fill="#943126">中九（16）→ 岷山—川東—巫山</text>
-<text x="1362" y="480" font-size="9.5" fill="#c14a3a">中十（9）→ 太子山—臨夏短鏈</text>
-<text x="1362" y="497" font-size="9.5" fill="#7b241c">中十一（48）→ 伏牛—大別東長鏈（48 站）</text>
-<text x="1362" y="514" font-size="9.5" fill="#e59866">中十二（15）→ 武陵—幕阜—廬山—洞庭</text>
-<text x="1362" y="532" font-size="9.5" fill="#a07d1e">北一（25）→ 晉西南→蠻漢山→‖祁連西段‖→貝加爾南緣→…</text>
-<text x="1362" y="550" font-size="9.5" fill="#b7950b">北二（16）→ 晉北呂梁→陰山→貝加爾湖南岸</text>
-<text x="1362" y="567" font-size="9.5" fill="#7d6608">北三（47）→ 甘南迭山→隴山→中條山（鹽池）→冀中南→…</text>
-<text x="1362" y="584" font-size="9.5" fill="#1e8449">東一（12）→ 阿巴拉契亞（緬因→佐治亞）</text>
-<text x="1362" y="602" font-size="9.5" fill="#27ae60">東二（17）→ 紐約州中部→佛羅里達礁島群（正南線）</text>
-<text x="1362" y="620" font-size="9.5" fill="#196f3d">東三（9）→ 佛州→古巴→牙買加→巴拿馬→南美北岸→哥…</text>
-<text x="1362" y="637" font-size="9.5" fill="#52be80">東四（8）→ 灣北岸短鏈</text>
-<text x="1362" y="654" font-size="9.5" fill="#2e86c1">南一（9）→ 中南半島（若開→長山北中段入海段）</text>
-<text x="1362" y="672" font-size="9.5" fill="#2874a6">南二（17）→ 幕阜山→贛東→皖南→天目山（太湖）→舟山…</text>
-<text x="1362" y="690" font-size="9.5" fill="#5dade2">南三（13）→ 嶺南山系→閩粵沿海</text>
-<text x="60" y="686" font-size="11" fill="#666">推理說明：全書 18 卷全景——五臧山經 26 里程鏈（西：藏東→喜馬拉雅—印度河→吉薩—阿特拉斯；中：昆侖源頭→中原→江南；北：青海/晉北/甘南→圖瓦—貝加爾—北貝加爾湖北岸；</text>
-<text x="60" y="702" font-size="11" fill="#666">東：美洲四鏈；南：中南半島→嶺南—東海島鏈）＋海外/海內/大荒 13 卷區域調查點位（復用錨定 75、區域方向、待定錨 325、新增實體 408——詳各卷補丁圖）。</text>
-<text x="60" y="724" font-size="11" fill="#666">底圖＝世界海岸線簡化示意；山經站位＝算術網格（北三取語義擬合）；所有對應為競爭假說，時代窗口 4000–1000 BCE。基礎判斷邏輯：靜態地理形狀優先／禁止因果倒置／古代通用詞義／</text>
-<text x="60" y="740" font-size="11" fill="#666">承認文化歷史斷層／統一推論順序。</text>
+<text x="1090" y="324" font-size="10" fill="#666">推理主軸：西三昆侖之丘＝吉薩（ANC-01）；昆侖虛＝撒哈拉之眼（ADJ-002）。山經 26 鏈定骨架，框架書 13</text>
+<text x="1090" y="338" font-size="10" fill="#666"> 卷共 402 點（復用 43／區域 147／待錨 212）。</text>
+<text x="1090" y="357" font-size="10" fill="#666">留白裁定：兩河流域（F-0007 框架書待錨群）、印度半島/撒哈拉以南非洲、賀蘭山/唐古拉山等留白待核。</text>
+<text x="1090" y="376" font-size="10" fill="#666">框架書點位（book06–18 各卷 14–46 點；明細見各卷補丁圖）：藍＝復用錨定、金＝區域方向、紅虛框＝待</text>
+<text x="1090" y="390" font-size="10" fill="#666">定錨（僅方向性位置，非精確定位）。</text>
+<text x="1090" y="408" font-size="10" fill="#666">全部記錄 proposed_pending_review。</text>
+<text x="1090" y="443.0" font-size="14" font-weight="bold" fill="#333">子經鏈 → 現實區域（審核中）</text>
+<text x="1090" y="465" font-size="9.5" fill="#8e44ad">西一（19）→ 橫斷山北段—藏東（昌都方向）</text>
+<text x="1090" y="482" font-size="9.5" fill="#9b59b6">西二（17）→ 喜馬拉雅南麓→印度河中游（古印度方向）</text>
+<text x="1090" y="500" font-size="9.5" fill="#6c3483">西三（23）→ 希斯馬→吉薩（昆侖之丘 ANC-01）→利比亞</text>
+<text x="1090" y="518" font-size="9.5" fill="#af7ac5">西四（19）→ 紹拉河谷→阿特拉斯→大西洋</text>
+<text x="1090" y="535" font-size="9.5" fill="#c0392b">中一（15）→ 中條—太岳—太行南段</text>
+<text x="1090" y="552" font-size="9.5" fill="#e74c3c">中二（9）→ 嵩山西緣—熊耳外方</text>
+<text x="1090" y="570" font-size="9.5" fill="#a93226">中三（5）→ 河洛短鏈（太室錨）</text>
+<text x="1090" y="588" font-size="9.5" fill="#cd6155">中四（9）→ 熊耳—伏牛東段</text>
+<text x="1090" y="605" font-size="9.5" fill="#922b21">中五（15）→ 東昆侖東南緣→豫西（起點帶）</text>
+<text x="1090" y="622" font-size="9.5" fill="#d98880">中六（14）→ 崤山—陝州—宜陽</text>
+<text x="1090" y="640" font-size="9.5" fill="#b03a2e">中七（19）→ 登封—嵩山主鏈</text>
+<text x="1090" y="658" font-size="9.5" fill="#cb4335">中八（23）→ 桐柏—大別—皖山</text>
+<text x="1090" y="675" font-size="9.5" fill="#943126">中九（16）→ 岷山—川東—巫山</text>
+<text x="1362" y="465" font-size="9.5" fill="#c14a3a">中十（9）→ 太子山—臨夏短鏈</text>
+<text x="1362" y="482" font-size="9.5" fill="#7b241c">中十一（48）→ 伏牛—大別東長鏈（48 站）</text>
+<text x="1362" y="500" font-size="9.5" fill="#e59866">中十二（15）→ 武陵—幕阜—廬山—洞庭</text>
+<text x="1362" y="518" font-size="9.5" fill="#a07d1e">北一（25）→ 晉西南→蠻漢山→‖祁連西段‖→貝加爾南緣→…</text>
+<text x="1362" y="535" font-size="9.5" fill="#b7950b">北二（16）→ 晉北呂梁→陰山→貝加爾湖南岸</text>
+<text x="1362" y="552" font-size="9.5" fill="#7d6608">北三（47）→ 甘南迭山→隴山→中條山（鹽池）→冀中南→…</text>
+<text x="1362" y="570" font-size="9.5" fill="#1e8449">東一（12）→ 阿巴拉契亞（緬因→佐治亞）</text>
+<text x="1362" y="588" font-size="9.5" fill="#27ae60">東二（17）→ 紐約州中部→佛羅里達礁島群（正南線）</text>
+<text x="1362" y="605" font-size="9.5" fill="#196f3d">東三（9）→ 佛州→古巴→牙買加→巴拿馬→南美北岸→哥…</text>
+<text x="1362" y="622" font-size="9.5" fill="#52be80">東四（8）→ 灣北岸短鏈</text>
+<text x="1362" y="640" font-size="9.5" fill="#2e86c1">南一（9）→ 中南半島（若開→長山北中段入海段）</text>
+<text x="1362" y="658" font-size="9.5" fill="#2874a6">南二（17）→ 幕阜山→贛東→皖南→天目山（太湖）→舟山…</text>
+<text x="1362" y="675" font-size="9.5" fill="#5dade2">南三（13）→ 嶺南山系→閩粵沿海</text>
+<text x="60" y="686" font-size="11" fill="#666">推理說明：全書 18 卷全景——五臧山經 26 里程鏈（西：川西藏東→喜馬拉雅—印度河→吉薩—阿特拉斯；中：河洛—秦嶺—大別—岷巫—江南；北：晉西南/晉北/甘南→蒙古—外貝加爾—</text>
+<text x="60" y="702" font-size="11" fill="#666">北貝加爾湖北岸；東：美洲四鏈；南：中南半島／幕阜—舟山／嶺南—閩粵）＋海外/海內/大荒 13 卷 402 個區域點位。</text>
+<text x="60" y="724" font-size="11" fill="#666">底圖＝世界海岸線簡化示意；山經站位＝語義適配站位（9/26 鏈啟用 fit）與算術網格並行參照；時代窗口 4000–1000 BCE。基礎判斷邏輯：靜態地理形狀優先／禁止因果倒置／古代通用詞</text>
+<text x="60" y="740" font-size="11" fill="#666">義／承認文化歷史斷層／統一推論順序。</text>
 </svg>

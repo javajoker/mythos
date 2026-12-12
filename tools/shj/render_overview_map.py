@@ -58,7 +58,6 @@ def render(cfg):
 
     S.append('<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">')
     S.append('<rect width="1700" height="900" fill="#f7f3e8"/>')
-    S.append(f'<clipPath id="mapclip"><rect x="{MX}" y="{MY}" width="{MW}" height="{MH}"/></clipPath>')
     S.append(f'<defs><clipPath id="mapclip"><rect x="{MX}" y="{MY}" width="{MW}" height="{MH}"/></clipPath>'
              '<pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>')
     S.append(f'<text x="60" y="34" font-size="21" font-weight="bold" fill="#333">{esc(cfg["title"])}</text>')
@@ -86,16 +85,18 @@ def render(cfg):
     for ch in cfg.get("chains", []):
         slug = re.sub(r"-station-grid\.jsonl$", "", ch["grid"])
         stations = []
-        for line in open(os.path.join(HERE, ch["grid"])):
-            r = json.loads(line)
-            if "meta" in r:
-                continue
-            g = r["grid"]["0.385"]
-            stations.append({"name": r["station"], "order": r["order"], "lat": g["lat"], "lon": g["lon"]})
+        with open(os.path.join(HERE, ch["grid"]), encoding="utf-8") as fh:
+            for line in fh:
+                r = json.loads(line)
+                if "meta" in r:
+                    continue
+                g = r["grid"]["0.385"]
+                stations.append({"name": r["station"], "order": r["order"], "lat": g["lat"], "lon": g["lon"]})
         if ch.get("fit"):
             sp = os.path.join(HERE, "specs", f"{slug}-map.json")
             if os.path.exists(sp):
-                fit = {int(k): tuple(v) for k, v in json.load(open(sp)).get("fit_coords", {}).items()}
+                with open(sp, encoding="utf-8") as fh:
+                    fit = {int(k): tuple(v) for k, v in json.load(fh).get("fit_coords", {}).items()}
                 for s in stations:
                     if s["order"] in fit:
                         s["lon"], s["lat"] = fit[s["order"]]
@@ -204,9 +205,10 @@ def render(cfg):
         ly = wrap_text(px, ly, 500, 10, "#666", note, tgt=P) + 4
     chains = [c for c in cfg.get("chains", []) if not c.get("context")]
     points = cfg.get("points", [])
+    ty = ly
     if points and cfg.get("points_panel", True):
-        P.append(f'<text x="{px}" y="{ly+16}" font-size="14" font-weight="bold" fill="#333">本卷地點/區域 → 現實候選（審核中）</text>')
-        ty = ly + 38
+        P.append(f'<text x="{px}" y="{ty+16}" font-size="14" font-weight="bold" fill="#333">本卷地點/區域 → 現實候選（審核中）</text>')
+        ty = ty + 38
         rows_p = points
         if ty + len(rows_p) * 21.2 > 850:
             half = (len(rows_p) + 1) // 2
@@ -225,14 +227,15 @@ def render(cfg):
                 P.append(f'<text x="{px}" y="{ty:.0f}" font-size="11" fill="{p.get("color","#8e44ad")}">{esc(label)}</text>')
                 ty += 21.2
     if chains:
-        P.append(f'<text x="{px}" y="{ly+16}" font-size="14" font-weight="bold" fill="#333">子經鏈 → 現實區域（審核中）</text>')
-        ty = ly + 38
+        P.append(f'<text x="{px}" y="{ty+16}" font-size="14" font-weight="bold" fill="#333">子經鏈 → 現實區域（審核中）</text>')
+        ty = ty + 38
         nch = len(chains)
         if ty + nch * 21.2 > 850:
             half = (nch + 1) // 2
             for idx, ch in enumerate(chains):
                 col, row = (0, idx) if idx < half else (1, idx - half)
-                n = sum(1 for l in open(os.path.join(HERE, ch["grid"])) if '"station"' in l)
+                with open(os.path.join(HERE, ch["grid"]), encoding="utf-8") as fh:
+                    n = sum(1 for l in fh if '"station"' in l)
                 label = f'{ch["label"]}（{n}）→ {ch.get("short","")}'
                 while label and _tw(label, 9.5) > 262:
                     label = label[:-2] + '…'
@@ -240,7 +243,8 @@ def render(cfg):
             ty = ty + half * 17.5
         else:
             for ch in chains:
-                n = sum(1 for l in open(os.path.join(HERE, ch["grid"])) if '"station"' in l)
+                with open(os.path.join(HERE, ch["grid"]), encoding="utf-8") as fh:
+                    n = sum(1 for l in fh if '"station"' in l)
                 label = f'{ch["label"]}（{n} 站）→ {ch.get("short","")}'
                 trimmed = False
                 while label and _tw(label, 11) > 530:
@@ -249,11 +253,11 @@ def render(cfg):
                 if trimmed:
                     P.append(f'<text x="{px}" y="{ty:.0f}" font-size="11" fill="{ch.get("color","#c0392b")}">{esc(label)}</text>')
                 else:
-                    P.append(f'<text x="{px}" y="{ty:.0f}" font-size="11" fill="{ch.get("color","#c0392b")}"><tspan font-weight="bold">{ch["label"]}</tspan>（{n} 站）→ {esc(ch.get("short",""))}</text>')
+                    P.append(f'<text x="{px}" y="{ty:.0f}" font-size="11" fill="{ch.get("color","#c0392b")}"><tspan font-weight="bold">{esc(ch["label"])}</tspan>（{n} 站）→ {esc(ch.get("short",""))}</text>')
                 ty += 21.2
 
 
-    panel_bottom = ty if (points or chains) else ly
+    panel_bottom = max(ty, ly)
     ph = min(820, max(800, int(panel_bottom - 70 + 18)))
     S.append(f'<rect x="{px-12}" y="70" width="560" height="{ph}" fill="#fffdf5" stroke="#cbb"/>')
     S.extend(P)
@@ -263,7 +267,7 @@ def render(cfg):
     S.append('</svg>')
     svg = "\n".join(S)
     out = os.path.join(HERE, cfg["out"])
-    with open(out, "w") as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.write(svg)
     bad = []
     for m in re.finditer(r'<text x="([\d.-]+)" y="([\d.-]+)" font-size="([\d.]+)"[^>]*>([^<]+)</text>', svg):
@@ -299,4 +303,5 @@ def render(cfg):
     print("wrote", out, os.path.getsize(out), "bytes | overflow:", bad if bad else "none")
 
 if __name__ == "__main__":
-    render(json.load(open(sys.argv[1])))
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        render(json.load(fh))

@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <rect width="1700" height="900" fill="#f7f3e8"/>
-<clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath>
 <defs><clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath><pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>
 <text x="60" y="34" font-size="21" font-weight="bold" fill="#333">《山海經》卷12 海內北經 補丁圖：西北陬以東——族群·地標·昆侖虛雙假說</text>
 <text x="60" y="56" font-size="12" fill="#666">復用：西三昆侖之丘（吉薩 ANC-01）／北一河原／北三鴈門之山（借名）｜ 待定錨：疏屬山·四帝臺·氾林·從極之淵·陽汙·淩門·大澤·高柳 ｜ 族群帶：匈奴—犬封—鬼國—東胡—貊 ｜ 全部 proposed_pending_review</text>

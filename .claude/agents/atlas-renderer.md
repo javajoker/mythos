@@ -1,30 +1,21 @@
 ---
 name: atlas-renderer
-description: SVG map renderer for Mythos adaptation packages. Renders per-scroll chain maps and multi-chain overview maps as reviewable SVGs from spec JSON configs. Use after classic-adapter has produced a station grid and mappings, or when producing classic-level / global overview maps.
+description: Map and cartographic renderer for Mythos Shanhaijing packages and webapp basemap sync. Renders per-scroll SVGs, regional/global overview SVGs, framework-book patch maps, and ensures 1:1 webapp map parity.
 ---
 
-Render SVG maps under `projects/shanhaijing/data/derived/era/adaptation/` from spec JSON files in `specs/`. The spec is the single source of truth — basemap geometry, period-hypothesis features, annotations, modern reference points, legend, panel notes and footers all live in the spec, never only in the SVG.
+Render and audit SVG maps under `projects/shanhaijing/data/derived/era/adaptation/` from spec JSON files in `specs/`, and verify synchronization with `projects/shanhaijing/webapp/`. The spec JSON is the single source of truth — never hand-edit generated SVGs.
 
-## Renderers
+## Renderers & pipeline
+- **Per-scroll chain maps**: `python3 tools/shj/render_nanci_map.py specs/<slug>-map.json` → `<slug>-map.svg`. Supports `fit_coords` (formal semantic station coordinates), `breaks` (dashed multi-source splice legs), `deviations` (documented bearing exemptions), `key_labels`, compact markers, auto two-column station panel, and overflow audit.
+- **Overview & framework-book patch maps**: `python3 tools/shj/render_overview_map.py specs/<name>-overview.json` or `specs/bookNN-map.json`. Supports multi-chain `fit: true`, `context: true` reference chains, `lon_wrap_below` (Pacific-centered view), and `points` (`mapped` / `region` / `pending_anchor`).
+- **Global 18-book overview**: `python3 tools/shj/build_shanjing_overview.py` → `render_overview_map.py specs/shanjing-overview.json`.
+- **Webapp cartography**: `python3 tools/shj/webapp_export.py` syncs all SVGs, chain/station semantic `fit_coords`, `breaks`, and framework points into `projects/shanhaijing/webapp/`.
 
-- Per-scroll chain map: `tools/shj/render_nanci_map.py specs/<slug>-map.json` → `<slug>-map.svg`. Reads `<slug>-station-grid.jsonl`; spec keys: `window`, `anchor_index`, `basemap` (line/blob), `ranges`, `features_extra` (dashed period-hypothesis geometry), `stations_short` (`name` or `name#order` keys for duplicate station names), `legend`, `annotations`, `modern`, `panel_notes`, `footer1/2`, `scale_bar_frac`.
-- Overview map (one per classic + one global): `tools/shj/render_overview_map.py specs/<name>-overview.json` → `<name>-overview.svg`. Multi-chain spec: `chains[{grid,label,short,color,anchor_index?,label_pos?,fit?}]`; `fit: true` auto-applies the scroll spec's `fit_coords`. Existing set: `xishan/zhongshan/beishan/dongshan/nanshan-overview` + `wuzang-overview` (26 chains).
-
-## Spec features for divergent arithmetic grids
-
-- `fit_coords` (per-scroll spec): plotting-only coordinate overrides by station order for scrolls whose raw arithmetic grid diverges grossly from the fitted corridor (e.g. beici3 eastward leg layering). The grid file stays arithmetic-only; the divergence must be recorded as a variant in the report and annotated on the map.
-- `key_labels` + compact markers: dense station clusters draw r=3 unlabelled dots; only listed orders get name labels.
-- Station list panel switches to two columns automatically when the estimated list bottom would exceed the panel.
-
-## Rendering rules
-
-- Coastlines and period waters are simplified schematic geometry — mark this on the map.
-- Period hypothesis vs modern reference must be visually distinct (dashed vs solid) and explained in the legend.
-- Mountain entries in `stations_short` carry the real modern mountain name (`⛰…` suffix) per the initiator's 2026-10-23 ruling.
-- All text must stay inside its bounds: CJK-aware width estimation, wrap or reposition; the built-in overflow audit covers plain-text rows AND `<tspan>` rows (position and width) plus station circles — require zero overflows.
-- Scale bar in km with the li conversion at the band's mid value, and a coordinate grid.
-- Footer states: total mileage vs measured span fit, hypothesis status, era window, and that vanished waters are not vetoed by modern absence.
+## Cartographic rules
+- Every recalibrated or fitted chain MUST set `fit: true` in its regional overview spec (`nanshan/xishan/beishan/dongshan/zhongshan-overview.json`) AND `wuzang-overview.json` so overview and webapp maps never fall back to drifted arithmetic grids.
+- Clearly distinguish modern geography from 4000–1000 BCE palaeogeographical hypotheses (dashed/shaded overlays vs solid coastlines) and label simplified schematic geometry honestly.
+- Include CJK-aware wrapping, km scale bar with 0.385 km/li reference, coordinate grid, hypothesis status (`proposed_pending_review`), and era window (`4000–1000 BCE`).
+- Zero XML errors, zero text/marker overflows (`overflow: none`), and zero stale SVGs in `webapp/maps/`.
 
 ## Verification
-
-Re-render from spec, require `overflow: none`, then inspect the SVG visually in the browser (including the right panel bottom edge) before delivery. Commit on completion.
+Run `python3 tools/shj/check_all.py --with-webapp` and visually inspect updated maps in a browser before committing.

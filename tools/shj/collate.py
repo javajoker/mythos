@@ -40,7 +40,7 @@ def norm(s: str) -> str:
 
 
 def witness_sbck(book_no: int) -> str:
-    t = (SRC / "sbck-chenghua" / f"{book_no:02d}.txt").read_text()
+    t = (SRC / "sbck-chenghua" / f"{book_no:02d}.txt").read_text(encoding="utf-8")
     t = t.split("→", 1)[-1]                      # drop navigation header
     t = re.sub(r"〈[^〉]*〉", "", t)                 # commentary
     t = re.sub(r"景江安傅氏雙鑑樓藏明成化庚寅刊本", "", t)
@@ -69,7 +69,7 @@ def strip_templates(t: str, name: str) -> str:
 
 
 def witness_skqs(book_no: int) -> str:
-    t = (SRC / "skqs" / f"{book_no:02d}.wiki").read_text()
+    t = (SRC / "skqs" / f"{book_no:02d}.wiki").read_text(encoding="utf-8")
     t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
     t = strip_templates(t, "SK notes")
     t = re.sub(r"\{\{SK header[^}]*\}\}", "", t)
@@ -80,7 +80,7 @@ def witness_skqs(book_no: int) -> str:
 
 
 def main():
-    entries = [json.loads(l) for l in ENTRIES.open()]
+    entries = [json.loads(l) for l in ENTRIES.open(encoding="utf-8")]
     by_book = defaultdict(list)
     for e in entries:
         by_book[e["book_no"]].append(e)
@@ -116,7 +116,7 @@ def main():
         summary.append(row)
         print(row)
 
-    with (OUT / "collation.jsonl").open("w") as f:
+    with (OUT / "collation.jsonl").open("w", encoding="utf-8") as f:
         for d in diffs:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
     lines = ["# Collation summary / 校勘概覽", "",
@@ -130,7 +130,7 @@ def main():
     top = Counter(d["entry_id"] for d in diffs).most_common(15)
     lines += ["", "## Entries with most witness differences / 異文最多的條目", ""]
     lines += [f"- `{i}` — {c}" for i, c in top]
-    (OUT / "collation-summary.md").write_text("\n".join(lines) + "\n")
+    (OUT / "collation-summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

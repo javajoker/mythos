@@ -8,7 +8,8 @@ Expands positions at 0.35/0.385/0.42 km/li. Arithmetic only — no semantics.
 import json, math, os, sys
 
 def main(spec_path):
-    spec = json.load(open(spec_path))
+    with open(spec_path, encoding="utf-8") as fh:
+        spec = json.load(fh)
     stations, legs = spec["stations"], spec["legs"]
     # 防呆（2026-10-29，景山/景山撞鍵事故）：站名必須唯一——同名站改名「X（二）」「X（三）」再入 spec
     dupes = {s for s in stations if stations.count(s) > 1}
@@ -53,7 +54,7 @@ def main(spec_path):
         # spec 的 out 一律為 bare 檔名
         # spec 在 <pkg>/specs/ 下，網格輸出屬於 <pkg>/（specs/ 只放輸入，輸出放上一級）
         out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(spec_path))), out.split("/")[-1])
-    with open(out, "w") as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.write(json.dumps(spec["meta"], ensure_ascii=False) + "\n")
         for st in stations:
             f.write(json.dumps(records[st], ensure_ascii=False) + "\n")

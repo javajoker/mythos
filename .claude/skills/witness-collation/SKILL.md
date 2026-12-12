@@ -20,7 +20,6 @@ description: Collate independent witnesses, attribute differences to stable entr
 4. 用順序無關的定位找出移段，並以另一見證本交叉確認。
 5. 將差異標為 `orthographic`、`displacement`、`transcription-gap`、`base-deviation`、`scribal-error`、`substantive` 或其他待審類型。
 6. 自動結果寫 `decision_status: proposed`；LLM／人工裁決後寫 `decided`，優先級 human > llm > auto。
-7. working text 記錄次序、`reading_source`、`reading_status` 和見證本定位。正式證據只使用已確認讀法。
+7. working text 記錄次序、`reading_source`、`reading_status` 和見證本定位。迭代假說階段可暫用 `unreviewed` 基礎讀法（但須將實質異文顯式標為未決且全部產物保持 `proposed_pending_review`）；正式定稿與定論引證必須使用已確認讀法。
 8. 後續工具必須讀 working text，缺失時失敗，不得靜默退回 base。
-
-山海經工具：`collate.py`、`align_witness.py`、`classify_variants.py`。移段發現見 `findings/F-0001-*`。
+9. 人工或 LLM 覆寫統一登記於覆寫帳本（如 `working-order-overrides.jsonl`、`variant-overrides.jsonl`），不在原文檔案上手工修改。

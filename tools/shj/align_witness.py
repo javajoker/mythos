@@ -207,7 +207,7 @@ def witness_only(streams, al, names):
 
 
 def main():
-    entries = [json.loads(l) for l in ENTRIES.open()]
+    entries = [json.loads(l) for l in ENTRIES.open(encoding="utf-8")]
     names = {e["book_no"]: e["book"] for e in entries}
     sbck = {b: witness_sbck(b) for b in range(1, 19)}
     skqs = {b: witness_skqs(b) for b in range(1, 19)}
@@ -217,14 +217,14 @@ def main():
     dis_sb, dis_sk = displaced(entries, al_sb), displaced(entries, al_sk)
     confirmed, unconfirmed = blocks(entries, dis_sb, dis_sk, al_sb)
     OUT.mkdir(parents=True, exist_ok=True)
-    with (OUT / "displacements.jsonl").open("w") as f:
+    with (OUT / "displacements.jsonl").open("w", encoding="utf-8") as f:
         for n, b in enumerate(confirmed, 1):
             f.write(json.dumps({"id": f"X3-{n:03d}", "base_book": names[b["base_book"]],
                                 "sbck_book": names[b["sbck_book"]], "entries": b["entries"],
                                 "base_cites_modern_editor": b["editorial_ref"], "status": "registered"},
                                ensure_ascii=False) + "\n")
 
-    with (OUT / "witness-alignment.jsonl").open("w") as f:
+    with (OUT / "witness-alignment.jsonl").open("w", encoding="utf-8") as f:
         for e in entries:
             i = e["id"]
             f.write(json.dumps({"entry_id": i, "base_book": e["book_no"], "sbck": al_sb[i], "skqs": al_sk[i],
@@ -255,7 +255,7 @@ def main():
     for g in gaps:
         order.append(((g["book"], g["start"], 0, -1), None, g))
     order.sort(key=lambda r: r[0])
-    with (OUT / "working-text.jsonl").open("w") as f:
+    with (OUT / "working-text.jsonl").open("w", encoding="utf-8") as f:
         for seq, (key, e, a) in enumerate(order, 1):
             if e is None:
                 rec = {"seq": seq, "entry_id": None, "kind": "witness-only", "chenghua_book": a["book"],
@@ -304,7 +304,7 @@ def main():
     lines += [f"- `{i}` {by_id[i]['text'][:40]}" for i in absent]
     lines += ["", f"## Witness-only spans in sbck ({len(gaps)}) / 明成化本有、底本沒有的文字", ""]
     lines += [f"- 卷{g['book']:02d} {g['book_name']} @{g['start']}: {g['text'][:50]}" for g in gaps]
-    (OUT / "alignment-summary.md").write_text("\n".join(lines) + "\n")
+    (OUT / "alignment-summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"sbck {dict(st_sb)} skqs {dict(st_sk)} | X3 blocks={len(confirmed)} unconfirmed={len(unconfirmed)} "
           f"| witness-only spans={len(gaps)}", file=sys.stderr)
 

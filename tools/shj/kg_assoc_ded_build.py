@@ -35,7 +35,8 @@ def main():
     errors = []
     counts = Counter()
     seq = Counter()
-    for path in sorted(ADJ.glob("*-assoc-ded.jsonl")):
+    paths = sorted(ADJ.glob("*-assoc-ded.jsonl"))
+    for path in paths:
         slug = path.name.replace("-assoc-ded.jsonl", "")
         for row in read_jsonl(path):
             nid = row["node"]
@@ -73,7 +74,7 @@ def main():
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["kg_v1_assoc_ded"] = {
         "assembled_by": "kg_assoc_ded_build.py",
-        "packages": 26,
+        "packages": len(paths),
         "records": len(records),
         "by_predicate": dict(counts),
         "attributes_total": len(attributes),

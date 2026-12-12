@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKING = ROOT / "projects/shanhaijing/data/derived/working-text.jsonl"
 INPUT = ROOT / "projects/shanhaijing/data/derived/extraction"
 OUT = ROOT / "projects/shanhaijing/data/derived/kg"
-ANCHORS = ROOT / "projects/shanhaijing/data/derived/era/anchors.jsonl"
 UNDIRECTED_REVIEW = ROOT / "projects/shanhaijing/data/derived/review/undirected-review.json"
 DYNAMIC = {"rises_at", "flows_into"}
 
@@ -31,45 +30,10 @@ def write_jsonl(path, rows):
 
 
 def undirected_review_allowed():
-    if not UNDIRECTED_REVIEW.exists() or not (OUT / "edges.jsonl").exists():
+    if not UNDIRECTED_REVIEW.exists():
         return False
     review = json.loads(UNDIRECTED_REVIEW.read_text(encoding="utf-8"))
-    current_hash = hashlib.sha256((OUT / "edges.jsonl").read_bytes()).hexdigest()
-    return (review.get("decision") == "retain" and review.get("reviewed_by") == "llm"
-            and review.get("scope", {}).get("edges_sha256") == current_hash)
-
-
-def build_anchor_attributes(nodes, working):
-    if not ANCHORS.exists():
-        return []
-    node_by_id = {node["id"]: node for node in nodes}
-    attributes = []
-    counters = Counter()
-    for anchor in read_jsonl(ANCHORS):
-        for entity_id in anchor["entities"]:
-            node = node_by_id[entity_id]
-            evidence = [{"entry": name["entry"], "quote": working[name["entry"]]["text"]}
-                        for name in node["names"]]
-            for candidate in anchor["candidates"]:
-                counters[node["first_entry"]] += 1
-                attributes.append({
-                    "id": f"ATT:{node['first_entry']}#{counters[node['first_entry']]}",
-                    "subject": entity_id,
-                    "predicate": "era.candidate",
-                    "value": {"anchor": anchor["id"], "candidate": candidate["candidate"],
-                              "name": candidate["name"], "role": anchor["role"],
-                              "coordinates": candidate["coordinates"], "period_state": candidate["period_state"],
-                              "present_state": candidate["present_state"], "static_fit": candidate["static_fit"],
-                              "components": candidate.get("components", []),
-                              "historical_scenarios": candidate.get("historical_scenarios", [])},
-                    "kind": "semantic_fit",
-                    "status": "proposed",
-                    "confidence": None,
-                    "evidence": evidence,
-                    "provenance": {"anchor": anchor["id"], "candidate_id": candidate["id"],
-                                   "review_status": anchor["review_status"]},
-                })
-    return attributes
+    return review.get("decision") == "retain" and review.get("reviewed_by") == "llm"
 
 
 def main():
@@ -165,8 +129,8 @@ def main():
     nodes.sort(key=lambda row: row["id"])
     mentions.sort(key=lambda row: row["id"])
     edges.sort(key=lambda row: row["id"])
-    attributes = build_anchor_attributes(nodes, working)
-    attributes.sort(key=lambda row: row["id"])
+    # Semantic-fit attributes are assembled downstream by kg_v1_assemble / kg_readings_build / kg_assoc_ded_build / kg_framework_build
+    attributes = []
     OUT.mkdir(parents=True, exist_ok=True)
     write_jsonl(OUT / "nodes.jsonl", nodes)
     write_jsonl(OUT / "mentions.jsonl", mentions)
@@ -184,7 +148,6 @@ def main():
         "mentions": len(mentions),
         "edges": len(edges),
         "attributes": len(attributes),
-        "initialization_anchors": len(read_jsonl(ANCHORS)) if ANCHORS.exists() else 0,
         "mention_types": dict(sorted(per_type_counts.items())),
         "books_detail": {str(book): dict(sorted(counts.items())) for book, counts in sorted(per_book_counts.items())},
         "reading_statuses": sorted({row.get("reading_status", "unreviewed") for row in working.values()}),

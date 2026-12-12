@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">
 <rect width="1700" height="900" fill="#f7f3e8"/>
-<clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath>
 <defs><clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath><pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>
 <text x="60" y="34" font-size="21" font-weight="bold" fill="#333">《五臧山經》總體概要圖：26 子經鏈 時代假想推理 × 現代映射參照</text>
 <text x="60" y="56" font-size="12" fill="#666">西（紫）＝藏東→印度河→吉薩→阿特拉斯 ｜ 中（紅）＝昆侖山源頭→中原→江南 ｜ 北（金棕）＝青海/晉北/甘南→圖瓦—貝加爾—北貝加爾湖北岸 ｜ 東（綠）＝美洲四鏈 ｜ 南（藍）＝中南半島→嶺南 ｜ 全部映射 proposed_pending_review</text>

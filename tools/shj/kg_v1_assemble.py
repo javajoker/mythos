@@ -95,9 +95,10 @@ def main():
                         "value": f"{pc.get('period_state')}→{pc.get('present_state')}",
                         **base})
 
-    missing = sorted(geo_nodes - covered)
+    covered_geo = covered & geo_nodes
+    missing = sorted(geo_nodes - covered_geo)
     print(f"mappings: {len(mappings)} rows from {len(set(m['_slug'] for m in mappings))} packages")
-    print(f"geo nodes covered: {len(covered)}/{len(geo_nodes)}; attributes assembled: {len(records)}")
+    print(f"geo nodes covered: {len(covered_geo)}/{len(geo_nodes)}; total mapped nodes: {len(covered)}; attributes assembled: {len(records)}")
     if missing:
         print(f"UNCOVERED geo nodes: {len(missing)}")
         for nid in missing[:20]:
@@ -119,8 +120,9 @@ def main():
         "assembled_by": "kg_v1_assemble.py",
         "packages": sorted(set(m["_slug"] for m in mappings)),
         "mapping_attributes": len(records),
-        "geo_nodes_covered": len(covered),
+        "geo_nodes_covered": len(covered_geo),
         "geo_nodes_total": len(geo_nodes),
+        "mapped_nodes_total": len(covered),
         "attributes_total": len(attributes),
         "review_status": "proposed_pending_review",
     }

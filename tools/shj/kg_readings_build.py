@@ -55,11 +55,12 @@ def parse_doc(path):
         r = ROW.match(line)
         if r and current_entry:
             typ, suf, num, name, attr, coord, cls, status = r.groups()
-            nid = f"{typ}:{current_entry}#{num}"
+            row_entry = f"{current_entry.rsplit('-', 1)[0]}-{suf}" if suf else current_entry
+            nid = f"{typ}:{row_entry}#{num}"
             prev = nodes.get(nid)
             nodes[nid] = {"name": name.strip(), "attr": attr.strip(), "coord": coord.strip(),
                           "classification": cls.strip(), "status": status.strip(),
-                          "entry": current_entry, "s2": prev["s2"] if prev else None}
+                          "entry": row_entry, "s2": prev["s2"] if prev else None}
             continue
         # §2 bullets: backticked node refs; segment runs to the next ref
         if line.strip().startswith(("-", "*")) and "`" in line:

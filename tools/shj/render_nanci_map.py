@@ -20,12 +20,13 @@ HERE = os.path.join(os.path.dirname(__file__), "..", "..", "projects", "shanhaij
 
 def render(cfg):
     stations = []
-    for line in open(os.path.join(HERE, cfg["grid"])):
-        r = json.loads(line)
-        if "meta" in r:
-            continue
-        g = r["grid"]["0.385"]
-        stations.append({"name": r["station"], "order": r["order"], "lat": g["lat"], "lon": g["lon"]})
+    with open(os.path.join(HERE, cfg["grid"]), encoding="utf-8") as fh:
+        for line in fh:
+            r = json.loads(line)
+            if "meta" in r:
+                continue
+            g = r["grid"]["0.385"]
+            stations.append({"name": r["station"], "order": r["order"], "lat": g["lat"], "lon": g["lon"]})
     short = cfg["stations_short"]
     W = cfg["window"]
     LON0, LON1, LAT0, LAT1 = W["lon0"], W["lon1"], W["lat0"], W["lat1"]
@@ -232,7 +233,7 @@ def render(cfg):
     else:
         for s in stations:
             skey = f"{s['name']}#{s['order']}"
-            S.append(f'<text x="{px}" y="{ty:.0f}" font-size="11" fill="#7b241c"><tspan font-weight="bold">{s["order"]:2d} {s["name"]}</tspan>　→ {esc(short.get(skey, short.get(s["name"], "")))}</text>')
+            S.append(f'<text x="{px}" y="{ty:.0f}" font-size="11" fill="#7b241c"><tspan font-weight="bold">{s["order"]:2d} {esc(s["name"])}</tspan>　→ {esc(short.get(skey, short.get(s["name"], "")))}</text>')
             ty += 21.2
 
     fy = wrap_text(60, Y(LAT0) + 46, MW - 60, 11, "#666", cfg["footer1"])
@@ -241,7 +242,7 @@ def render(cfg):
     S.append('</svg>')
     svg = "\n".join(S)
     out = os.path.join(HERE, cfg["out"])
-    with open(out, "w") as f:
+    with open(out, "w", encoding="utf-8") as f:
         f.write(svg)
     bad = []
     for m in re.finditer(r'<text x="([\d.-]+)" y="([\d.-]+)" font-size="([\d.]+)"[^>]*>([^<]+)</text>', svg):
@@ -277,4 +278,5 @@ def render(cfg):
     print("wrote", out, os.path.getsize(out), "bytes | overflow:", bad if bad else "none")
 
 if __name__ == "__main__":
-    render(json.load(open(sys.argv[1])))
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        render(json.load(fh))

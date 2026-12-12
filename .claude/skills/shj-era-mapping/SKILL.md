@@ -1,42 +1,38 @@
 ---
 name: shj-era-mapping
-description: Runbook for the Shanhaijing v4 iterative pipeline from working text and entity extraction through semantic-fit graph, base and later drafts, LLM conflict adjudication and reviewed delivery.
+description: Master orchestration runbook (v4.1) for the Shanhaijing sub-project. Indexes the active adaptation, framework-book, adjudication, KG, atlas, draft and webapp pipelines without duplicating corpus rules.
 ---
 
-# 《山海經》時代語義對應 runbook v4
+# 《山海經》時代語義對應總控 runbook（v4.1）
 
-本 skill 只負責編排，不複製方法細節。權威規格為：
+本 skill 只負責編排與工具索引；權威規格見：
+- 公共框架：`docs/research-framework.md`
+- 山海經規格：`projects/shanhaijing/docs/methodology-spec.md`
+- 資料模型與本體：`projects/shanhaijing/docs/data-model.md`、`projects/shanhaijing/data/kg-ontology.json`
 
-- `docs/research-framework.md`
-- `projects/shanhaijing/docs/methodology-spec.md`
-- `projects/shanhaijing/docs/data-model.md`
-- `projects/shanhaijing/data/kg-ontology.json`
+## 現行流程與分工
 
-## 執行順序
+| 階段 | 主責 Agent | 執行 Skill / 工具 | 核心產物 |
+|---|---|---|---|
+| 1 文本層 | `textual-critic` | `source-ingest`、`witness-collation`、`fetch_sources.py` → `era_frame.py` | `working-text.jsonl`、`stations.jsonl`、`profiles.jsonl` |
+| 2 基礎文本圖 | `entity-extractor` | `entity-graph-extraction`、`tools/shj/kg_build.py` | 卷 1–5 基礎 `nodes/mentions/edges` |
+| 3 時代世界庫 | `era-world-curator` | `era-world-modelling` | `projects/shanhaijing/data/era/*.jsonl`、`palaeo-coast.json` |
+| 4 五臧山經適配 | `classic-adapter` | `classic-adaptation`、`chain_grid.py` | 26 子經五件套（`station-grid` / `mappings` / `adaptation` / `sentence-analysis` / `assoc-ded`） |
+| 5 框架書適配 | `classic-adapter` | `framework-books` | 卷 6–18 三件套（`bookNN-mappings` / `sentence-analysis` / `edges` / `assoc-ded`）＋補丁圖 |
+| 6 圖譜與地圖 | `atlas-renderer` | `kg_v1_assemble` → `kg_edges_build`、`kg_validate.py`、`render_*.py`、`build_shanjing_overview.py` | KG v1（4,348 節點）＋ 46 張 SVG 地圖 |
+| 7 盲評與紅隊 | `semantic-matcher`、`devils-advocate` | `semantic-correlation-matching`、`blind_pack.py`、`audit_bearings.py` | 盲測重判、走向審計、紅隊報告 |
+| 8 衝突裁決 | `cross-validator` | `conflict-adjudication`、`ledgers/cross-entry-links.jsonl`、`apply_review.py` | `findings/F-*`、`adjudication-rec-*`、`conflict-resolutions.md` |
+| 9 交付與 Web App | `shj-lead` | `draft_wuzang_build.py`、`webapp_export.py`、`check_all.py --with-webapp` | `deliverables/draft-v1/v2/`、`projects/shanhaijing/webapp/` |
 
-1. `textual-critic`：確認 working text 的次序與正式證據讀法。
-2. `entity-extractor`：建立全書實體、提及、名稱語義和文本關係；代碼只保存結構與核對覆蓋。
-3. `semantic-matcher`／`palaeo-geographer`：由 LLM 按子經整包完成全部 MTN/WAT/LND 的真實世界映射（山/水/地標同包），保留共享水體與歷史狀態，逐包交項目發起人確認；水名按 ADJ-005 性狀類名處理。
-4. `civilization-scout`／`palaeo-geographer`：完成有年代、來源和對立候選的時代世界卡。
-5. `semantic-matcher`：在整包映射確認後，遮蔽生成競爭候選與語義擬合屬性；以未確認錨點初始化搜索，迭代校準後再形成地標共識。
-5a. `classic-adapter`／`atlas-renderer`：按 `classic-adaptation` runbook 為單個子經產出適配包——里程網格、逐實體映射、適配報告、逐句文檔與 SVG 地圖（工作範例：`xici3-*`）。
-6. `entity-extractor`：組成 KG v1——基礎圖（nodes/mentions/edges/attributes）＋26 子經適配包的時代映射屬性（地理實體，由 `tools/shj/kg_v1_assemble.py` 組裝：era.candidate 主/對立候選＋era.state；MTN/WAT/LND 覆蓋必須 100%）＋人文風物識別讀法（由 `tools/shj/kg_readings_build.py` 從逐句文檔 §2/§3 結構化，配 `readings-supplement.jsonl` 補充；非 DOC 節點零遺漏）；運行 `kg_validate.py`（屬性衝突僅報告，留待 LLM 裁決階段）。屬性與關係為開放式註冊制：新謂詞/關係類型先在本體註冊再入庫。
-7. `shj-lead`：重新生成五臧山經草稿，保留未決項。
-8. `entity-extractor`／`semantic-matcher`：補充 associative 和 deductive 屬性。
-9. `shj-lead`：重新生成卷六至十八草稿並更新圖譜。
-10. `cross-validator`：由 LLM 解決語義衝突、合併或拆分，回寫指定記錄並迭代。
-11. `devils-advocate`：獨立紅隊通過後，才交付 `deliverables/draft-v1/` 並評估地圖重建。
+## 一鍵回歸命令
 
-## 基礎判斷約束
+```bash
+python3 tools/shj/check_all.py --with-webapp
+```
 
-每個階段均按「原文 → 靜態形狀／物理特徵 → 古代通用詞義 → 同時代候選 → 對稱評估 → 可信度與未知項」執行。後世地名、現代水流、傳播鏈缺失和獅虎等現代狹窄分類不得單獨否決；文化歷史機制未知時保持未知。
+涵蓋：KG 全層組裝 → 人工覆核帳本回套（`apply_review.py --apply-ledger`）→ `kg_validate.py` → `audit_bearings.py` → 全量 SVG 渲染與溢出審計 → `draft-v1` 重建 → JSONL/SVG/覆蓋零遺漏檢查 → `webapp_export.py`（含 `.js` 離線包與 SVG/配圖全量同步）→ `webapp/check_refs.py`。
 
-開羅／吉薩可作為崑崙之丘的競爭候選與未確認 `initialization` 錨點，從《西次三經》反向擬合五臧山經位置；它不是既定答案，也沒有證據優先權。支持時可加入其他初始化錨點聯合校準。其人工高台、陵寢格局、人面獸身造像與其他同時代物理特徵，必須與其他候選按同一規則比較。
+## 第一版結構約束（2026-10-26 後實施口徑）
 
-「昆侖之丘」「昆侖／昆侖山」「昆侖之虛／虛」與「西胡白玉山」是不同語義指稱；阿特拉斯、撒哈拉之眼與乞力馬扎羅等古今綜合聯想，只能在相應後續卷完成抽取並通過水體映射審核後，由 LLM 作競爭假說處理。
-
-## 第一版硬約束
-
-只有卷一至五可新增 `MTN/WAT/LND` 節點。卷六至十八必須復用這些節點；無法對齊的提及保持 `pending_anchor`，由 LLM 裁決，不得由程序新增或指定節點。
-
-此約束不指定任何現實地理答案。所有對應均為競爭假說，時代窗口為 4000–1000 BCE，比例尺在 0.35–0.42 km/里區間做敏感度分析。
+- 卷 1–5 建立 `active` 地理節點（`MTN/WAT/LND`）；卷 6–18 地理提及優先復用卷 1–5 節點，無法對齊者建立 `status: "pending_anchor"` 佔位節點（由 `kg_framework_build.py` 與 `kg_validate.py` 強制校驗），新增人文風物標 `new_entity`。
+- 所有對應均為 4000–1000 BCE 競爭假說（`proposed_pending_review`）；比例尺採 0.35–0.42 km/里三檔並列；名稱永不作定位證據（§3.9）。

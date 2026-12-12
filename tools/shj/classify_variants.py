@@ -41,7 +41,7 @@ GLYPH = [
     "䣛膝", "繫繋", "解觧", "明眀", "會㑹", "溫温", "戶戸", "僕㒒", "達逹", "弘𢎞", "真眞", "瑶瑤", "濱濵", "往徃",
     "来來", "慎愼", "尋㝷", "賴頼", "稻稲", "宮宫", "青靑", "聯聮", "聯聨", "侯矦", "奧奥", "蓋葢", "棄弃", "勳勲",
     "縛縳", "怪恠", "伏㐲", "夾㚒", "敘敍", "猬蝟", "曾曽", "涌湧", "黎𥠖", "銜㗸", "船舡", "樹𣗳", "并並",
-    "鳳凰"[:0] or "髮髪",  # placeholder-safe: 髮/髪
+    "髮髪",  # 髮/髪 variant pair
 ]
 # Conventional interchanges (古今字 / 通假 / 異寫): same meaning in classical usage but distinct characters.
 CONVENTIONAL = {
@@ -122,7 +122,7 @@ def classify(d, x3, gaps, agree):
 
 def main():
     x3 = {}
-    for l in (DER / "displacements.jsonl").open():
+    for l in (DER / "displacements.jsonl").open(encoding="utf-8"):
         r = json.loads(l)
         for i in r["entries"]:
             x3[i] = r["id"]
@@ -130,13 +130,13 @@ def main():
     overrides = {}
     priority = {"auto": 0, "auto-v1": 0, "llm": 1, "human": 2}
     if OVERRIDES.exists():
-        for l in OVERRIDES.open():
+        for l in OVERRIDES.open(encoding="utf-8"):
             if l.strip():
                 r = json.loads(l)
                 previous = overrides.get(r["key"])
                 if previous is None or priority.get(r.get("by", "human"), 0) >= priority.get(previous.get("by", "human"), 0):
                     overrides[r["key"]] = r
-    diffs = [json.loads(l) for l in (DER / "collation.jsonl").open()]
+    diffs = [json.loads(l) for l in (DER / "collation.jsonl").open(encoding="utf-8")]
     seen = Counter((d["entry_id"], d["op"], d["base"], d["witness_text"]) for d in diffs)
     agree = {k for k, n in seen.items() if n >= 2}
     rows, c, hints = [], Counter(), Counter()
@@ -154,7 +154,7 @@ def main():
         c[st] += 1
         if st == "unclassified":
             hints[why or "(none)"] += 1
-    with (DER / "variant-classes.jsonl").open("w") as f:
+    with (DER / "variant-classes.jsonl").open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     lines = ["# Variant classification / 異文分類", "",
@@ -172,7 +172,7 @@ def main():
                 r["status"] == "unclassified" and r["reason"].startswith(("numeral", "graphic"))):
             lines.append(f"- `{r['entry_id']}` {r['witness']}: 「{r['base']}」→「{r['witness_text']}」 ({r['reason']}) "
                          f"…{r['context']}…")
-    (DER / "variant-classes-summary.md").write_text("\n".join(lines) + "\n")
+    (DER / "variant-classes-summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(dict(c))
 
 
