@@ -249,6 +249,72 @@ async function bootKg() {
         <ul>${groups[t].map(e => edgeLine(e, out)).join('')}</ul></div>`).join('')
       : '<p class="muted">（沒有）</p>');
   }
+  /* ── 1-hop 離線放射狀 SVG 關係小圖 ─────────── */
+  const NODE_COLORS = {
+    MTN: '#8b2635', WAT: '#1f6fa8', LND: '#a07d1e', POL: '#6c3483',
+    PER: '#9b59b6', CRE: '#1e8449', PLA: '#2e7d32', MIN: '#795548',
+    OBJ: '#5d6d7e', AST: '#2c3e50', CLIM: '#546e7a', DOC: '#6d4c41',
+  };
+  function radialGraphHtml(centerNode, out, inc) {
+    const items = [];
+    const seen = new Set();
+    for (const e of out) {
+      if (e.dst === centerNode.id) continue;
+      const key = 'o:' + e.dst + ':' + e.type;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push({ id: e.dst, dir: 'out', type: e.type, layer: e.layer });
+    }
+    for (const e of inc) {
+      if (e.src === centerNode.id) continue;
+      const key = 'i:' + e.src + ':' + e.type;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push({ id: e.src, dir: 'in', type: e.type, layer: e.layer });
+    }
+    if (!items.length) return '';
+    const cap = 16;
+    const shown = items.slice(0, cap);
+    const W = 720, H = 360, cx = W / 2, cy = H / 2;
+    const rx = 255, ry = 132;
+    const parts = [
+      `<svg class="kg-radial-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${App.esc(centerNode.name)} 的一跳關係示意圖">`,
+      `<defs><marker id="kg-arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7d6608"/></marker></defs>`,
+    ];
+    shown.forEach((it, idx) => {
+      const ang = (idx / shown.length) * Math.PI * 2 - Math.PI / 2;
+      const nx = cx + Math.cos(ang) * rx;
+      const ny = cy + Math.sin(ang) * ry;
+      const other = byId[it.id];
+      const lbl = other ? other.name : it.id;
+      const col = other ? (NODE_COLORS[other.type] || '#555') : '#666';
+      const dash = it.layer === 'interpretive' ? ' stroke-dasharray="4,3"' : '';
+      const dx = nx - cx, dy = ny - cy, dist = Math.hypot(dx, dy) || 1;
+      const sx = cx + dx / dist * 34, sy = cy + dy / dist * 34;
+      const ex = nx - dx / dist * 20, ey = ny - dy / dist * 20;
+      const x1 = it.dir === 'out' ? sx : ex, y1 = it.dir === 'out' ? sy : ey;
+      const x2 = it.dir === 'out' ? ex : sx, y2 = it.dir === 'out' ? ey : sy;
+      parts.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#8c7a5b" stroke-width="1.2"${dash} marker-end="url(#kg-arr)" opacity="0.8"/>`);
+      const mx = (sx + ex) / 2, my = (sy + ey) / 2;
+      parts.push(`<text x="${mx.toFixed(1)}" y="${(my - 3).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#5d564a" class="kg-edge-lbl">${App.esc(relName(it.type))}</text>`);
+      const anchor = Math.cos(ang) > 0.25 ? 'start' : (Math.cos(ang) < -0.25 ? 'end' : 'middle');
+      const tx = nx + (anchor === 'start' ? 14 : anchor === 'end' ? -14 : 0);
+      const ty = ny + (anchor === 'middle' ? (Math.sin(ang) < 0 ? -14 : 20) : 4);
+      parts.push(`<a href="kg.html?id=${encodeURIComponent(it.id)}" class="kg-node-link">`);
+      parts.push(`<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="10" fill="${col}" stroke="#fffdf6" stroke-width="2"/>`);
+      parts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="600" fill="#2b2620">${App.esc(lbl.slice(0, 12))}</text>`);
+      parts.push(`</a>`);
+    });
+    const cCol = NODE_COLORS[centerNode.type] || '#8b2635';
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="28" fill="${cCol}" stroke="#fffdf6" stroke-width="3"/>`);
+    parts.push(`<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${App.esc(centerNode.name.slice(0, 6))}</text>`);
+    parts.push(`</svg>`);
+    const extra = items.length > cap
+      ? `<p class="muted" style="margin:4px 0 0;font-size:12px">圖示顯示前 ${cap} 條關聯（共 ${items.length} 條，全部見下方清單）；實線＝原文所述、虛線＝研究推斷，點選任一節點可直接跳轉。</p>`
+      : `<p class="muted" style="margin:4px 0 0;font-size:12px">實線＝原文所述、虛線＝研究推斷；點選四周節點即可沿圖譜漫遊。</p>`;
+    return `<div class="kg-viz-wrap">${parts.join('')}${extra}</div>`;
+  }
+
   function renderEntity(id) {
     const n = byId[id];
     if (!n) {
@@ -275,6 +341,7 @@ async function bootKg() {
         <a class="card-btn" href="entity.html?id=${encodeURIComponent(id)}">古今對應詳情</a>
       </div>`;
 
+    h += radialGraphHtml(n, out, inc);
     h += relGroupHtml('它指向別的事物', out, true);
     h += relGroupHtml('別的事物指向它', inc, false);
 

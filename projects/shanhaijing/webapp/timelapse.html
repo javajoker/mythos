@@ -47,7 +47,10 @@
     </div>
 
     <div class="tl-bar">
-      <input type="range" id="tl-slider" min="0" max="2" step="1" value="1" aria-label="時間軸">
+      <div class="tl-ctrl-row">
+        <button type="button" id="tl-play" class="tl-play-btn" aria-pressed="false">▶ 自動播放</button>
+        <input type="range" id="tl-slider" min="0" max="2" step="1" value="1" aria-label="時間軸">
+      </div>
       <div class="tl-ticks" id="tl-ticks"></div>
       <div class="tl-desc" id="tl-desc"></div>
     </div>

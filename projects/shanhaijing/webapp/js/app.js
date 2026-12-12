@@ -631,12 +631,31 @@ async function bootTimelapse() {
     const map = await SHJTimelapse.create(container, { onSelect, onPeriod: showPeriod });
     loading.remove();
 
+    const playBtn = document.getElementById('tl-play');
+    let playTimer = 0;
+    function stopPlay() {
+      if (playTimer) { clearInterval(playTimer); playTimer = 0; }
+      if (playBtn) { playBtn.textContent = '▶ 自動播放'; playBtn.setAttribute('aria-pressed', 'false'); }
+    }
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        if (playTimer) { stopPlay(); return; }
+        playBtn.textContent = '⏸ 暫停播放';
+        playBtn.setAttribute('aria-pressed', 'true');
+        playTimer = setInterval(() => {
+          const curIdx = tlData.periods.findIndex(x => x.id === map.period);
+          const nextIdx = (curIdx + 1) % tlData.periods.length;
+          map.setPeriod(tlData.periods[nextIdx].id);
+        }, 2800);
+      });
+    }
+
     ticks.innerHTML = tlData.periods.map((p, i) =>
       `<span class="tl-tick" data-i="${i}">${App.esc(p.label)}</span>`).join('');
     ticks.querySelectorAll('.tl-tick').forEach(tk => {
-      tk.addEventListener('click', () => map.setPeriod(tlData.periods[+tk.dataset.i].id));
+      tk.addEventListener('click', () => { stopPlay(); map.setPeriod(tlData.periods[+tk.dataset.i].id); });
     });
-    slider.addEventListener('input', () => map.setPeriod(tlData.periods[+slider.value].id));
+    slider.addEventListener('input', () => { stopPlay(); map.setPeriod(tlData.periods[+slider.value].id); });
 
     document.querySelectorAll('[data-layer]').forEach(cb => {
       cb.addEventListener('change', () => map.setLayer(cb.dataset.layer, cb.checked));
