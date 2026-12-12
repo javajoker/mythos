@@ -74,3 +74,16 @@
 | 條目 `unresolved` 存疑抽取 | 0 / 869 | **82 / 869** |
 | `entities.html` 首次載入量 | 4.6 MB（`graph.json`） | **830 KB**（`graph-index.json`，5.5× 減重） |
 | 本地瀏覽器實測（5 頁全檢） | — | **`index` / `timelapse` / `book?book=05` / `entities`+`entity` / `about` 全部通過；0 console 錯誤、0 HTTP 4xx/5xx** |
+
+---
+
+## 四、第三階段：全項進階優化落實（2026-12-13）
+
+按審閱建議順序完成全部 10 項進階優化：
+
+1. **46 張靜態分卷 SVG 統一寫實底圖（`4361816`）**：新增共享渲染模組 `tools/shj/basemap_ne.py`，將 `render_nanci_map.py` 與 `render_overview_map.py` 全部接入 `world-basemap-ne.json`（Natural Earth 50m 閉合陸地、海洋漸層、地形暈渲、湖泊與河流），同步修復負經緯度座標標示與概要圖 `breaks` 虛線，全 46 張 SVG 零溢出並同步至 `webapp/maps/`。
+2. **首頁地圖沿鏈漫遊、經別／把握度篩選與鍵盤細節（`90ea136`）**：詳情卡新增「◀ 上一站 / 全鏈 / 下一站 ▶」沿線漫遊條；圖層面板新增五經路線快篩（全/西/中/北/東/南）與框架地點把握程度篩選；地圖搜尋框補齊 `↑`/`↓` 方向鍵導覽；微調窄屏移動端比例尺與縮放鈕間距。
+3. **關係圖譜 1-hop 離線可視化 ＋ 時光地圖東亞案例與自動播放（`926df6f`）**：`kg.html` 單實體頁頂部新增純離線 SVG 1-hop 放射狀關係圖（支援點擊節點沿圖譜漫遊）；`timelapse.json` 擴充至 18 個古水體＋8 種野生動物（新增古渤海海侵帶、具區—古太湖、古雲夢—洞庭、古波斯灣、揚子鱷、中國大鯢）並新增「▶ 自動播放／⏸ 暫停」控制鈕。
+4. **知識圖譜按卷分片按需載入（`e96c774`）**：`webapp_export.py` 產出 `graph-edges.json`（210 KB）與 18 份 `data/graph-shards/book-NN.json`（42 KB–1.2 MB）及對應 `.js` 離線回退檔，`kg.html` 與 `entity.html` 不再整包載入 4.6 MB `graph.json`，首開載入量大幅減輕。
+5. **17 鏈方位專項量化審計（`F-0025`）、兩河空檔古地貌補證（`F-0007`）與發起人優先覆核閉環（`1cf8a8b`）**：完成全部 17 條非重校鏈 265 條方位腿的實測統計與 A/B/C 分組裁決提案（[F-0025-17chains-bearing-review.md](../projects/shanhaijing/findings/F-0025-17chains-bearing-review.md)）；補入波斯灣全新世海侵古地貌佐證（[F-0007-mesopotamia-gap-survey.md](../projects/shanhaijing/findings/F-0007-mesopotamia-gap-survey.md)）；建置 [founder-priority-review.md](../projects/shanhaijing/review/founder-priority-review.md)（Top 16 優先議題）並升級 `review.html` 內嵌 Top 10 快捷定位覆核表。
+6. **CI 自動化門禁（`.github/workflows/ci.yml`）**：每次 push/PR 至 `main` 自動執行 `check_all.py --with-webapp`、`audit_bearings.py --strict-b` 與產物零漂移檢查（`git diff --quiet`）。

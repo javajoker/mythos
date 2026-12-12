@@ -45,8 +45,8 @@
     <li><strong><a href="entities.html">收錄的事物</a></strong>：全書 4,348 項山、河、動植物、礦物、族群的總目錄，支援快速搜尋與同名歸併。</li>
     <li><strong><a href="kg.html">關係圖譜</a></strong>：依出邊／入邊瀏覽事物之間的山水、出產、棲息、譜系等 1,316 條關聯。</li>
     <li><strong><a href="timelapse.html">時光地圖</a></strong>：拖動時間軸觀察濕潤期 → 成書時代 → 今日的古水體與野生動物分布變遷。</li>
-    <li><strong><a href="adjudications.html">研究檔案</a></strong>：全部 38 份紅隊發現與裁決記錄，公開展示定位理由與未決爭議。</li>
-    <li><strong><a href="review.html">覆核工具（研究者用）</a></strong>：供研究者在實體頁標記採納／存疑／否決後匯出 JSONL 覆核包。</li>
+    <li><strong><a href="adjudications.html">研究檔案</a></strong>：全部 39 份紅隊發現與裁決記錄（含 17 鏈方位量化審計 F-0025），公開展示定位理由與未決爭議。</li>
+    <li><strong><a href="review.html">覆核工具（研究者用）</a></strong>：內建發起人高優先待審核心議題（Top 10 快捷入口）與本機覆核隊列匯出。</li>
   </ul>
 
   <h2 class="sub-head">全書總覽圖與目前收錄規模</h2>
@@ -59,7 +59,7 @@
   <ul>
     <li><a href="data/entries.json">entries.json</a> — 全部分段（原文＋白話解讀＋存疑問題＋配圖引用）</li>
     <li><a href="data/graph.json">graph.json</a> — 完整知識圖譜（節點、邊與全部屬性）</li>
-    <li><a href="data/graph-index.json">graph-index.json</a> — 輕量事物檢索索引（供「收錄的事物」秒級搜尋）</li>
+    <li><a href="data/graph-index.json">graph-index.json</a> ＋ <a href="data/graph-edges.json">graph-edges.json</a> — 輕量檢索索引、邊表與 18 卷按需分片（<code>data/graph-shards/</code>）</li>
     <li><a href="data/map-chains.json">map-chains.json</a> — 《山經》26 條路線的 1:1 正式映射坐標與 0.385 對照網格</li>
     <li><a href="data/map-points.json">map-points.json</a> — 海經／大荒經 402 處地點坐標與 100% 原典條目綁定</li>
     <li><a href="data/basemap.json">basemap.json</a> — 離線寫實世界底圖（Natural Earth 50m 簡化陸地／湖泊／河流／地形＋全新世古環境疊層）</li>

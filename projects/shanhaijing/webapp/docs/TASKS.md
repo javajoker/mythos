@@ -56,3 +56,13 @@
 - [x] 勘誤 `timelapse.json` 5 處地理/條目錯誤（阿特拉斯獅遷回摩洛哥阿特拉斯山、羅布泊 `SHJ-03-1-017`、岷山大象 `SHJ-05-9-002`、雙峰駝與昆侖虛條目）
 - [x] 全站交互與無障礙升級：雙向「在地圖上定位」跳轉、原生 `<dialog>` 燈箱、卷五 14 圖單列分頁切換、輕量 `graph-index.json` + 140ms 防抖搜尋、響應式表格容器、移動端圖層/圖例折疊鈕、WCAG AA 對比度修復
 - [x] `webapp_export.py` 全量修復（自動同步全部 9 份 `.js` 離線回退檔、同步 46 張 SVG 並清理孤兒圖、修復 `unresolved` 抽取共 82 條）與 `check_refs.py` 強化；完成本地瀏覽器 5 頁實測（0 console 錯、0 網絡 4xx/5xx）
+
+## 階段 7：進階地圖交互、圖譜可視化、按卷分片與 CI 門禁（2026-12-13）
+
+- [x] 46 張靜態分卷 SVG 同步接入 Natural Earth 50m 寫實矢量底圖（`tools/shj/basemap_ne.py`）
+- [x] 首頁地圖新增詳情卡「上一站／全鏈／下一站」沿鏈漫遊、五經路線快篩、把握程度篩選、搜尋 `↑`/`↓` 鍵盤選取與窄屏比例尺微調
+- [x] `kg.html` 新增純離線 1-hop 放射狀 SVG 關係圖（點擊節點沿圖譜漫遊）
+- [x] `timelapse.html` 擴充至 18 古水體＋8 野生動物（補齊東亞古渤海/太湖/洞庭與揚子鱷/大鯢）並加入三時期自動播放按鈕
+- [x] 知識圖譜按卷分片（`graph-edges.json` ＋ 18 份 `graph-shards/book-NN.json/.js`），`kg.html` 與 `entity.html` 改按需載入
+- [x] `review.html` 內建發起人高優先待審核心議題（Top 10 快捷入口）對接 `F-0025`、`F-0007` 與 `review/founder-priority-review.md`
+- [x] 建立 `.github/workflows/ci.yml` 自動回歸門禁

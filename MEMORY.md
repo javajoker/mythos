@@ -23,7 +23,8 @@
 - **知識圖譜 KG v1**：**4,348 節點／4,620 提及／1,316 邊／13,257 屬性**（含 `spatial.coordinates` 828 條、`era.period` 1,791 條、卷 6–18 跨卷邊 11 條與聯想/演繹屬性 40 條；移除 28 條過期 `anchors.jsonl` 屬性；`kg_validate.py` 0 錯）。
 - **工具與 Agent/Skill**：26 個現役工具腳本（刪除 4 個廢棄/一次性腳本，修復 17 處工具缺陷），9 個 Agent（合併 `era-world-curator`）、12 個 Skill（合併 `name-semantics` 至 `semantic-correlation-matching`）。
 - **草稿與 Web App**：`deliverables/draft-v1/`（18 卷結構版）＋ `deliverables/draft-v2/`（18 卷白話版，114 張本地圖含 11 張古地理/地景復原圖，零斷鏈/重複/孤兒）＋ `projects/shanhaijing/webapp/`（v0.2 離線寫實世界底圖 Natural Earth 50m＋全新世古環境疊層＋26 鏈 448 站 1:1 正式映射＋402/402 框架地點 100% 原典綁定＋全站交互/無障礙優化＋瀏覽器實測通過）。
-- **一鍵回歸**：`python3 tools/shj/check_all.py --with-webapp`。
+- **一鍵回歸與 CI**：`python3 tools/shj/check_all.py --with-webapp`（已接入 `.github/workflows/ci.yml` 自動門禁，含 `audit_bearings.py --strict-b` 與產物零漂移校驗）。
+- **發起人覆核入口**：`projects/shanhaijing/review/founder-priority-review.md`（Top 16 優先議題，含 `F-0025` 17 鏈方位實測審計與 `F-0007` 兩河全新世古地貌補證）及 Web App `review.html` Top 10 快捷覆核表。
 
 ## 3. 注意事項與已知張力
 

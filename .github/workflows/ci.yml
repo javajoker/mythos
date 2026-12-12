@@ -1,0 +1,35 @@
+name: Mythos Data, Maps & Web App CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run full Mythos + Web App regression check
+        run: python3 tools/shj/check_all.py --with-webapp
+
+      - name: Verify strict bearing audit (Layers A & B)
+        run: python3 tools/shj/audit_bearings.py --strict-b
+
+      - name: Verify no generated artifacts are out of sync
+        run: |
+          git diff --check
+          if ! git diff --quiet; then
+            echo "ERROR: Generated KG, SVG maps, or Web App exports are out of sync with sources."
+            git status --short
+            exit 1
+          fi
