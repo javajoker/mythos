@@ -156,7 +156,7 @@
     "geo_nodes_covered": 982,
     "geo_nodes_total": 982,
     "mapped_nodes_total": 984,
-    "attributes_total": 10626,
+    "attributes_total": 10598,
     "review_status": "proposed_pending_review"
   },
   "kg_v1_readings": {
@@ -168,7 +168,7 @@
     "no_reading": 0,
     "skipped_geo": 1108,
     "not_in_kg": 57,
-    "attributes_total": 10626,
+    "attributes_total": 10598,
     "review_status": "proposed_pending_review"
   },
   "kg_v1_assoc_ded": {
@@ -179,7 +179,7 @@
       "deductive.utility": 153,
       "associative.symbolism": 413
     },
-    "attributes_total": 10626,
+    "attributes_total": 10598,
     "review_status": "proposed_pending_review"
   },
   "kg_framework_v1": {
@@ -208,7 +208,7 @@
     "reuse_links": 57,
     "nodes_total": 4348,
     "mentions_total": 4620,
-    "attributes_total": 10626,
+    "attributes_total": 10598,
     "review_status": "proposed_pending_review"
   }
 }

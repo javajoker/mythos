@@ -22,8 +22,8 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-03-1-001#1` 單狐之山 → 臨汾東山—浮山方向（low；living→living）
-- `WAT:SHJ-03-1-001#1` 漨水 → 單狐之山西流注于泑水（low；living→living）
-- `WAT:SHJ-03-1-001#2` 泑水 → 漨水受水（low；living→living）
+- `WAT:SHJ-03-1-001#1` 漨水 → 臨汾東山—浮山方向西流溪（西注汾河水系）；💧汾河東岸西流支流（臨汾—浮山段）（low；living→living）
+- `WAT:SHJ-03-1-001#2` 泑水 → 汾河中下游河段（漨水受水）；💧汾河（臨汾段）（low；living→living）
 
 #### 未決項
 - 衝突：單狐之山——RT-B07：北鏈起點由敦薨錨反推（station-grid meta 自證「僅算術」）屬循環——起點降 pending，待「文本水系先定帶、網格後檢核」流程重走
@@ -455,8 +455,8 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-03-1-018#1` 少咸之山 → 後杭愛南麓（low_medium；living→living）
-- `WAT:SHJ-03-1-018#1` 敦水 → 滹沱河上游方向（恆山北麓東流）（low_medium；living→living）
-- `WAT:SHJ-03-1-018#2` 鴈門之水 → 滹沱河/桑乾河水系（晉北雁門水系）（low_medium；living→living）
+- `WAT:SHJ-03-1-018#1` 敦水 → 後杭愛南麓—鄂爾渾/塔米爾河上游東流支流；💧塔米爾河／鄂爾渾河上游支流（後杭愛省）（low_medium；living→living）
+- `WAT:SHJ-03-1-018#2` 鴈門之水 → 鄂爾渾河—色楞格河上游幹流（敦水受水）（low_medium；living→living）
 
 #### 未決項
 - 衝突：少咸之山——T-RT05 盲評結案（2026-10-28）：主候選改雁門關—恆山北麓（敦水＝滹沱河上游方向；鴈門之水＝滹沱河/桑乾河水系）；後杭愛舊候選降 rival 存冊；**名稱污染清洗加註（2026-10-28，§3.9）：鴈門→雁門關為名稱鏈牽引（今名對讀）——遮蔽今名後復現性待驗（待 G-2 去今名重判）；置信 low_medium 維持不升**

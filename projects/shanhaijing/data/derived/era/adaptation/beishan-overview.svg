@@ -24,33 +24,33 @@
 <text x="286" y="263" font-size="10" fill="#7a6540">貝加爾湖（北海/泰澤）</text>
 <ellipse cx="315" cy="381" rx="48" ry="22" fill="#e2d9c8" opacity="0.35"/>
 <text x="291" y="384" font-size="10" fill="#7a6540">戈壁（流沙候選帶）</text>
-<polyline points="350.4,488.2 350.4,477.4 350.4,464.4 350.4,447.1 350.4,432.1 350.4,415.6 350.4,398.3 350.4,389.6 350.4,377.5 350.4,372.8 350.4,364.2 350.4,356.4 350.4,342.6 350.4,334.0 350.4,324.0 350.4,312.0 350.4,298.0 350.4,289.4 350.4,280.9 350.4,272.1 350.4,264.4 350.4,262.2 350.4,258.0 350.4,250.1 350.4,242.8" fill="none" stroke="#a07d1e" stroke-width="2.6" opacity="0.85"/>
+<polyline points="350.4,488.2 351.5,483.2 353.6,478.2 348.3,462.0 351.0,455.2 352.6,449.0 354.1,442.8 355.7,437.2 357.3,433.4 358.9,429.1 360.0,424.7 360.5,423.5 360.0,421.6 359.7,420.6 359.5,419.5 357.9,414.8 187.7,440.9 234.5,350.0 236.6,340.7 240.3,332.0 243.0,325.2 243.5,322.0 246.2,317.1 249.4,310.2 252.6,301.5" fill="none" stroke="#a07d1e" stroke-width="2.6" opacity="0.85"/>
 <circle cx="350" cy="488" r="5" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="477" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="464" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="447" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="432" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="416" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="398" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="390" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="378" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="373" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="364" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="356" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="343" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="334" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="324" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="312" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="298" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="289" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="281" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="272" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="264" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="262" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="258" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="250" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="243" r="5" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
-<circle cx="350" cy="298" r="9" fill="none" stroke="#a07d1e" stroke-width="2.5"/>
+<circle cx="351" cy="483" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="354" cy="478" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="348" cy="462" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="351" cy="455" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="353" cy="449" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="354" cy="443" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="356" cy="437" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="357" cy="433" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="359" cy="429" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="360" cy="425" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="361" cy="423" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="360" cy="422" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="360" cy="421" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="359" cy="419" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="358" cy="415" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="188" cy="441" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="234" cy="350" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="237" cy="341" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="240" cy="332" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="243" cy="325" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="244" cy="322" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="246" cy="317" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="249" cy="310" r="3" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="253" cy="302" r="5" fill="#a07d1e" stroke="#fff" stroke-width="1.2"/>
+<circle cx="188" cy="441" r="9" fill="none" stroke="#a07d1e" stroke-width="2.5"/>
 <text x="239" y="267" font-size="11" font-weight="bold" fill="#a07d1e">北一·單狐鏈</text>
 <polyline points="298.2,503.1 287.1,503.1 287.1,501.0 287.1,492.3 287.1,477.2 287.1,459.9 287.1,443.5 287.1,427.1 287.1,411.9 287.1,396.8 287.1,383.9 287.1,368.7 287.1,351.4 287.1,335.1 287.1,300.5 287.1,287.6" fill="none" stroke="#b7950b" stroke-width="2.6" opacity="0.85"/>
 <circle cx="298" cy="503" r="5" fill="#b7950b" stroke="#fff" stroke-width="1.2"/>
@@ -121,11 +121,11 @@
 <circle cx="340" cy="236" r="5" fill="#7d6608" stroke="#fff" stroke-width="1.2"/>
 <circle cx="340" cy="236" r="9" fill="none" stroke="#7d6608" stroke-width="2.5"/>
 <text x="959" y="90" font-size="11" font-weight="bold" fill="#7d6608">北三·太行鏈</text>
-<text x="193" y="292" font-size="9" fill="#7d6608">敦薨之山＝河原（色楞格/鄂爾渾河源）拓撲錨</text>
+<text x="81" y="410" font-size="9" fill="#7d6608">敦薨之山＝祁連山西段（疏勒河西流注羅布泊·規則A示範）</text>
 <text x="331" y="282" font-size="9" fill="#7d6608">敦題之山「錞于北海」＝貝加爾湖南岸</text>
-<text x="334" y="234" font-size="9" fill="#2f9e8f">帝都之山＝肯特山北麓—外貝加爾南緣（RT-B02＋v3 走向不可達第三重否決）；泰澤讀法張力 unknown</text>
-<text x="634" y="89" font-size="9" fill="#7d6608">錞于毋逢＝北貝加爾湖北岸（北望寒風·西望幽都）</text>
-<text x="464" y="516" font-size="9" fill="#8e44ad">北三算術網格東向層累；本圖北三站位＝語義擬合實地（variant）</text>
+<text x="334" y="234" font-size="9" fill="#2f9e8f">帝都之山＝肯特山北麓—外貝加爾南緣（RT-B02＋v3 走向否決奧爾洪島）</text>
+<text x="358" y="202" font-size="9" fill="#7d6608">錞于毋逢＝北貝加爾湖北岸（北望寒風·西望幽都）</text>
+<text x="464" y="516" font-size="9" fill="#8e44ad">北一/北三已啟用嚴格走向語義站位（fit=true）</text>
 <rect x="361" y="452" width="6" height="6" fill="#34495e"/>
 <text x="369" y="451" font-size="9" fill="#34495e">太原</text>
 <rect x="352" y="415" width="6" height="6" fill="#34495e"/>
@@ -221,6 +221,5 @@
 <text x="60" y="782" font-size="11" fill="#666">桑·冬夏有雪·海拔錨）→宣化—崇禮（虖沱之源＝洋河—桑乾河系）→壩上→西拉木倫河上游（燕山）→北山行水行跨草原河湖→錫林郭勒草原（饒山·橐駝＝雙峰駝硬合）→東戈壁（乾山·無水</text>
 <text x="60" y="798" font-size="11" fill="#666">）→肯特山（碣石·玉青碧／倫山·羆＝棕熊）→水行渡鄂嫩河水網（鴈門）→肯特山北麓—外貝加爾南緣（帝都·RT-B02）→北500里→北貝加爾湖北岸—北穆亞—巴爾古津（錞于毋逢·北望雞號</text>
 <text x="60" y="814" font-size="11" fill="#666">寒風·西望幽都——書內自證SHJ-18-1-028）。</text>
-<text x="60" y="836" font-size="11" fill="#666">北一/北二站位＝算術網格（層累約 1.0–1.34×，帶內）；北三＝語義擬合站位（算術起點後置 138.5°E variant）。所有對應為競爭假說，時代窗口 4000–1000 BCE；後世同名（管涔/汾</text>
-<text x="60" y="852" font-size="11" fill="#666">/太行/雁門等）借名標記不作反證；泰澤類名分段（北三-008＝大陸澤方向／北一+北三-046＝貝加爾湖）。</text>
+<text x="60" y="836" font-size="11" fill="#666">北一/北三＝嚴格走向語義站位（fit=true，A層零違背）；北二＝算術網格（待語義方位覆核）。所有對應為競爭假說，時代窗口 4000–1000 BCE；河字採 F-0013 規則 A。</text>
 </svg>

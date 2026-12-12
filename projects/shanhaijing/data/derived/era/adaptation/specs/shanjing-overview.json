@@ -97,7 +97,7 @@
   {
    "grid": "zhongci5-station-grid.jsonl",
    "label": "中五",
-   "short": "東昆侖東南緣→豫西（起點帶）",
+   "short": "秦嶺東段—小秦嶺→豫西（玄扈＝黃河三門峽段）",
    "color": "#922b21",
    "label_pos": [
     97.0,
@@ -225,8 +225,8 @@
    "short": "紐約州中部→佛羅里達礁島群（正南線）",
    "color": "#27ae60",
    "label_pos": [
-    -116.5,
-    55.5
+    -84.0,
+    44.5
    ],
    "fit": true
   },
@@ -244,11 +244,11 @@
   {
    "grid": "dongci4-station-grid.jsonl",
    "label": "東四",
-   "short": "灣北岸短鏈",
+   "short": "佛羅里達半島—聖約翰斯河短鏈",
    "color": "#52be80",
    "label_pos": [
-    -97.5,
-    28.5
+    -87.5,
+    29.0
    ],
    "fit": true
   },

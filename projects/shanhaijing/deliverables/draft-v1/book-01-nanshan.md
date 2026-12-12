@@ -188,7 +188,7 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-01-1-009#1` 箕尾之山 → 長山脈·北中段東麓—乂安東海岸丘陵（入海段）（medium；living→living）
-- `WAT:SHJ-01-1-009#1` 東海 → 箕尾之山尾踆（medium；living→living）
+- `WAT:SHJ-01-1-009#1` 東海 → 南海西岸—北部灣南口（箕尾之山＝乂安東海岸丘陵入海段所踆）；💧南海西岸—北部灣南口（越南乂安—河靜沿海）（medium；living→living）
 - `WAT:SHJ-01-1-009#2` 汸水 → 箕尾之山南流注于淯。（low；living→living）
 - `WAT:SHJ-01-1-009#3` 淯 → 汸水受水（low；living→living）
 
@@ -233,9 +233,9 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-01-2-001#1` 柜山 → 九宮山—幕阜山北段（湘鄂贛界）（low_medium；living→living）
-- `LND:SHJ-01-2-001#1` 流黃 → 柜山西臨地標（low；living→living）
-- `WAT:SHJ-01-2-001#2` 赤水 → 西南向紅色水體（ADJ-005 性狀類名）——湘南丹霞紅層水系（耒水—便江方向）候選（low_medium；living→living）
-- `WAT:SHJ-01-2-001#1` 英水 → 柜山出、西南流注赤水——羅霄山南麓西南向溪（沤江方向候選）（low_medium；living→living）
+- `LND:SHJ-01-2-001#1` 流黃 → 幕阜山—九宮山西臨丘陵/河谷帶（湘北—鄂東南方向）（low；living→living）
+- `WAT:SHJ-01-2-001#2` 赤水 → 幕阜山南麓—湘鄂贛界紅層水系（ADJ-005 性狀類名；如汨羅江/修水紅砂岩支流方向）；💧湘北—贛西北紅層水系（汨羅江/修水上游方向）（low_medium；living→living）
+- `WAT:SHJ-01-2-001#1` 英水 → 幕阜山—九宮山西麓西南向溪流（注赤水方向）；💧幕阜山西麓西南向溪流（湘鄂贛界）（low_medium；living→living）
 - `MTN:SHJ-01-2-001#2` 諸毗 → 跨站望點地標山（柜山北望＋浮玉東望 → 浙中—浙東方向候選帶）（low；living→living）
 - `MTN:SHJ-01-2-001#3` 長右 → 系名（南次二經之首長右——鏈名）（low；n/a→n/a）
 
@@ -510,7 +510,7 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-01-2-014#1` 虖勺之山 → 中街山列島（medium；living→living）
-- `WAT:SHJ-01-2-014#1` 滂水 → 甌江（虖勺之山〔洞宮山—百山祖〕出、東流注東海）（medium；living→living）
+- `WAT:SHJ-01-2-014#1` 滂水 → 舟山外緣島鏈潮汐水道/海峽（中街山列島—東海方向）；💧舟山外緣中街山海域潮汐水道（東海）（medium；living→living）
 - `WAT:SHJ-01-2-014#2` 海 → 東海（low_medium；living→living）
 
 #### 未決項
@@ -529,7 +529,7 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-01-2-015#1` 區吳之山 → 浪崗山列島（low_medium；living→living）
-- `WAT:SHJ-01-2-015#1` 鹿水 → 楠溪江（區吳之山南流注滂水〔甌江〕）（low_medium；living→living）
+- `WAT:SHJ-01-2-015#1` 鹿水 → 浪崗山列島南側島間水道（匯入舟山外緣東海水道）；💧浪崗山列島南側海域水道（low_medium；living→living）
 
 #### 未決項
 - 衝突：區吳之山——adapt-nanci2-3（2026-10-29）嚴格走向重校準；本站落點＝浪崗山列島（30.4°N 122.95°E）
@@ -549,7 +549,7 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-01-2-016#1` 鹿吳之山 → 海礁—嵊山方向（low_medium；living→living）
-- `WAT:SHJ-01-2-016#1` 澤更之水 → 鹿吳之山（雁蕩山）南流注滂水——甌江北岸南流溪（確指待考）（low；living→living）
+- `WAT:SHJ-01-2-016#1` 澤更之水 → 海礁—嵊山列島南側水道（匯入舟山外緣東海水道）；💧嵊山—海礁列島南側水道（low；living→living）
 
 #### 未決項
 - 衝突：鹿吳之山——adapt-nanci2-3（2026-10-29）嚴格走向重校準；本站落點＝海礁—嵊山方向（30.6°N 123.1°E）
@@ -570,8 +570,8 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-01-2-017#1` 漆吳之山 → 海礁—嵊山最東端（終點）（low_medium；living→living）
-- `WAT:SHJ-01-2-017#1` 東海 → 漆吳之山所在——東海島鏈（舟山—琉球方向，終點待裁）（low_medium；living→living）
-- `MTN:SHJ-01-2-017#2` 丘山 → 漆吳之山所望地標島/山（low；living→living）
+- `WAT:SHJ-01-2-017#1` 東海 → 東海（舟山群島最東端海礁—嵊山海域）；💧東海（舟山外緣海域）（low_medium；living→living）
+- `MTN:SHJ-01-2-017#2` 丘山 → 東海遠岸/外緣海島地標（嵊山—海礁東望海面孤島或海天際線）（low；living→living）
 
 #### 未決項
 - 衝突：漆吳之山——終點身份隨里值檔擺動：0.35/0.385/0.42 三檔並列，舟山—琉球—太平洋之間不穩定（RT-N3 敏感度已記）

@@ -24,26 +24,26 @@
 <text x="239" y="503" font-size="10" fill="#7a6540">撒哈拉（流沙候選帶）</text>
 <ellipse cx="429" cy="351" rx="6" ry="16" fill="#cfe0e8" opacity="0.35"/>
 <text x="405" y="354" font-size="10" fill="#7a6540">吉薩台地（昆侖之丘）</text>
-<polyline points="978.0,311.8 976.6,311.8 974.6,311.8 972.1,311.8 969.5,311.8 967.7,311.8 965.5,311.8 963.8,311.8 960.0,311.8 957.7,311.8 953.0,311.8 947.7,311.8 934.7,311.8 924.5,311.8 913.4,311.8 904.9,340.7 899.2,340.7 892.9,340.7 884.9,340.7" fill="none" stroke="#8e44ad" stroke-width="2.6" opacity="0.85"/>
+<polyline points="978.0,311.8 976.8,312.7 975.5,314.3 973.7,315.2 971.9,314.3 970.2,313.3 968.2,312.7 966.6,314.3 963.5,316.4 961.6,318.0 957.7,319.6 953.0,322.7 945.2,325.8 941.2,330.4 936.6,330.4 931.1,347.6 925.6,352.2 919.4,355.3 895.5,337.6" fill="none" stroke="#8e44ad" stroke-width="2.6" opacity="0.85"/>
 <circle cx="978" cy="312" r="5" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="977" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="975" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="972" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="970" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="968" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="965" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="964" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="960" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="958" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="953" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="948" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="935" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="925" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="913" cy="312" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="905" cy="341" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="899" cy="341" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="893" cy="341" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
-<circle cx="885" cy="341" r="5" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="977" cy="313" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="975" cy="314" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="974" cy="315" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="972" cy="314" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="970" cy="313" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="968" cy="313" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="967" cy="314" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="964" cy="316" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="962" cy="318" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="958" cy="320" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="953" cy="323" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="945" cy="326" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="941" cy="330" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="937" cy="330" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="931" cy="348" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="926" cy="352" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="919" cy="355" r="3" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
+<circle cx="896" cy="338" r="5" fill="#8e44ad" stroke="#fff" stroke-width="1.2"/>
 <text x="927" y="404" font-size="11" font-weight="bold" fill="#8e44ad">西一·錢來鏈</text>
 <polyline points="888.1,375.6 882.0,375.6 876.6,375.6 875.5,371.8 869.0,394.5 862.7,394.5 856.6,394.5 852.1,409.8 839.7,409.8 830.4,409.8 818.0,409.8 805.5,409.8 797.8,409.8 782.3,409.8 773.0,409.8 762.1,409.8 751.2,409.8" fill="none" stroke="#9b59b6" stroke-width="2.6" opacity="0.85"/>
 <circle cx="888" cy="376" r="5" fill="#9b59b6" stroke="#fff" stroke-width="1.2"/>
@@ -198,18 +198,18 @@
 <text x="1124" y="232" font-size="11" fill="#444">現代地點參照點</text>
 <text x="1090" y="258" font-size="10" fill="#666">起始座標錨：西三昆侖之丘＝吉薩（開羅）——自此向東反推西二/西一、向西展開西四（發起人裁定推理主軸）</text>
 <text x="1090" y="272" font-size="10" fill="#666">。</text>
-<text x="1090" y="291" font-size="10" fill="#666">里程與方位以水系拓扑→山勢走向→人文風物為序；後世同名（陰山/天山等）借名標記不作反證。</text>
-<text x="1090" y="310" font-size="10" fill="#666">西二與西三之間的兩河空檔（72.5°E→38.5°E）由框架書承擔（F-0007）。</text>
-<text x="1090" y="344.0" font-size="14" font-weight="bold" fill="#333">子經鏈 → 現實區域（審核中）</text>
-<text x="1090" y="366" font-size="11" fill="#8e44ad">西一·錢來鏈（19 站）→ 川西高原東緣—大渡河/雅礱江河谷—橫斷山—藏東—藏北→納木錯（修正版 B，…</text>
-<text x="1090" y="387" font-size="11" fill="#9b59b6"><tspan font-weight="bold">西二·鈐山鏈</tspan>（17 站）→ 喜馬拉雅東段南麓→印度河中游（古印度·哈拉帕方向；犀牛西界鎖定）</text>
-<text x="1090" y="408" font-size="11" fill="#6c3483">西三·崇吾鏈（23 站）→ 希斯馬高原→吉薩（昆侖之丘＝開羅·座標錨）→錫瓦綠洲—利比亞（西王母·三…</text>
-<text x="1090" y="430" font-size="11" fill="#af7ac5"><tspan font-weight="bold">西四·陰山鏈</tspan>（19 站）→ 紹拉河谷→阿特拉斯主脊（鳥鼠同穴集水嶺）→蘇斯河口（崦嵫日落）入大西洋</text>
+<text x="1090" y="291" font-size="10" fill="#666">證據順序：五層名稱禁令（§3.9）→ 水系拓撲＋嚴格經文走向 → 時代人文風物；後世同名（陰山/天山/渭/漢</text>
+<text x="1090" y="306" font-size="10" fill="#666">等）僅作流變註記。</text>
+<text x="1090" y="324" font-size="10" fill="#666">西二與西三之間的兩河空檔（72.5°E→38.5°E）由框架書承擔（F-0007）。</text>
+<text x="1090" y="358.5" font-size="14" font-weight="bold" fill="#333">子經鏈 → 現實區域（審核中）</text>
+<text x="1090" y="380" font-size="11" fill="#8e44ad">西一·錢來鏈（19 站）→ 川西高原東緣—大渡河/雅礱江河谷—橫斷山—藏東—藏北→納木錯（修正版 B，…</text>
+<text x="1090" y="402" font-size="11" fill="#9b59b6"><tspan font-weight="bold">西二·鈐山鏈</tspan>（17 站）→ 喜馬拉雅東段南麓→印度河中游（古印度·哈拉帕方向；犀牛西界鎖定）</text>
+<text x="1090" y="423" font-size="11" fill="#6c3483">西三·崇吾鏈（23 站）→ 希斯馬高原→吉薩（昆侖之丘＝開羅·座標錨）→錫瓦綠洲—利比亞（西王母·三…</text>
+<text x="1090" y="444" font-size="11" fill="#af7ac5"><tspan font-weight="bold">西四·陰山鏈</tspan>（19 站）→ 紹拉河谷→阿特拉斯主脊（鳥鼠同穴集水嶺）→蘇斯河口（崦嵫日落）入大西洋</text>
 <text x="60" y="686" font-size="11" fill="#666">推理說明：《西山經》四鏈自東而西——西一（錢來之山→騩山：川西高原東緣〔甘孜—爐霍方向〕→大渡河—雅礱江干暖河谷→橫斷山中段→藏東昌都方向〔卡若文化同域〕→西南腿八宿→藏</text>
 <text x="60" y="702" font-size="11" fill="#666">東南谷地→藏北高原邊緣〔那曲東—比如〕→納木錯〔騩山錞于西海字面成立〕——修正版 B，發起人裁決 2026-10-28；禹貢簇渭/漢/沔/洛注記＝層累覆寫不作定位證據；v1/v3 華山—秦嶺</text>
 <text x="60" y="718" font-size="11" fill="#666">—青海湖讀法否決存冊 rejected_rival_T-RT05-reversed）→西二（鈐山→萊山：喜馬拉雅東段南麓—特萊帶→印度河中游，犀牛西界止於印度河＝物種鎖定）→西三（崇吾之山→翼望之山</text>
 <text x="60" y="734" font-size="11" fill="#666">：希斯馬高原→昆侖之丘＝吉薩·金字塔台地與陵寢格局＋人面獸身造像→錫瓦綠洲玉山·西王母→哈魯傑火山原三危→利比亞段）→西四（陰山→崦嵫之山：紹拉河谷→阿特拉斯集水嶺（鳥鼠同</text>
 <text x="60" y="750" font-size="11" fill="#666">穴）→蘇斯河口日落入大西洋）。</text>
-<text x="60" y="772" font-size="11" fill="#666">概要圖站位＝各子經算術網格（層累已記於各經 variant）；比例尺 0.35/0.385/0.42 帶。所有對應為競爭假說，時代窗口 4000–1000 BCE；靜態形狀優先、禁止因果倒置、詞義通用、文</text>
-<text x="60" y="788" font-size="11" fill="#666">化斷層四原則適用全圖。</text>
+<text x="60" y="772" font-size="11" fill="#666">西一＝嚴格走向語義站位（fit=true）；西二/三/四＝算術網格參照；比例尺 0.35/0.385/0.42 帶。所有對應為競爭假說，時代窗口 4000–1000 BCE。</text>
 </svg>

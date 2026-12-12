@@ -516,8 +516,8 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-04-2-009#1` 盧其之山 → 南卡—喬治亞界 皮埃蒙特（low_medium；living→living）
-- `WAT:SHJ-04-2-009#1` 沙水 → 盧其之山南流注涔水（low；living→living）
-- `WAT:SHJ-04-2-009#2` 涔水 → 沙水受水（密西西比河系方向）（low；living→living）
+- `WAT:SHJ-04-2-009#1` 沙水 → 薩凡納河（Savannah River）上游南向支流（南卡—喬治亞界皮埃蒙特）；💧薩凡納河上游支流（low；living→living）
+- `WAT:SHJ-04-2-009#2` 涔水 → 薩凡納河／阿爾塔馬哈河幹流（沙水受水）；💧薩凡納河（Savannah River）（low；living→living）
 
 #### 未決項
 - 衝突：盧其之山——T-RT20 重配落實（2026-10-27 方案）：全鏈自落基—大平原走廊重配為阿巴拉契亞西麓—俄亥俄—田納西—密西西比河谷—墨西哥灣岸走廊；R4 三項硬矛盾（北臨食水／終點錯位／嶧皋水系）隨舊走廊消解——「方位硬矛盾未解，暫停交付」解除；舊讀法降 rejected_rival 存冊；置信上限 medium，待 T-RT05 遮蔽重測。
@@ -613,8 +613,8 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-04-2-014#1` 緱氏之山 → 佛羅里達中南（奧蘭多—奧基喬比方向）（low_medium；living→living）
-- `WAT:SHJ-04-2-014#1` 原水 → 緱氏之山東流注沙澤（low；living→living）
-- `WAT:SHJ-04-2-014#2` 沙澤 → 原水受水（灣岸沙質潟湖）（low；living→living）
+- `WAT:SHJ-04-2-014#1` 原水 → 基西米河—佛州中南東向溪流（緱氏之山出、東流注沙澤）；💧基西米河／佛州中東向河道（low；living→living）
+- `WAT:SHJ-04-2-014#2` 沙澤 → 印第安河沙質潟湖／奧基喬比湖東緣（原水受水）；💧印第安河潟湖（Indian River Lagoon）／奧基喬比湖（low；living→living）
 
 #### 未決項
 - 衝突：緱氏之山——T-RT20 重配落實（2026-10-27 方案）：全鏈自落基—大平原走廊重配為阿巴拉契亞西麓—俄亥俄—田納西—密西西比河谷—墨西哥灣岸走廊；R4 三項硬矛盾（北臨食水／終點錯位／嶧皋水系）隨舊走廊消解——「方位硬矛盾未解，暫停交付」解除；舊讀法降 rejected_rival 存冊；置信上限 medium，待 T-RT05 遮蔽重測。
@@ -677,8 +677,8 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-04-2-017#1` 䃌山 → 佛羅里達礁島群（基韋斯特方向，終點）（medium；living→living）
-- `WAT:SHJ-04-2-017#1` 䃌水 → 墨西哥灣（medium；living→living）
-- `WAT:SHJ-04-2-017#2` 湖澤 → 䃌山東望之湖澤＝灣岸潟湖（low；living→living）
+- `WAT:SHJ-04-2-017#1` 䃌水 → 佛羅里達海峽（Straits of Florida，䃌山南臨大水）（medium；living→living）
+- `WAT:SHJ-04-2-017#2` 湖澤 → 佛羅里達灣—大西洋淺海珊瑚礁潟湖（䃌山東望湖澤）；💧佛羅里達灣—佛州礁島群淺海潟湖（low；living→living）
 
 #### 未決項
 - 衝突：䃌山——R4② 消解（2026-10-27 方案）：舊走廊按鏈自身算術終點在索諾拉／加利福尼亞灣頭——新走廊（阿巴拉契亞西麓—密西西比河谷—灣岸）終點落德克薩斯灣岸，「南臨䃌水＝墨西哥灣」在自身坐標成立
@@ -787,7 +787,7 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-04-3-004#1` 中父之山 → 巴拿馬北岸—聖布拉斯方向（low_medium；living→living）
-- `LND:SHJ-04-3-004#1` 沙 → 沙丘島（low；living→living）
+- `LND:SHJ-04-3-004#1` 沙 → 聖布拉斯群島—巴拿馬北岸低平珊瑚沙礁與海岸沙洲（low；living→living）
 
 #### 未決項
 - 衝突：中父之山——R8 消解（2026-10-27 方案）：巴哈馬站位撤銷維持（存冊）；重配波多黎各方向——觀察者在場 ✓；status 自 rejected 改回 proposed_pending_review，置信上限 low_medium，待 T-RT05 遮蔽重測
@@ -829,7 +829,7 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-04-3-006#1` 孟子之山 → 馬格達萊納河口—下游河谷（哥倫比亞）（medium；living→living）
-- `WAT:SHJ-04-3-006#1` 碧陽 → 孟子之山上出水（low_medium；living→living）
+- `WAT:SHJ-04-3-006#1` 碧陽 → 馬格達萊納河下游—河谷湧泉與支流（哥倫比亞北岸）；💧馬格達萊納河下游水系（low_medium；living→living）
 
 #### 未決項
 - 衝突：孟子之山——麋鹿泛化消解（2026-10-27 方案）：舊「安的列斯無原生鹿科/西貒——泛化無指稱對象」僅對大安的列斯島嶼成立；新站位特立尼達方向為大陸島（有原生鹿科）——泛化成立；種級確指待考
@@ -858,7 +858,7 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-04-3-007#1` 跂踵之山 → 烏拉巴灣—達連北岸（medium；living→living）
-- `WAT:SHJ-04-3-007#1` 深澤 → 跂踵之山「廣員四十里皆湧」（medium；living→living）
+- `WAT:SHJ-04-3-007#1` 深澤 → 阿特拉托河口—烏拉巴灣達連沼澤濕地（「廣員四十里皆湧」·蠵龜/棱皮龜產地）；💧烏拉巴灣—阿特拉托河口濕地（達連北岸）（medium；living→living）
 - `LND:SHJ-04-3-007#1` 流沙 → 複合段流沙（low；living→living）
 
 #### 未決項
@@ -905,7 +905,7 @@
 
 #### 地理候選解釋（proposed_pending_review）
 - `MTN:SHJ-04-3-009#1` 無皋之山 → 哥倫比亞太平洋岸南—布埃納文圖拉方向（終點）（medium；living→living）
-- `WAT:SHJ-04-3-009#1` 幼海 → 巴拿馬灣（太平洋）——無皋之山南望（medium；living→living）
+- `WAT:SHJ-04-3-009#1` 幼海 → 熱帶東太平洋沿岸海域（哥倫比亞太平洋岸—布埃納文圖拉灣南望）；💧東太平洋（哥倫比亞太平洋岸海域）（medium；living→living）
 
 #### 未決項
 - 衝突：無皋之山——R10 消解（2026-10-27 方案）：終點錨自哥斯達黎加重裁至巴拿馬地峽東端—達連——「南望幼海」＝巴拿馬灣（太平洋）成立 ✓，幼海確指落定（小海/灣謙稱）；置信恢復一級（low_medium→medium），待 T-RT05 遮蔽重測

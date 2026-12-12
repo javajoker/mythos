@@ -2,7 +2,7 @@
 <rect width="1700" height="900" fill="#f7f3e8"/>
 <defs><clipPath id="mapclip"><rect x="60" y="80" width="1000" height="560"/></clipPath><pattern id="sand" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe3c0"/><circle cx="2" cy="2" r="0.8" fill="#d6b96a"/><circle cx="6" cy="6" r="0.8" fill="#d6b96a"/></pattern></defs>
 <text x="60" y="34" font-size="21" font-weight="bold" fill="#333">《南山經》概要圖：三子經鏈 時代假想推理 × 現代映射參照</text>
-<text x="60" y="56" font-size="12" fill="#666">F-0014 已裁決（南北分工）：南一＝中南半島內陸山鏈（若開→撣邦→長山—海雲嶺，雙修後 ≈1:1）｜ 南二＝江南走廊—東海島鏈（具區＝太湖 F-0015）｜ 南三＝嶺南—閩粵沿海東行（v3 方位復審後）</text>
+<text x="60" y="56" font-size="12" fill="#666">F-0014 南北分工＋2026-10-29 走向重校準：南一＝中南半島（若開→長山乂安入海段）｜ 南二＝幕阜山→懷玉→天目（太湖）→舟山島鏈 ｜ 南三＝嶺南→珠江口→閩粵沿海 ｜ 全部 proposed_pending_review</text>
 <g clip-path="url(#mapclip)">
 <polyline points="132.7,453.3 169.1,523.3 223.6,616.7 269.1,628.3 296.4,593.3 332.7,616.7 369.1,570.0 405.5,500.0 423.6,430.0 396.4,360.0" fill="none" stroke="#2f7fbf" stroke-width="2.2"/>
 <text x="160" y="547" font-size="10" fill="#2f7fbf">中南半島海岸（簡化）</text>
@@ -26,7 +26,7 @@
 <text x="587" y="104" font-size="10" fill="#7a6540">太湖（具區——F-0015 已裁決）</text>
 <ellipse cx="429" cy="360" rx="13" ry="9" fill="#e2d9c8" opacity="0.35"/>
 <text x="405" y="363" font-size="10" fill="#7a6540">雷州—瓊北火山群（現代參照；令丘「多火」候選已撤——RT-N5）</text>
-<polyline points="123.6,348.3 143.8,348.3 169.3,348.3 194.2,348.3 214.4,348.3 241.1,348.3 261.3,348.3 281.5,348.3 304.9,348.3" fill="none" stroke="#2e86c1" stroke-width="2.6" opacity="0.85"/>
+<polyline points="123.6,348.3 143.8,348.3 169.3,348.3 194.2,348.3 214.4,348.3 241.1,348.3 261.3,348.3 340.0,376.3 354.5,379.8" fill="none" stroke="#2e86c1" stroke-width="2.6" opacity="0.85"/>
 <circle cx="124" cy="348" r="5" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
 <circle cx="144" cy="348" r="3" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
 <circle cx="169" cy="348" r="3" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
@@ -34,49 +34,49 @@
 <circle cx="214" cy="348" r="3" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
 <circle cx="241" cy="348" r="3" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
 <circle cx="261" cy="348" r="3" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
-<circle cx="281" cy="348" r="3" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
-<circle cx="305" cy="348" r="5" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
+<circle cx="340" cy="376" r="3" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
+<circle cx="355" cy="380" r="5" fill="#2e86c1" stroke="#fff" stroke-width="1.2"/>
 <circle cx="124" cy="348" r="9" fill="none" stroke="#2e86c1" stroke-width="2.5"/>
 <text x="102" y="309" font-size="11" font-weight="bold" fill="#2e86c1">南一·招搖鏈</text>
-<polyline points="512.7,133.7 535.8,159.3 560.4,159.3 585.6,159.3 612.5,159.3 641.5,159.3 677.6,159.3 713.8,159.3 750.0,159.3 786.4,159.3 822.5,159.3 858.7,159.3 887.6,159.3 916.5,159.3 952.7,159.3 989.1,159.3 1025.3,159.3" fill="none" stroke="#2874a6" stroke-width="2.6" opacity="0.85"/>
+<polyline points="512.7,133.7 527.3,147.7 541.8,141.8 555.5,136.0 568.2,130.2 581.8,124.3 595.5,118.5 606.4,117.3 620.9,123.2 632.7,126.7 645.5,126.7 650.0,126.7 652.7,127.1 654.5,123.2 659.1,117.3 661.8,112.7 663.6,110.3" fill="none" stroke="#2874a6" stroke-width="2.6" opacity="0.85"/>
 <circle cx="513" cy="134" r="5" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="536" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="560" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="586" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="613" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="641" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="678" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="714" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="750" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="786" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="823" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="859" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="888" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="917" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="953" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="989" cy="159" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
-<circle cx="1025" cy="159" r="5" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="527" cy="148" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="542" cy="142" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="555" cy="136" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="568" cy="130" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="582" cy="124" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="595" cy="118" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="606" cy="117" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="621" cy="123" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="633" cy="127" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="645" cy="127" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="650" cy="127" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="653" cy="127" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="655" cy="123" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="659" cy="117" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="662" cy="113" r="3" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="664" cy="110" r="5" fill="#2874a6" stroke="#fff" stroke-width="1.2"/>
 <circle cx="513" cy="134" r="9" fill="none" stroke="#2874a6" stroke-width="2.5"/>
 <text x="560" y="103" font-size="11" font-weight="bold" fill="#2874a6">南二·柜山鏈</text>
-<polyline points="354.5,286.5 388.7,286.5 422.9,286.5 457.1,286.5 484.5,286.5 511.8,286.5 546.0,286.5 580.2,286.5 614.5,286.5 641.8,286.5 667.1,286.5 706.7,286.5 746.5,286.5" fill="none" stroke="#5dade2" stroke-width="2.6" opacity="0.85"/>
+<polyline points="354.5,286.5 390.9,304.0 414.5,313.3 429.1,318.0 447.3,315.7 460.9,309.8 479.1,311.0 503.6,301.7 519.1,295.8 532.7,292.3 540.9,290.0 548.2,287.7 558.2,285.3" fill="none" stroke="#5dade2" stroke-width="2.6" opacity="0.85"/>
 <circle cx="355" cy="287" r="5" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="389" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="423" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="457" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="485" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="512" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="546" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="580" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="615" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="642" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="667" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="707" cy="287" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
-<circle cx="747" cy="287" r="5" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="391" cy="304" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="415" cy="313" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="429" cy="318" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="447" cy="316" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="461" cy="310" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="479" cy="311" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="504" cy="302" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="519" cy="296" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="533" cy="292" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="541" cy="290" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="548" cy="288" r="3" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="558" cy="285" r="5" fill="#5dade2" stroke="#fff" stroke-width="1.2"/>
 <circle cx="355" cy="287" r="9" fill="none" stroke="#5dade2" stroke-width="2.5"/>
 <text x="424" y="383" font-size="11" font-weight="bold" fill="#5dade2">南三·天虞鏈</text>
-<text x="169" y="208" font-size="9" fill="#2874a6">赤水＝湘南丹霞紅層水系方向（性狀類名；紅河舊讀已撤——RT-N8；紅海讀法已否決——F-0011）</text>
-<text x="169" y="605" font-size="9" fill="#8e44ad">「西山經以南」已落實＝中南半島＋華南；印度半島/撒哈拉以南非洲留白（v1.4 裁定）</text>
-<text x="642" y="302" font-size="9" fill="#2874a6">漆吳＝東海島鏈端點候選（舟山—琉球待裁）</text>
+<text x="169" y="208" font-size="9" fill="#2874a6">赤水＝湘鄂贛界紅層水系方向（ADJ-005 性狀類名；紅河/紅海讀法否決）</text>
+<text x="169" y="605" font-size="9" fill="#8e44ad">「西山經以南」＝中南半島＋華南；印度半島/撒哈拉以南非洲留白</text>
+<text x="633" y="150" font-size="9" fill="#2874a6">漆吳＝舟山最東端海礁—嵊山（琉球舊讀法因走向降為 rejected_rival）</text>
 <rect x="345" y="334" width="6" height="6" fill="#34495e"/>
 <text x="353" y="333" font-size="9" fill="#34495e">河內</text>
 <rect x="288" y="240" width="6" height="6" fill="#34495e"/>
@@ -143,20 +143,17 @@
 <text x="1124" y="210" font-size="11" fill="#444">海域/湖澤</text>
 <rect x="1098" y="223" width="8" height="8" fill="#34495e"/>
 <text x="1124" y="232" font-size="11" fill="#444">現代地點參照點</text>
-<text x="1090" y="258" font-size="10" fill="#666">南一「凡十山」佚一站、南三「凡十四山」佚旄山之首——variant 已記，缺站加深而非解釋里程問題（RT-N7</text>
-<text x="1090" y="272" font-size="10" fill="#666">）；三鏈帶符號並列：南一 ≈1:1（0.42 檔，雙修結案）／南二 +1.5–2×／南三 約 +1.5×。</text>
-<text x="1090" y="291" font-size="10" fill="#666">F-0014（南北分工）已裁決：南二北移江南走廊（26–30°N）；南三 v3＝嶺南—閩粵沿海東行（方位原文 12 </text>
-<text x="1090" y="306" font-size="10" fill="#666">腿皆「東」復審後修訂，越南版降對立存冊）；走廊分離 &gt;2°；F-0015 具區＝太湖成立（《爾雅》《周禮》先</text>
-<text x="1090" y="320" font-size="10" fill="#666">秦專名）。</text>
-<text x="1090" y="338" font-size="10" fill="#666">南島文明方向同域候選級：班清（中南半島）/嶺南百越在窗口內；大坌坑（閩台）引用已收束——鏈是否過台灣</text>
-<text x="1090" y="353" font-size="10" fill="#666">未決（RT-N6）。南半球/澳洲由風物否決（無有袋類描述）。</text>
-<text x="1090" y="387.5" font-size="14" font-weight="bold" fill="#333">子經鏈 → 現實區域（審核中）</text>
-<text x="1090" y="410" font-size="11" fill="#2e86c1">南一·招搖鏈（9 站）→ 中南半島（若開山→撣邦高原→長山山脈；箕尾＝長山中段—海雲嶺段，「尾踆東…</text>
-<text x="1090" y="431" font-size="11" fill="#2874a6">南二·柜山鏈（17 站）→ 江南走廊：羅霄山→贛南→武夷山→天目山（浮玉·北望具區＝太湖）→會稽→浙…</text>
-<text x="1090" y="452" font-size="11" fill="#5dade2">南三·天虞鏈（13 站）→ 嶺南—閩粵沿海東行（v3）：十萬大山→六萬大山→雷州北→珠江口→粵東→閩…</text>
-<text x="60" y="686" font-size="11" fill="#666">推理說明：《南山經》三鏈——南一自招搖之山（若開山脈）東行九站穿撣邦高原至箕尾之山（長山中段—海雲嶺段，「其尾踆于東海」成立＝山脈餘脈入海）；南二自柜山（羅霄山脈中段）東</text>
-<text x="60" y="702" font-size="11" fill="#666">行十七站——贛南→武夷山→天目山（浮玉·北望具區＝太湖）→會稽（紹興）→浙東山地→漆吳之山（東海島鏈端點候選，「是惟日次」）；南三自天虞之山（桂西—滇東南）東行十三站——</text>
-<text x="60" y="718" font-size="11" fill="#666">十萬大山→六萬大山→雷州北→珠江口→粵東（令丘「多火」列 unknown——RT-N5）→南禺之山（閩粵界，佐水東南流注于海）。</text>
-<text x="60" y="740" font-size="11" fill="#666">概要圖站位＝各子經算術網格（網格＝否定工具，G-3；層累已記於各經 variant）；赤水類名註冊（F-0011）：南二赤水＝湘南紅層水系方向，與西三赤水＝紅海候選分屬不同子經類名。所有</text>
-<text x="60" y="756" font-size="11" fill="#666">對應為競爭假說，時代窗口 4000–1000 BCE。</text>
+<text x="1090" y="258" font-size="10" fill="#666">2026-10-29 嚴格走向重校準結案：南一 9 腿零違背（箕尾改乂安東海岸入海段）；南二起點北移幕阜山—九宮</text>
+<text x="1090" y="272" font-size="10" fill="#666">山、尾段定舟山島鏈（4 腿 NE 島鏈登記 deviations）；南三 13 腿東向零違背。</text>
+<text x="1090" y="291" font-size="10" fill="#666">F-0014 南北分工＋F-0015 具區＝太湖成立（改由北望＋北注水系拓撲與良渚同域主證，《爾雅》《周禮》降為</text>
+<text x="1090" y="306" font-size="10" fill="#666">流變註記）。</text>
+<text x="1090" y="324" font-size="10" fill="#666">南島方向同域候選級：班清/嶺南百越/良渚在 4000–1000 BCE 窗口內；犀象為窗口期廣布種，僅作否決不作釘</text>
+<text x="1090" y="338" font-size="10" fill="#666">點。</text>
+<text x="1090" y="373.0" font-size="14" font-weight="bold" fill="#333">子經鏈 → 現實區域（審核中）</text>
+<text x="1090" y="395" font-size="11" fill="#2e86c1">南一·招搖鏈（9 站）→ 中南半島（若開山→撣邦高原→長山北中段—乂安東海岸入海段，9 腿零違背；赤…</text>
+<text x="1090" y="416" font-size="11" fill="#2874a6">南二·柜山鏈（17 站）→ 幕阜山—九宮山→贛東信江→懷玉山→皖南→天目山（浮玉·北望具區＝太湖）→…</text>
+<text x="1090" y="437" font-size="11" fill="#5dade2">南三·天虞鏈（13 站）→ 桂西→粵西→珠江口→粵東沿海→閩粵界（13 腿東向零違背；犀兕象屬廣布非定…</text>
+<text x="60" y="686" font-size="11" fill="#666">推理說明：《南山經》三鏈——南一自招搖（若開山脈）東行至箕尾（長山北中段東麓—乂安東海岸入海段）；南二自柜山（幕阜山—九宮山北段）東行經贛東、懷玉、皖南、天目山（具區＝太</text>
+<text x="60" y="702" font-size="11" fill="#666">湖）、良渚、紹興、寧波至舟山—海礁嵊山島鏈（漆吳之山）；南三自天虞（桂西）東行經粵西、珠江口、粵東至閩粵界（南禺之山）。</text>
+<text x="60" y="724" font-size="11" fill="#666">概要圖三鏈均採嚴格走向語義站位（fit=true）；舊海雲嶺/羅霄山/甌江/琉球讀法均降為 rejected_rival 存冊。時代窗口 4000–1000 BCE，全部 proposed_pending_review。</text>
 </svg>
