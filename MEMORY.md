@@ -22,7 +22,7 @@
 - **適配層與紅隊／走向校準**：五臧山經 26 子經全量適配包＋卷六至十八 13 卷三件套＋46 張 SVG 地圖；首輪六路紅隊完成（T-RT04–T-RT21 全結案）；2026-10-29 9 鏈嚴格走向重校準＋北二腿錯位修復結案（`audit_bearings.py --strict-b` A/B 層 **0 違背**）；2026-12-12 完成 5 鏈殘留水體/地標同步、5 張概要圖更新、13 份 `findings/` 歷史變遷與科學舉證勘誤。
 - **知識圖譜 KG v1**：**4,348 節點／4,620 提及／1,316 邊／13,257 屬性**（含 `spatial.coordinates` 828 條、`era.period` 1,791 條、卷 6–18 跨卷邊 11 條與聯想/演繹屬性 40 條；移除 28 條過期 `anchors.jsonl` 屬性；`kg_validate.py` 0 錯）。
 - **工具與 Agent/Skill**：26 個現役工具腳本（刪除 4 個廢棄/一次性腳本，修復 17 處工具缺陷），9 個 Agent（合併 `era-world-curator`）、12 個 Skill（合併 `name-semantics` 至 `semantic-correlation-matching`）。
-- **草稿**：`deliverables/draft-v1/`（18 卷結構版）＋ `deliverables/draft-v2/`（18 卷白話版，114 張本地圖含新增 11 張古地理/地景復原意象圖，零斷鏈、零重複、零孤兒圖）。
+- **草稿與 Web App**：`deliverables/draft-v1/`（18 卷結構版）＋ `deliverables/draft-v2/`（18 卷白話版，114 張本地圖含 11 張古地理/地景復原圖，零斷鏈/重複/孤兒）＋ `projects/shanhaijing/webapp/`（v0.2 離線寫實世界底圖 Natural Earth 50m＋全新世古環境疊層＋26 鏈 448 站 1:1 正式映射＋402/402 框架地點 100% 原典綁定＋全站交互/無障礙優化＋瀏覽器實測通過）。
 - **一鍵回歸**：`python3 tools/shj/check_all.py --with-webapp`。
 
 ## 3. 注意事項與已知張力
@@ -34,6 +34,5 @@
 
 ## 4. 下一步
 
-- Web App 寫實世界底圖升級、全 26 鏈 1:1 正式語義映射對齊與界面交互優化（進行中）。
 - 發起人終審覆核全部適配與裁決（使用 Web App 覆核標記＋`apply_review.py` 寫入帳本）。
 - 針對 17 條純網格鏈（特別是 `beici2`、`dongci1`、`xici3` 積石）之方位張力做後續專項裁決。

@@ -181,11 +181,12 @@ async function bootKg() {
           <div class="lbl">${App.TYPE_NAMES[t]}</div>
         </div>`).join('') + `</div>
       <h2 class="sub-head">各種關係統計</h2>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="各種關係統計表">
       <table class="attr-table"><thead><tr><th>關係</th><th>意思</th><th>條數</th></tr></thead><tbody>` +
       Object.keys(KG_REL_NAMES).filter(t => relCounts[t]).sort((a, b) => relCounts[b] - relCounts[a]).map(t =>
         `<tr><td><strong>${relName(t)}</strong></td><td>${App.esc(KG_REL_DESC[t] || '')}</td>
          <td>${relCounts[t].toLocaleString()}</td></tr>`).join('') +
-      `</tbody></table>
+      `</tbody></table></div>
       <p class="muted">點上方類別方塊，或用搜尋框，挑一個事物開始看它的關係網。</p>`;
     body.querySelectorAll('[data-pick-type]').forEach(el => {
       const pick = () => {
@@ -257,14 +258,22 @@ async function bootKg() {
     const src = entrySource(n.entry);
     const out = outEdges[id] || [], inc = inEdges[id] || [];
 
+    const coordAttr = n.attrs.find(a => a.predicate === 'spatial.coordinates' && a.value && a.value.lon != null);
+    const mapHref = coordAttr
+      ? `index.html?lon=${coordAttr.value.lon}&lat=${coordAttr.value.lat}&z=6`
+      : (n.entry ? `index.html?entry=${encodeURIComponent(n.entry)}` : '');
+
     let h = `<p><a href="kg.html" class="kg-back">← 返回關係圖譜總覽</a></p>
       <h1>${App.esc(n.name)}</h1>
       <p><span class="badge">${App.TYPE_NAMES[n.type] || n.type}</span>
       <span class="badge ${n.status === 'active' ? 'ok' : 'pending'}">${n.status === 'active' ? '位置較有把握' : '位置待定'}</span></p>
       <p>出處：${src.book && App.BOOKS[src.book]
         ? `<a href="book.html?book=${src.book}#${App.esc(src.anchor)}">${App.esc(src.label)}</a>`
-        : App.esc(src.label)}
-      　·　<a href="entity.html?id=${encodeURIComponent(id)}">看它的古今對應詳情 →</a></p>`;
+        : App.esc(src.label)}</p>
+      <div class="card-actions">
+        ${mapHref ? `<a class="card-btn" href="${mapHref}">在地圖上定位</a>` : ''}
+        <a class="card-btn" href="entity.html?id=${encodeURIComponent(id)}">古今對應詳情</a>
+      </div>`;
 
     h += relGroupHtml('它指向別的事物', out, true);
     h += relGroupHtml('別的事物指向它', inc, false);

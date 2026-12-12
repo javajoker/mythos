@@ -127,15 +127,19 @@ const SHJMap = (() => {
         }
       });
 
-      // 路線簡稱標籤：取鏈條中點或指定 label_pos（若重校鏈已搬移則取鏈條實際中點，防止標籤漂離）
+      // 路線簡稱標籤：以簡潔經號（如南二／西三／東一／中十一）標示，並於縮放 tier 1 起顯現，避免全圖中原區文字重疊
+      const SLUG_TAG = { nanci: '南', xici: '西', beici: '北', dongci: '東', zhongci: '中' };
+      const CN_NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+      const mTag = (c.slug || '').match(/^([a-z]+)(\d+)$/);
+      const shortTag = mTag && SLUG_TAG[mTag[1]] ? SLUG_TAG[mTag[1]] + (CN_NUM[+mTag[2]] || mTag[2]) : (c.short || c.label);
       const midPt = c.points[Math.floor(c.points.length / 2)];
       const [lx, ly] = project(midPt.lon, midPt.lat);
       const t = el('text', {
-        x: lx, y: ly - 7, 'font-size': 9.8, fill: c.color, 'font-weight': '700',
-        'text-anchor': 'middle', class: 'shj-label shj-chain-tag', 'pointer-events': 'none',
+        x: lx, y: ly - 6, 'font-size': 9.5, fill: c.color, 'font-weight': '700',
+        'text-anchor': 'middle', class: 'shj-label shj-chain-tag shj-lod-mid', 'pointer-events': 'none',
       });
-      t.dataset.fs = 9.8;
-      t.textContent = c.short || c.label;
+      t.dataset.fs = 9.5;
+      t.textContent = shortTag;
       cg.appendChild(t);
       layers.chains.appendChild(cg);
     }

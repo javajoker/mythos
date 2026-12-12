@@ -50,15 +50,19 @@ const App = (() => {
     rises_at: '發源於', flows_into: '流入', connected_to: '相連', adjacent_to: '相鄰',
     located_in: '位於', related_to: '相關', motif_of: '相關的故事母題', produces: '出產',
     inhabits: '棲息於', same_entity_as: '同一事物', invented_by: '始創',
+    genealogy: '譜系', worships: '祭祀', anchored_to: '依附於',
+    reused_from_shanjing: '沿用山經定位', same_as: '等同',
   };
   const PREDICATE_NAMES = {
     'era.candidate': '對應的現實對象',
     'era.state': '古今狀態對照',
+    'era.period': '時代窗口',
+    'spatial.coordinates': '地理坐標',
     'associative.symbolism': '象徵與聯想',
     'deductive.utility': '用途推斷',
   };
   const KIND_NAMES = {
-    semantic_fit: '古今對應', associative: '聯想', deductive: '推斷',
+    semantic_fit: '古今對應', associative: '聯想', deductive: '推斷', spatial: '空間定位', temporal: '時代限定',
   };
   const ATTR_KEY_NAMES = {
     role: '角色', name: '名稱', fit: '吻合之處', entity_attr: '屬性', station_ref: '路線站點',
@@ -67,7 +71,8 @@ const App = (() => {
     disposition: '處理方式', original_kind: '原本的類別', anchor: '定位點', candidate: '候選對象',
     coordinates: '坐標', symbolism: '象徵意義', trigger: '相關原文', reading: '解讀',
     status: '狀態', book: '卷', entry: '段落', components: '組成', historical_scenarios: '歷史情景',
-    static_fit: '靜態吻合度', grid_0385: '推算網格',
+    static_fit: '靜態吻合度', grid_0385: '推算網格', utility: '功用／演繹',
+    lon: '經度', lat: '緯度', source: '坐標來源', window_bce: '時代窗口 (BCE)', note: '說明',
   };
 
   /* ── 工具 ──────────────────────────────── */
@@ -166,11 +171,14 @@ const App = (() => {
   }
 
   /* ── 條目詳情卡 ─────────────────────────── */
-  function entryCard(e) {
+  function entryCard(e, opts) {
+    opts = opts || {};
     const b = BOOKS[e.book] || { name: e.book };
+    const mapBtn = (opts.showMapLink !== false && e.id)
+      ? ` <a class="card-btn" href="index.html?entry=${encodeURIComponent(e.id)}">在地圖上定位</a>` : '';
     let h = `<h3>${esc(e.title)}</h3>
       <div class="detail-meta"><a href="book.html?book=${e.book}#${esc(e.id)}">出自《${esc(b.name)}》</a>
-      <span class="badge review">研究假說 · 尚待覆核</span></div>`;
+      <span class="badge review">研究假說 · 尚待覆核</span>${mapBtn}</div>`;
     if (/借名/.test(e.reading_md)) {
       h += `<div class="borrowed-warning">提醒：這一條涉及「借名」問題——後世沿用了同樣的地名，不能拿後來的同名地名反推古書裏的位置。</div>`;
     }
@@ -247,10 +255,13 @@ const App = (() => {
     return h;
   }
   function entryCardBody(e) {
-    // 供 pointCard 複用：去掉重複標題
+    // 供 stationHeaderCard / pointCard 複用：去掉重複標題與地圖按鈕
     const div = document.createElement('div');
-    div.innerHTML = entryCard(e);
-    div.querySelector('h3').remove();
+    div.innerHTML = entryCard(e, { showMapLink: false });
+    const h3 = div.querySelector('h3');
+    if (h3) h3.remove();
+    const meta = div.querySelector('.detail-meta');
+    if (meta) meta.remove();
     return div.innerHTML;
   }
 
@@ -299,16 +310,24 @@ const App = (() => {
     }
   }
 
-  /* ── lightbox ──────────────────────────── */
+  /* ── lightbox（原生 <dialog> 無障礙模態）──────────────────────────── */
   function lightbox(src, alt) {
-    const lb = document.createElement('div');
-    lb.className = 'lightbox';
-    lb.innerHTML = `<img src="${esc(src)}" alt="${esc(alt || '')}"><div class="cap">${esc(alt || '')}</div>`;
-    lb.onclick = () => lb.remove();
-    document.addEventListener('keydown', function onk(ev) {
-      if (ev.key === 'Escape') { lb.remove(); document.removeEventListener('keydown', onk); }
+    const dlg = document.createElement('dialog');
+    dlg.className = 'lightbox-dialog';
+    dlg.setAttribute('aria-label', alt || '大圖預覽');
+    dlg.setAttribute('closedby', 'any');
+    dlg.innerHTML = `<button type="button" class="lb-close" aria-label="關閉預覽">關閉 ✕</button>
+      <img src="${esc(src)}" alt="${esc(alt || '')}">
+      <div class="cap">${esc(alt || '')}</div>`;
+    dlg.querySelector('.lb-close').onclick = () => dlg.close();
+    // 兼容尚未實作 closedby="any" 的瀏覽器：點擊背景區關閉
+    dlg.addEventListener('click', ev => {
+      if (ev.target === dlg) dlg.close();
     });
-    document.body.appendChild(lb);
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.appendChild(dlg);
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
   }
   document.addEventListener('click', e => {
     if (e.target.matches && e.target.matches('.entry-body img, .book-maps img')) {
@@ -321,20 +340,20 @@ const App = (() => {
     const nav = [
       ['index.html', '世界地圖'], ['book.html', '分卷閱讀'], ['entities.html', '收錄的事物'],
       ['kg.html', '關係圖譜'], ['timelapse.html', '時光地圖'],
-      ['adjudications.html', '研究檔案'], ['review.html', '覆核工具（研究者用）'], ['about.html', '關於本站'],
+      ['adjudications.html', '研究檔案'], ['about.html', '關於本站'],
     ];
     const header = document.querySelector('.site-header');
     if (header) {
       header.innerHTML =
         `<div class="site-title"><a href="index.html">山海經現實映射</a><span class="sub">約三四千年前的世界，對照到今天</span></div>
-         <nav class="site-nav">` +
-        nav.map(([h, t]) => `<a href="${h}"${h === active ? ' class="active"' : ''}>${t}</a>`).join('') + '</nav>';
+         <nav class="site-nav" aria-label="主導覽">` +
+        nav.map(([h, t]) => `<a href="${h}"${h === active ? ' class="active" aria-current="page"' : ''}>${t}</a>`).join('') + '</nav>';
     }
     const footer = document.querySelector('.site-footer');
     if (footer) {
       footer.innerHTML =
         `<div class="honesty">本站所有古今對應都是研究中的假說，不是定論；對照的年代大約在距今六千年到三千年之間</div>
-         <div>《山海經》古今對照研究 · 純靜態站 · 無賬號、無追蹤 · 斷網也能用</div>`;
+         <div>《山海經》古今對照研究 · 純靜態離線站 · 無賬號無追蹤 · <a href="review.html">覆核工具（研究者用）</a></div>`;
     }
   }
 
@@ -621,10 +640,31 @@ async function bootBook() {
       `<li><strong>${App.subName(bookNo, +s)}</strong>（${subs[s].length} 段）——第一段：${App.esc(subs[s][0].title)}</li>`
     ).join('') + '</ul>';
 
-  // 本卷地圖
-  if (b.maps && b.maps.length) {
-    h += '<h2 class="sub-head">本卷地圖</h2><div class="book-maps">' +
-      b.maps.map(m => `<img loading="lazy" src="maps/${m}" alt="${b.name} 地圖 ${m}">`).join('') + '</div>';
+  // 本卷地圖（多張時以單列可捲動分頁切換，避免卷五 14 張圖縱向堆疊淹沒正文）
+  function mapTabLabel(fn) {
+    if (fn === 'wuzang-overview.svg') return '五藏山經總覽';
+    if (fn.endsWith('-overview.svg')) return b.name + '總覽';
+    const m = fn.match(/^(?:nan|xi|bei|dong|zhong)ci(\d+)-map\.svg$/);
+    if (m) return App.subName(bookNo, +m[1]);
+    return b.name + '地圖';
+  }
+  if (b.maps && b.maps.length === 1) {
+    h += `<h2 class="sub-head">本卷地圖</h2><div class="book-maps">
+      <img loading="lazy" src="maps/${b.maps[0]}" alt="${b.name} 地圖 ${b.maps[0]}"></div>`;
+  } else if (b.maps && b.maps.length > 1) {
+    h += `<h2 class="sub-head">本卷地圖（共 ${b.maps.length} 張，可切換檢視 · 點圖放大）</h2>
+      <div class="map-tabs-wrap">
+        <div class="map-tablist" role="tablist" aria-label="${b.name}地圖分頁">` +
+        b.maps.map((m, idx) =>
+          `<button type="button" role="tab" id="mtab-${idx}" aria-selected="${idx === 0 ? 'true' : 'false'}" data-map-idx="${idx}">${App.esc(mapTabLabel(m))}</button>`
+        ).join('') +
+        `</div>` +
+        b.maps.map((m, idx) =>
+          `<div class="book-maps" role="tabpanel" aria-labelledby="mtab-${idx}"${idx === 0 ? '' : ' hidden'}>
+            <img loading="lazy" src="maps/${m}" alt="${b.name} — ${App.esc(mapTabLabel(m))}">
+          </div>`
+        ).join('') +
+      `</div>`;
   }
 
   // 條目列表
@@ -633,15 +673,31 @@ async function bootBook() {
     if (Object.keys(subs).length > 1) h += `<h3>${App.subName(bookNo, +s)}</h3>`;
     h += '<ul class="entry-list">' + subs[s].map((e, i) => `
       <li id="${App.esc(e.id)}">
-        <div class="entry-row" data-eid="${App.esc(e.id)}" tabindex="0">
+        <div class="entry-row" role="button" aria-expanded="false" data-eid="${App.esc(e.id)}" tabindex="0">
           <span class="eid">第${i + 1}段</span>
           <span>${App.esc(e.title)}</span>
-          ${e.unresolved.length ? `<span class="cnt-badge">還有 ${e.unresolved.length} 個待解問題</span>` : ''}
+          ${e.unresolved.length ? `<span class="cnt-badge">存疑 ${e.unresolved.length}</span>` : ''}
         </div>
         <div class="entry-detail" hidden></div>
       </li>`).join('') + '</ul>';
   }
   main.innerHTML = h;
+
+  // 綁定地圖分頁切換（含鍵盤左右方向鍵）
+  const mapTabs = [...main.querySelectorAll('.map-tablist [role="tab"]')];
+  const mapPanels = [...main.querySelectorAll('.map-tabs-wrap [role="tabpanel"]')];
+  function selectMapTab(idx) {
+    mapTabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+    mapPanels.forEach((p, i) => { p.hidden = i !== idx; });
+    if (mapTabs[idx]) mapTabs[idx].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  mapTabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectMapTab(i));
+    t.addEventListener('keydown', ev => {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); const n = (i + 1) % mapTabs.length; selectMapTab(n); mapTabs[n].focus(); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); const n = (i - 1 + mapTabs.length) % mapTabs.length; selectMapTab(n); mapTabs[n].focus(); }
+    });
+  });
 
   const byId = Object.fromEntries(list.map(e => [e.id, e]));
   function toggle(row, open) {
@@ -651,9 +707,11 @@ async function bootBook() {
     if (willOpen && det.hidden) {
       det.innerHTML = App.entryCard(byId[row.dataset.eid]);
       det.hidden = false;
+      row.setAttribute('aria-expanded', 'true');
       if (open !== undefined) li.scrollIntoView({ block: 'start', behavior: 'smooth' });
     } else if (!willOpen) {
       det.hidden = true;
+      row.setAttribute('aria-expanded', 'false');
     }
   }
   main.querySelectorAll('.entry-row').forEach(row => {
@@ -678,51 +736,43 @@ async function bootBook() {
   });
 }
 
-/* ── 收錄的事物 ─────────────────────────── */
+/* ── 收錄的事物（改用輕量 graph-index.json + 140ms 防抖搜尋）── */
 async function bootEntities() {
   const main = document.getElementById('entities-main');
-  main.innerHTML = '<p class="notice">正在載入收錄的事物（資料較大，請稍候）…</p>';
-  let g;
-  try { g = await Store.graph(); }
-  catch (err) { main.innerHTML = `<p class="notice">載入失敗：${App.esc(err.message)}</p>`; return; }
+  main.innerHTML = '<p class="notice">正在載入事物索引…</p>';
+  let nodes, manifest;
+  try {
+    [nodes, manifest] = await Promise.all([Store.graphIndex(), Store.manifest()]);
+  } catch (err) { main.innerHTML = `<p class="notice">載入失敗：${App.esc(err.message)}</p>`; return; }
 
-  const nodes = g.nodes;
   const counts = {};
   nodes.forEach(n => { counts[n.type] = (counts[n.type] || 0) + 1; });
 
-  function readingOf(n) {
-    const a = n.attrs.find(a => a.predicate === 'era.candidate');
-    if (a) {
-      const v = a.value;
-      return { text: typeof v === 'string' ? v : (v.name || ''), conf: a.confidence };
-    }
-    return { text: '', conf: null };
-  }
-
   function entrySource(entryId) {
-    const parts = entryId.split('-');
+    const parts = String(entryId || '').split('-');
     const b = App.BOOKS[parts[1]];
     return b ? `《${b.name}》` : entryId;
   }
 
   const state = { type: null, q: '', mode: 'list' };
+  const edgeCnt = (manifest && manifest.graph && manifest.graph.edges) || 0;
 
   main.innerHTML = `
     <h1>收錄的事物</h1>
-    <p class="muted">《山海經》裏提到的山、河、動植物、礦物、族群等，共 ${nodes.length} 項，另有 ${g.edges.length} 條相互關聯。每一項都標了我們認為它對應到今天什麼，以及有多大把握——全部還在研究之中。</p>
+    <p class="muted">《山海經》裏提到的山、河、動植物、礦物、族群等，共 ${nodes.length.toLocaleString()} 項，另有 ${edgeCnt.toLocaleString()} 條相互關聯。每一項都標了我們認為它對應到今天什麼，以及有多大把握——全部還在研究之中。</p>
     <div class="entities-layout">
       <div>
         <div class="type-tree">
           <strong>按類別瀏覽</strong>
           <ul>
-            <li><a data-type="">全部（${nodes.length}）</a></li>
+            <li><button type="button" data-type="">全部（${nodes.length}）</button></li>
             ${Object.keys(App.TYPE_NAMES).filter(t => counts[t]).map(t =>
-              `<li><a data-type="${t}">${App.TYPE_NAMES[t]}（${counts[t]}）</a></li>`).join('')}
+              `<li><button type="button" data-type="${t}">${App.TYPE_NAMES[t]}（${counts[t]}）</button></li>`).join('')}
           </ul>
           <strong>瀏覽方式</strong>
           <ul>
-            <li><a data-mode="list">逐條列出</a></li>
-            <li><a data-mode="agg">同名事物歸併</a></li>
+            <li><button type="button" data-mode="list">逐條列出</button></li>
+            <li><button type="button" data-mode="agg">同名事物歸併</button></li>
           </ul>
         </div>
       </div>
@@ -739,19 +789,21 @@ async function bootEntities() {
   function match(n) {
     if (state.type && n.type !== state.type) return false;
     if (!state.q) return true;
-    const q = state.q.toLowerCase();
-    if (n.name.toLowerCase().includes(q)) return true;
-    return n.attrs.some(a => JSON.stringify(a.value).toLowerCase().includes(q));
+    return (n.q || '').includes(state.q);
   }
 
   function rowHtml(n) {
-    const r = readingOf(n);
+    const bk = String(n.entry || '').split('-')[1] || '';
+    const mapHref = n.coords
+      ? `index.html?lon=${n.coords[0]}&lat=${n.coords[1]}&z=6`
+      : (n.entry ? `index.html?entry=${encodeURIComponent(n.entry)}` : '');
     return `<div class="entity-row">
       <a class="nm" href="entity.html?id=${encodeURIComponent(n.id)}">${App.esc(n.name)}</a>
       <span class="badge">${App.TYPE_NAMES[n.type] || n.type}</span>
-      ${App.confBadge(r.conf)}
-      <span class="rd">${App.esc(r.text).slice(0, 90)}</span>
-      <a href="book.html?book=${n.entry.split('-')[1]}#${App.esc(n.entry)}">${App.esc(entrySource(n.entry))}</a>
+      ${App.confBadge(n.conf)}
+      <span class="rd">${App.esc(n.reading || '').slice(0, 90)}</span>
+      ${mapHref && n.coords ? `<a class="muted" href="${mapHref}" title="在地圖上定位">定位</a>` : ''}
+      ${bk ? `<a href="book.html?book=${bk}#${App.esc(n.entry)}">${App.esc(entrySource(n.entry))}</a>` : ''}
     </div>`;
   }
 
@@ -773,28 +825,29 @@ async function bootEntities() {
       `<p class="muted">書中同樣的名字，在不同地方可能指不同的事物。這裏把同名的 ${multi.length} 組歸在一起，方便對照。</p>` +
       multi.slice(0, 120).map(([name, inst]) => `
         <div class="agg-block"><h3>${App.esc(name)}（共 ${inst.length} 處）</h3>` +
-        inst.map(n => {
-          const r = readingOf(n);
-          return `<div class="entity-row">
-            <a class="nm" href="entity.html?id=${encodeURIComponent(n.id)}">${App.esc(entrySource(n.entry))}</a>
-            <span class="badge">${App.TYPE_NAMES[n.type] || n.type}</span>
-            ${App.confBadge(r.conf)}
-            <span class="rd">${App.esc(r.text).slice(0, 80)}</span>
-          </div>`;
-        }).join('') + '</div>').join('');
+        inst.map(n => `<div class="entity-row">
+          <a class="nm" href="entity.html?id=${encodeURIComponent(n.id)}">${App.esc(entrySource(n.entry))}</a>
+          <span class="badge">${App.TYPE_NAMES[n.type] || n.type}</span>
+          ${App.confBadge(n.conf)}
+          <span class="rd">${App.esc(n.reading || '').slice(0, 80)}</span>
+        </div>`).join('') + '</div>').join('');
   }
 
-  main.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => {
-    state.type = a.dataset.type || null;
-    main.querySelectorAll('[data-type]').forEach(x => x.classList.toggle('active', x === a));
+  main.querySelectorAll('[data-type]').forEach(btn => btn.addEventListener('click', () => {
+    state.type = btn.dataset.type || null;
+    main.querySelectorAll('[data-type]').forEach(x => x.classList.toggle('active', x === btn));
     render();
   }));
-  main.querySelectorAll('[data-mode]').forEach(a => a.addEventListener('click', () => {
-    state.mode = a.dataset.mode;
-    main.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === a));
+  main.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => {
+    state.mode = btn.dataset.mode;
+    main.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === btn));
     render();
   }));
-  search.addEventListener('input', () => { state.q = search.value.trim(); render(); });
+  let deb = 0;
+  search.addEventListener('input', () => {
+    clearTimeout(deb);
+    deb = setTimeout(() => { state.q = search.value.trim().toLowerCase(); render(); }, 140);
+  });
   document.addEventListener('keydown', ev => {
     if (ev.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
       ev.preventDefault(); search.focus();
@@ -867,11 +920,21 @@ async function bootEntity() {
     n.attrs.some(a => a.predicate === 'era.state' && /myth/.test(String(a.value)));
 
   const src = entrySource(n.entry);
+  const coordAttr = n.attrs.find(a => a.predicate === 'spatial.coordinates' && a.value && a.value.lon != null);
+  const mapHref = coordAttr
+    ? `index.html?lon=${coordAttr.value.lon}&lat=${coordAttr.value.lat}&z=6`
+    : (n.entry ? `index.html?entry=${encodeURIComponent(n.entry)}` : '');
+  const revQueue = Store.reviewQueue();
   let h = `<h1>${App.esc(n.name)}</h1>
     <p><span class="badge">${App.TYPE_NAMES[n.type] || n.type}</span>
     <span class="badge ${n.status === 'active' ? 'ok' : 'pending'}">${n.status === 'active' ? '位置較有把握' : '位置待定'}</span>
     <span class="badge review">研究假說 · 尚待覆核</span></p>
-    <p>出處：<a href="book.html?book=${src.book}#${App.esc(src.anchor)}">${App.esc(src.label)}</a></p>`;
+    <p>出處：<a href="book.html?book=${src.book}#${App.esc(src.anchor)}">${App.esc(src.label)}</a></p>
+    <div class="card-actions">
+      ${mapHref ? `<a class="card-btn" href="${mapHref}">在地圖上定位</a>` : ''}
+      <a class="card-btn" href="kg.html?id=${encodeURIComponent(n.id)}">在關係圖譜中檢視</a>
+      <a class="card-btn" href="book.html?book=${src.book}#${App.esc(src.anchor)}">在分卷中閱讀</a>
+    </div>`;
   if (borrowed) {
     h += `<div class="borrowed-warning">提醒：這個事物的對應涉及「借名」問題——後世沿用了同樣的名字，不能拿後來的同名地名反推古書裏的位置。</div>`;
   }
@@ -889,20 +952,21 @@ async function bootEntity() {
       }).join('') + '</ul>';
   }
 
-  // 屬性表
+  // 屬性表（響應式可滾動表格容器）
   h += `<h2 class="sub-head">詳細屬性（${n.attrs.length} 項）</h2>
+    <div class="table-wrapper" tabindex="0" role="region" aria-label="詳細屬性表格">
     <table class="attr-table"><thead><tr><th>項目</th><th>內容</th><th>性質</th><th>把握程度</th><th>覆核（研究者用）</th></tr></thead><tbody>` +
     n.attrs.map(a => {
       let v;
       if (typeof a.value === 'string') v = App.esc(a.value);
       else v = Object.entries(a.value).map(([k, val]) =>
         `<div class="kv"><b>${App.esc(App.ATTR_KEY_NAMES[k] || k)}：</b>${App.esc(typeof val === 'string' ? val : JSON.stringify(val, null, 0))}</div>`).join('');
-      const cur = (Store.reviewQueue()[a.id] || {}).decision || '';
-      const btn = d => `<button class="rev-btn${cur === d ? ' on' : ''}" data-attr="${App.esc(a.id)}" data-dec="${d}">${{ accepted: '採納', contested: '存疑', rejected: '否決' }[d]}</button>`;
+      const cur = (revQueue[a.id] || {}).decision || '';
+      const btn = d => `<button type="button" class="rev-btn${cur === d ? ' on' : ''}" data-attr="${App.esc(a.id)}" data-dec="${d}">${{ accepted: '採納', contested: '存疑', rejected: '否決' }[d]}</button>`;
       return `<tr><td>${App.esc(App.PREDICATE_NAMES[a.predicate] || a.predicate)}</td><td>${v}</td>
         <td>${App.esc(App.KIND_NAMES[a.kind] || a.kind)}</td><td>${App.confBadge(a.confidence)}</td>
         <td class="rev-cell">${btn('accepted')}${btn('contested')}${btn('rejected')}</td></tr>`;
-    }).join('') + '</tbody></table>';
+    }).join('') + '</tbody></table></div>';
 
   // 關係邊
   const rel = g.edges.filter(e => e.src === id || e.dst === id);
@@ -949,8 +1013,9 @@ async function bootAbout() {
   try {
     const m = await Store.manifest();
     el.innerHTML = `<ul>
-      <li>收錄事物 ${m.graph.nodes.toLocaleString()} 項 · 事物之間的關聯 ${m.graph.edges.toLocaleString()} 條 · 屬性記錄 ${m.graph.attributes.toLocaleString()} 條</li>
-      <li>白話分段 ${m.entries.sections} 段 · 地圖 ${m.maps} 張 · 實地照片 ${m.images} 張 · 研究檔案 ${m.adjudications} 份</li>
+      <li>收錄事物 ${m.graph.nodes.toLocaleString()} 項 · 事物關聯 ${m.graph.edges.toLocaleString()} 條 · 屬性記錄 ${m.graph.attributes.toLocaleString()} 條</li>
+      <li>白話分段 ${m.entries.sections} 段（含存疑註記 ${m.entries.with_unresolved || 0} 段）· 專題地圖 ${m.map_svgs} 張 · 配圖 ${m.images} 張 · 研究檔案 ${m.adjudications} 份</li>
+      <li>世界地圖涵蓋 ${m.map_data.chains} 條正式映射路線（${m.map_data.stations} 站 1:1 對應）與 ${m.map_data.points} 處框架地點（${m.map_data.points_matched}/${m.map_data.points} 精準連結原典）</li>
     </ul>`;
   } catch (e) { el.textContent = ''; }
 }

@@ -1,6 +1,6 @@
 # 山海經 Web App — 技術規格
 
-> 版本 0.1（2026-10-26）。對齊 PRD/UIUX 0.1。
+> 版本 0.2（2026-12-12）。升級寫實離線自然地理底圖（Natural Earth 50m 簡化向量＋全新世古環境疊層）、全 26 鏈 448 站 1:1 正式語義映射與 402 框架地點 100% 條目綁定。
 
 ## 1. 技術選型
 
@@ -14,14 +14,17 @@
 
 | 輸出 | 來源 | 內容 |
 |---|---|---|
-| `webapp/data/graph.json` | kg/nodes+edges+attributes | 節點（id/類型/名/首出條目）、邊（REL:FW＋山經水系）、屬性（era.candidate/state、讀法、賦義） |
-| `webapp/data/entries.json` | working-text + draft-v2 | 869 條目：原文、白話解讀、未決項、配圖引用 |
-| `webapp/data/map-chains.json` | 26 站點網格＋各 spec | 鏈坐標（含 fit_coords 覆蓋）、錨站、色族、書籤 label_pos |
-| `webapp/data/map-points.json` | book06-18 spec points | 402 點（狀態/顏色/note/label） |
-| `webapp/data/basemap.json` | wuzang-overview spec | 世界海岸線/地貌塊（太平洋中心；lon_wrap_below=-25 規則內置） |
-| `webapp/data/adjudications.json` | findings/ | ADJ-002…005、F-0001…0012 摘要與鏈接 |
-| `webapp/images/` | draft-v2/images/ | 111 張本地實拍（複製引用） |
-| `webapp/maps/` | era/adaptation/*.svg | 45 張地圖（原樣引用） |
+| `webapp/data/graph.json` | kg/nodes+edges+attributes | 完整知識圖譜（4,348 節點 / 1,316 邊 / 13,257 屬性） |
+| `webapp/data/graph-index.json` | kg/nodes+edges+attributes | 輕量檢索索引（供 `entities.html` 秒級搜尋與篩選） |
+| `webapp/data/entries.json` | working-text + draft-v2 | 869 條目：原文、白話解讀、存疑問題（82 條）、配圖引用、`review_status` |
+| `webapp/data/map-chains.json` | 26 站點網格＋`fit_coords`＋`semantic-coords-17chains.json`＋`*-mappings.jsonl` | 26 鏈 448 站 1:1 正式映射坐標＋0.385 對照網格＋`breaks`＋精準 `entry`/`node`/`modern`/`conf` |
+| `webapp/data/map-points.json` | book06-18 spec points＋`bookNN-mappings.jsonl` | 402 框架地點（402/402 精準同卷 `entry` 綁定＋`node`/`modern`/`conf`） |
+| `webapp/data/basemap.json` | `data/era/world-basemap-ne.json`＋`palaeo-coast.json` | 太平洋中心寫實世界底圖（315 閉合陸地 / 275 湖泊 / 359 河流 / 14 地形暈渲 / 9 全新世古環境特徵，lon_wrap_below=-25、lat -48°..80°） |
+| `webapp/data/timelapse.json` | 獨立時光資料 | 14 古水體＋6 野生動物三時期演變（含阿特拉斯獅、羅布泊、岷山大象等勘誤） |
+| `webapp/data/adjudications.json` | findings/ | 全部 38 份研究與裁決檔案（自動重寫失效 `../docs/` 連結） |
+| `webapp/data/*.js` | 自動同步 | 與全部 9 份 `.json` 內容一致的 `window.SHJ_DATA[name]` 離線回退包裝檔 |
+| `webapp/images/` | draft-v2/images/ | 114 張本地配圖（同步更新並清理孤兒檔） |
+| `webapp/maps/` | era/adaptation/*.svg | 46 張專題地圖 SVG（SHA256 同步更新並清理孤兒檔） |
 
 導出器必須重跑 `kg_validate.py` 前置檢查；導出量變化（節點/邊/屬性/圖片計數）寫入 `webapp/data/manifest.json`（含 source SHA）。
 
@@ -29,15 +32,17 @@
 
 ```
 webapp/
-├─ index.html        # 世界地圖主視圖（SVG + pan/zoom + 圖層開關 + 詳情側欄）
-├─ book.html         # 卷頁（?book=NN）
-├─ entry.html        # 條目詳情（?id=SHJ-…，可被地圖/卷頁共用為側欄內容）
-├─ entities.html     # 實體庫（類型樹/搜索/類名聚合）
-├─ entity.html       # 實體詳情（?id=TYPE:SHJ-…）
-├─ adjudications.html
-├─ about.html
+├─ index.html        # 寫實世界地圖主視圖（1:1 正式映射＋搜尋定位＋古環境/0.385對照＋詳情側欄）
+├─ book.html         # 分卷閱讀（?book=NN；多圖分頁切換＋存疑折疊＋地圖定位）
+├─ entities.html     # 收錄的事物（讀輕量 graph-index.json＋140ms 防抖搜尋＋鍵盤可聚焦篩選）
+├─ entity.html       # 事物詳情（?id=TYPE:SHJ-…；響應式屬性表＋地圖/圖譜雙向跳轉）
+├─ kg.html           # 關係圖譜（出邊/入邊分組＋地圖/詳情跳轉）
+├─ timelapse.html    # 時光地圖（三時期古水體/動物分布＋全新世古環境疊層）
+├─ adjudications.html# 研究檔案（38 份內嵌全文）
+├─ review.html       # 覆核工具（研究者用；導出 review-actions.jsonl）
+├─ about.html        # 關於本站（含 shanjing-overview.svg 總覽圖與資料下載）
 ├─ css/app.css
-├─ js/{app.js, map.js, store.js}
+├─ js/{app.js, map-core.js, map.js, timelapse.js, kg.js, store.js}
 └─ data/ images/ maps/
 ```
 

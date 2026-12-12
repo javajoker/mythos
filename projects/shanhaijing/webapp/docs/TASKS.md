@@ -46,3 +46,13 @@
 - [x] data/timelapse.json：14 個古水體（撒哈拉濕潤期水系群、古濟水、雷澤、羅布泊等）按期變化（水體→沼澤化→消失虛線框）；6 個物種分布變遷（大象、犀牛、雙峰駝、儒艮、亞洲獅、鱷魚），當時分布 vs 現今殘存對照＋遷徙連線，區域滅絕標紅叉
 - [x] js/timelapse.js：獨立 SVG 世界視圖（投影與 map.js 同源），圖層開關、pan/zoom、點選詳情卡（含時期狀態表與書中出處鏈接）、懸停提示
 - [x] app.js 導航與 boot 接入；store.js 新增 timelapse 加載；check_refs.py 納入 timelapse 數據檢查
+
+## 階段 6：寫實地圖重構、1:1 正式映射與交互優化（2026-12-12）
+
+- [x] 離線 Natural Earth 50m 寫實矢量世界底圖 `data/era/world-basemap-ne.json`（315 閉合陸地含南美/澳洲/東南亞群島/格陵蘭無撕裂裁切＋275 湖泊＋359 河流＋14 地形暈渲）＋9 組 4000–1000 BCE 全新世古環境疊層
+- [x] `semantic-coords-17chains.json`：17 條非重校鏈 284 站 1:1 正式語義坐標（徹底消除 `dongci1` 入大西洋、`zhongci8/11` 入黃海等漂移），並保留 0.385 理論網格對照圖層與 `breaks` 跳接虛線
+- [x] 100% 條目精準綁定：448/448 山站直連 `entry`/`node`/`modern`/`conf`；402/402 框架地點 100% 精準同卷 `entry`（修復 203 空值與 32 跨卷錯配）
+- [x] 抽取共享地圖引擎 `js/map-core.js`：修復拖曳寬高比漂移、加入 rAF 節流、動態視口中心緯度比例尺、縮放按鈕列、`data-zoom-tier` 漸進標籤 LOD、地圖站內搜尋定位與 URL 深鏈（`?entry=`/`?chain=`/`?lon=&lat=`）
+- [x] 勘誤 `timelapse.json` 5 處地理/條目錯誤（阿特拉斯獅遷回摩洛哥阿特拉斯山、羅布泊 `SHJ-03-1-017`、岷山大象 `SHJ-05-9-002`、雙峰駝與昆侖虛條目）
+- [x] 全站交互與無障礙升級：雙向「在地圖上定位」跳轉、原生 `<dialog>` 燈箱、卷五 14 圖單列分頁切換、輕量 `graph-index.json` + 140ms 防抖搜尋、響應式表格容器、移動端圖層/圖例折疊鈕、WCAG AA 對比度修復
+- [x] `webapp_export.py` 全量修復（自動同步全部 9 份 `.js` 離線回退檔、同步 46 張 SVG 並清理孤兒圖、修復 `unresolved` 抽取共 82 條）與 `check_refs.py` 強化；完成本地瀏覽器 5 頁實測（0 console 錯、0 網絡 4xx/5xx）
