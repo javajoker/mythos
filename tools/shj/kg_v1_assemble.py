@@ -33,6 +33,15 @@ def main():
     node_by_id = {n["id"]: n for n in nodes}
     geo_nodes = {n["id"] for n in nodes if n["type"] in GEO_TYPES and n["first_entry"].split("-")[1] in {"01","02","03","04","05"}}  # 框架書 geo 節點由 kg_framework_build 覆蓋
 
+    # Load fit_coords from specs/<slug>-map.json so KG spatial.coordinates uses fitted positions first
+    fit_by_slug = {}
+    for sp in sorted((ADJ / "specs").glob("*-map.json")):
+        if sp.name.startswith("book"):
+            continue
+        sl = sp.name.replace("-map.json", "")
+        fc = json.loads(sp.read_text(encoding="utf-8")).get("fit_coords", {})
+        fit_by_slug[sl] = {int(k): v for k, v in fc.items()}
+
     mappings = []
     for path in sorted(ADJ.glob("*-mappings.jsonl")):
         slug = path.name.replace("-mappings.jsonl", "")
@@ -91,9 +100,34 @@ def main():
                             "value": {"role": "rival", "name": rv.get("name"), "fit": rv.get("fit"),
                                       "status": rv.get("status", "rival")},
                             **base})
+        ps = pc.get("period_state") or "unknown"
+        prs = pc.get("present_state") or "unknown"
         records.append({"id": f"ATTMAP:{slug}:{nid}{seg}:state", "predicate": "era.state",
-                        "value": f"{pc.get('period_state')}→{pc.get('present_state')}",
+                        "value": f"{ps}→{prs}",
                         **base})
+        records.append({"id": f"ATTMAP:{slug}:{nid}{seg}:period", "predicate": "era.period",
+                        "value": [-4000, -1000],
+                        **base})
+        # Emit spatial.coordinates (priority: spec fit_coords > primary_candidate.coords > grid 0.385)
+        coord_pt = None
+        coord_src = None
+        order = m.get("order")
+        if order is not None and int(order) in fit_by_slug.get(slug, {}):
+            lon, lat = fit_by_slug[slug][int(order)]
+            coord_pt = {"lat": round(float(lat), 4), "lon": round(float(lon), 4)}
+            coord_src = "fit_coords"
+        elif isinstance(pc.get("coords"), dict) and "lat" in pc["coords"] and "lon" in pc["coords"]:
+            coord_pt = {"lat": round(float(pc["coords"]["lat"]), 4), "lon": round(float(pc["coords"]["lon"]), 4)}
+            coord_src = "primary_candidate"
+        elif isinstance((m.get("grid") or {}).get("0.385"), dict):
+            g385 = m["grid"]["0.385"]
+            if "lat" in g385 and "lon" in g385:
+                coord_pt = {"lat": round(float(g385["lat"]), 4), "lon": round(float(g385["lon"]), 4)}
+                coord_src = "grid_0385"
+        if coord_pt and -90 <= coord_pt["lat"] <= 90 and -180 <= coord_pt["lon"] <= 180:
+            coord_base = {**base, "provenance": {**base["provenance"], "coord_source": coord_src}}
+            records.append({"id": f"ATTMAP:{slug}:{nid}{seg}:coords", "predicate": "spatial.coordinates",
+                            "value": coord_pt, **coord_base})
 
     covered_geo = covered & geo_nodes
     missing = sorted(geo_nodes - covered_geo)

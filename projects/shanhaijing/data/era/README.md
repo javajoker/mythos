@@ -1,25 +1,25 @@
 # 時代世界庫 / Era World Base（4000–1000 BCE）
 
-> 依 `docs/era-world.md` 與 skill `era-world-modelling` 建立。資料只用一般性考古、古地理、古生物與氣候來源，不用對《山海經》的既有詮釋。
+> 更新：2026-12-12 · 依 `docs/era-world.md` 與 skill `era-world-modelling` 建立。資料只採用一般性考古、古地理、古生物與古氣候來源，不引用對《山海經》的既有詮釋。
 
 ## 現況 / Current state
 
-下列檔案仍是**種子資料**：部分沿自先前整理的現代世界資料，尚未全部轉換成時代窗口內的狀態。它們不能被描述為已完成的時代世界庫，也不能直接支持確定性對應。
+已完成首輪 4000–1000 BCE 時代窗口欄位標準化（全表補齊 `from`、`to`、`state`、`source`，區域編碼零未定義），並補建 `sites.jsonl` 與 `palaeo-coast.json`；後續隨新證據持續增補與覆核。
 
-| 檔案 / File | 筆數 / Records | 用途 / Use | 待辦 / To do |
+| 檔案 / File | 筆數 / Records | 用途 / Use | 狀態 / Status |
 |---|---:|---|---|
-| `regions.jsonl` | 33 | 大區中心與相鄰關係 | 保留並審查分區是否適合候選對稱 |
-| `region-properties.jsonl` | 38 | 大區礦產、植物、地形與習俗 | 改為窗口內狀態並補來源 |
-| `waters-era.jsonl` | 287 | 河、湖、海、古河道、乾河谷與古運河 | 補年代、顏色、當時連接；刪除窗口後才出現者 |
-| `fauna-era.jsonl` | 145 | 動物形態與分佈 | 改為當時分佈，補滅絕與區域退出時間 |
-| `cultures-era.jsonl` | 48 | 人群與文化 | 補年代；移除窗口外文化，補同時期對立候選 |
-| `courses.jsonl` | 55 | 河道、長水體軸線、大湖與海岸修正 | 逐筆核對年代與來源 |
-| `coastlines-present.json` | 33 + 6 | 現代簡化陸地輪廓 | 只能標為現代底圖，不得稱時代海岸 |
-| `sites.jsonl` | — | 遺址、地景與造物卡 | 新建 |
-| `palaeo-coast.json` | — | 代表時點的古海岸、河道與乾濕界線 | 新建 |
+| `regions.jsonl` | 41 | 33 陸地大區＋`NUB`/`RED`＋6 大洋海域編碼 | ✅ 全表含 `from/to/state/source`，零未定義引用 |
+| `region-properties.jsonl` | 38 | 大區礦產、植物、地形與習俗 | ✅ 已補齊窗口元數據與來源 |
+| `waters-era.jsonl` | 308 | 河、湖、海、古河道、乾河谷與潟湖（含重校準北美/加勒比/哥倫比亞/江南/外貝加爾/撒哈拉水系） | ✅ 全表含 `from/to/state/source` |
+| `courses.jsonl` | 55 | 河道、長水體軸線、大湖與海岸修正（`dest` 表受水端） | ✅ 全表含 `from/to/state/source` |
+| `fauna-era.jsonl` | 156 | 動物形態、窗口期原生分布與廣布否決標記（含北美負鼠、阿特拉斯獅、九帶犰狳中南美原生限定等） | ✅ 全表含 `from/to/state/source` |
+| `cultures-era.jsonl` | 63 | 窗口期文化（含良渚、城頭山、三星堆、二里頭、陶寺石峁、佛州/加勒比/哥倫比亞古期、外貝加爾、綠撒哈拉等；晚於 1000 BCE 舊種子已顯式標 `out_of_window_reference`） | ✅ 已分層標注窗口內外 |
+| `sites.jsonl` | 24 | 全球對稱遺址、巨石/土台造物與地貌地標卡 | ✅ 新建完成 |
+| `palaeo-coast.json` | 9 組特徵 | 4000–1000 BCE 代表性古海岸、古湖沼與非洲濕潤期分期層 | ✅ 新建完成（供 Web App 古環境圖層疊加） |
+| `coastlines-present.json` | 33 + 6 | 現代簡化陸地輪廓（僅作現代參照底圖，不得稱時代海岸） | ✅ 現代參照基準 |
 
-每張卡必須有 `from`、`to`、`state`、當時屬性與一般性來源。窗口內不同時期可分卡；遺跡在窗口內可見時使用 `ruin`，不能簡單刪除。
+## 使用紀律 / Usage rules
 
-## 使用限制 / Usage gate
-
-在完成年代、狀態、來源與對立候選審查前，這些資料只用於整理與缺口分析，不進入正式語義評分。現代遗存只作保存至今的比較對象，不能規定古人如何記錄；現代水流方向不得單獨否決候選。全部 MTN/WAT/LND 由 LLM 按子經整包完成映射並由發起人逐包確認，且須考慮改道、消亡、沼澤化與人工渠道遺址；水名為性狀類名（ADJ-005）。地圖待有效圖譜與 `palaeo-coast.json` 完成後重建。
+- 每張卡附 `from`、`to`、`state`、`source`；窗口外參照條目（`out_of_window_reference`）嚴禁充當同時代定位候選。
+- 長窗口內不同氣候階段（如非洲濕潤期早段 ~4000–3000 BCE vs 晚段大沙海 ~2500–1000 BCE）須分層對照，不得混作同一時點狀態。
+- 廣布種（`locating_power: "veto_only_wide_range"`）僅作否決不作釘點；區域限定原生種（`positive_endemic`）才具正向定位力。

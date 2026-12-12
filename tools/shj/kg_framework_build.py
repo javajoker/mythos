@@ -73,6 +73,18 @@ def main():
         if not path.exists():
             errors.append(f"missing {path}")
             continue
+        # Load patch-map point coordinates for spatial.coordinates enrichment
+        pt_coords = {}
+        map_spec = ADJ / "specs" / f"{slug}-map.json"
+        if map_spec.exists():
+            for pt in json.loads(map_spec.read_text(encoding="utf-8")).get("points", []):
+                pname = pt.get("name", "")
+                if "lat" in pt and "lon" in pt:
+                    for part in [pname] + [x.strip() for x in pname.split("·")]:
+                        clean = re.sub(r"[（(][^）)]*[）)]", "", part).strip()
+                        if clean:
+                            pt_coords.setdefault(clean, (float(pt["lat"]), float(pt["lon"])))
+                            pt_coords.setdefault(clean.replace("之", ""), (float(pt["lat"]), float(pt["lon"])))
         seq = defaultdict(int)   # (entry, type) -> running #
         for row in read_jsonl(path):
             if "disposition" not in row:
@@ -138,9 +150,21 @@ def main():
                           "disposition": disp, "original_kind": row["kind"],
                           "conflicts": row.get("conflicts", []), "unknowns": row.get("unknowns", [])},
                 **base})
+            ps = pc.get("period_state") or "unknown"
+            prs = pc.get("present_state") or "unknown"
             attributes.append({
                 "id": f"ATTFW:{slug}:{nid}:state", "predicate": "era.state",
-                "value": f"{pc.get('period_state')}→{pc.get('present_state')}", **base})
+                "value": f"{ps}→{prs}", **base})
+            attributes.append({
+                "id": f"ATTFW:{slug}:{nid}:period", "predicate": "era.period",
+                "value": [-4000, -1000], **base})
+            clean_nm = re.sub(r"[（(][^）)]*[）)]", "", row["name"]).strip()
+            ll = pt_coords.get(clean_nm) or pt_coords.get(clean_nm.replace("之", ""))
+            if ll and -90 <= ll[0] <= 90 and -180 <= ll[1] <= 180:
+                attributes.append({
+                    "id": f"ATTFW:{slug}:{nid}:coords", "predicate": "spatial.coordinates",
+                    "value": {"lat": round(ll[0], 4), "lon": round(ll[1], 4)},
+                    **{**base, "provenance": {**prov, "coord_source": "book_patch_map"}}})
             stats[disp] += 1
     if errors:
         for e in errors:

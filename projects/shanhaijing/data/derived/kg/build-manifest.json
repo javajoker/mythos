@@ -152,11 +152,11 @@
       "zhongci8",
       "zhongci9"
     ],
-    "mapping_attributes": 3242,
+    "mapping_attributes": 4732,
     "geo_nodes_covered": 982,
     "geo_nodes_total": 982,
     "mapped_nodes_total": 984,
-    "attributes_total": 10598,
+    "attributes_total": 13257,
     "review_status": "proposed_pending_review"
   },
   "kg_v1_readings": {
@@ -168,18 +168,18 @@
     "no_reading": 0,
     "skipped_geo": 1108,
     "not_in_kg": 57,
-    "attributes_total": 10598,
+    "attributes_total": 13257,
     "review_status": "proposed_pending_review"
   },
   "kg_v1_assoc_ded": {
     "assembled_by": "kg_assoc_ded_build.py",
-    "packages": 26,
-    "records": 566,
+    "packages": 27,
+    "records": 606,
     "by_predicate": {
-      "deductive.utility": 153,
-      "associative.symbolism": 413
+      "deductive.utility": 164,
+      "associative.symbolism": 442
     },
-    "attributes_total": 10598,
+    "attributes_total": 13257,
     "review_status": "proposed_pending_review"
   },
   "kg_framework_v1": {
@@ -208,7 +208,7 @@
     "reuse_links": 57,
     "nodes_total": 4348,
     "mentions_total": 4620,
-    "attributes_total": 10598,
+    "attributes_total": 13257,
     "review_status": "proposed_pending_review"
   }
 }

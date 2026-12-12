@@ -1,33 +1,41 @@
-{"code": "NAF", "name": "Maghreb and Sahara", "lat": 26.0, "lon": 8.0, "adjacent": ["EGY", "EAF", "CAF", "WAF", "MED"]}
-{"code": "EGY", "name": "Egypt and the lower Nile valley", "lat": 27.0, "lon": 31.0, "adjacent": ["NAF", "EAF", "LEV", "ARB", "MED"]}
-{"code": "EAF", "name": "East Africa and the Horn (incl. Ethiopia)", "lat": 5.0, "lon": 38.0, "adjacent": ["NAF", "CAF", "SAF", "ARB", "MDG", "EGY"]}
-{"code": "CAF", "name": "Central Africa and the Great Lakes", "lat": -1.0, "lon": 24.0, "adjacent": ["NAF", "EAF", "WAF", "SAF"]}
-{"code": "WAF", "name": "West Africa", "lat": 10.0, "lon": -3.0, "adjacent": ["NAF", "CAF"]}
-{"code": "SAF", "name": "Southern Africa", "lat": -25.0, "lon": 25.0, "adjacent": ["CAF", "EAF", "MDG"]}
-{"code": "MDG", "name": "Madagascar", "lat": -19.0, "lon": 47.0, "adjacent": ["SAF", "EAF"]}
-{"code": "LEV", "name": "Levant and Sinai", "lat": 31.0, "lon": 35.0, "adjacent": ["EGY", "ARB", "MES", "ANA", "MED"]}
-{"code": "ARB", "name": "Arabian Peninsula", "lat": 23.0, "lon": 45.0, "adjacent": ["LEV", "MES", "IRN", "EAF", "EGY"]}
-{"code": "MES", "name": "Mesopotamia and the Zagros", "lat": 33.0, "lon": 44.0, "adjacent": ["LEV", "ARB", "IRN", "ANA", "CAU"]}
-{"code": "IRN", "name": "Iranian Plateau and south Caspian", "lat": 32.0, "lon": 54.0, "adjacent": ["MES", "ARB", "CAU", "CAS", "IDS", "ANA"]}
-{"code": "CAU", "name": "Caucasus and Armenian Highlands", "lat": 41.0, "lon": 45.0, "adjacent": ["ANA", "MES", "IRN", "EUR", "CAS"]}
-{"code": "ANA", "name": "Anatolia", "lat": 39.0, "lon": 33.0, "adjacent": ["LEV", "MES", "CAU", "MED", "EUR", "IRN"]}
-{"code": "MED", "name": "Mediterranean Europe", "lat": 41.0, "lon": 14.0, "adjacent": ["ANA", "EUR", "NAF", "LEV", "EGY"]}
-{"code": "EUR", "name": "Temperate Europe", "lat": 50.0, "lon": 10.0, "adjacent": ["MED", "ANA", "CAU", "SIB", "ARC"]}
-{"code": "CAS", "name": "Central Asia (Oxus, Jaxartes)", "lat": 40.0, "lon": 65.0, "adjacent": ["IRN", "CAU", "TAR", "MON", "SIB", "IDS", "HIM"]}
-{"code": "TAR", "name": "Tarim, West Kunlun, Pamir", "lat": 39.0, "lon": 80.0, "adjacent": ["CAS", "TIB", "MON", "CHN", "HIM", "IDS"]}
-{"code": "TIB", "name": "Tibetan Plateau", "lat": 33.0, "lon": 88.0, "adjacent": ["TAR", "HIM", "CHN", "SCN", "MON"]}
-{"code": "HIM", "name": "Southern Himalaya", "lat": 28.0, "lon": 84.0, "adjacent": ["TIB", "IND", "TAR", "CAS", "IDS"]}
-{"code": "IND", "name": "Indian subcontinent (Ganges, Deccan)", "lat": 21.0, "lon": 80.0, "adjacent": ["IDS", "HIM", "SEA"]}
-{"code": "IDS", "name": "Indus basin (Harappan heartland)", "lat": 28.0, "lon": 70.0, "adjacent": ["IND", "IRN", "CAS", "HIM", "TAR"]}
-{"code": "SEA", "name": "Southeast Asia", "lat": 10.0, "lon": 105.0, "adjacent": ["IND", "SCN", "AUS"]}
-{"code": "CHN", "name": "Northern and central China", "lat": 35.0, "lon": 112.0, "adjacent": ["TIB", "TAR", "MON", "KOR", "SCN"]}
-{"code": "SCN", "name": "Southern China", "lat": 25.0, "lon": 112.0, "adjacent": ["CHN", "SEA", "TIB"]}
-{"code": "MON", "name": "Mongolia and Altai", "lat": 46.0, "lon": 103.0, "adjacent": ["CHN", "TAR", "CAS", "SIB", "KOR", "TIB"]}
-{"code": "KOR", "name": "Korea and Manchuria", "lat": 40.0, "lon": 127.0, "adjacent": ["CHN", "MON", "JPN", "SIB"]}
-{"code": "JPN", "name": "Japan", "lat": 36.0, "lon": 138.0, "adjacent": ["KOR", "SIB"]}
-{"code": "SIB", "name": "Siberia", "lat": 60.0, "lon": 100.0, "adjacent": ["MON", "KOR", "JPN", "CAS", "EUR", "ARC", "NAM"]}
-{"code": "AUS", "name": "Australia, New Guinea and Oceania", "lat": -25.0, "lon": 134.0, "adjacent": ["SEA"]}
-{"code": "NAM", "name": "North America", "lat": 42.0, "lon": -100.0, "adjacent": ["MAM", "ARC", "SIB"]}
-{"code": "MAM", "name": "Mesoamerica", "lat": 18.0, "lon": -95.0, "adjacent": ["NAM", "SAM"]}
-{"code": "SAM", "name": "South America", "lat": -12.0, "lon": -60.0, "adjacent": ["MAM"]}
-{"code": "ARC", "name": "Arctic and Iceland", "lat": 70.0, "lon": -30.0, "adjacent": ["EUR", "NAM", "SIB"]}
+{"code": "NAF", "name": "Maghreb and Sahara", "lat": 26.0, "lon": 8.0, "adjacent": ["EGY", "EAF", "CAF", "WAF", "MED"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "EGY", "name": "Egypt and the lower Nile valley", "lat": 27.0, "lon": 31.0, "adjacent": ["NAF", "EAF", "LEV", "ARB", "MED"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "EAF", "name": "East Africa and the Horn (incl. Ethiopia)", "lat": 5.0, "lon": 38.0, "adjacent": ["NAF", "CAF", "SAF", "ARB", "MDG", "EGY"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "CAF", "name": "Central Africa and the Great Lakes", "lat": -1.0, "lon": 24.0, "adjacent": ["NAF", "EAF", "WAF", "SAF"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "WAF", "name": "West Africa", "lat": 10.0, "lon": -3.0, "adjacent": ["NAF", "CAF"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "SAF", "name": "Southern Africa", "lat": -25.0, "lon": 25.0, "adjacent": ["CAF", "EAF", "MDG"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "MDG", "name": "Madagascar", "lat": -19.0, "lon": 47.0, "adjacent": ["SAF", "EAF"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "LEV", "name": "Levant and Sinai", "lat": 31.0, "lon": 35.0, "adjacent": ["EGY", "ARB", "MES", "ANA", "MED"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "ARB", "name": "Arabian Peninsula", "lat": 23.0, "lon": 45.0, "adjacent": ["LEV", "MES", "IRN", "EAF", "EGY"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "MES", "name": "Mesopotamia and the Zagros", "lat": 33.0, "lon": 44.0, "adjacent": ["LEV", "ARB", "IRN", "ANA", "CAU"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "IRN", "name": "Iranian Plateau and south Caspian", "lat": 32.0, "lon": 54.0, "adjacent": ["MES", "ARB", "CAU", "CAS", "IDS", "ANA"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "CAU", "name": "Caucasus and Armenian Highlands", "lat": 41.0, "lon": 45.0, "adjacent": ["ANA", "MES", "IRN", "EUR", "CAS"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "ANA", "name": "Anatolia", "lat": 39.0, "lon": 33.0, "adjacent": ["LEV", "MES", "CAU", "MED", "EUR", "IRN"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "MED", "name": "Mediterranean Europe", "lat": 41.0, "lon": 14.0, "adjacent": ["ANA", "EUR", "NAF", "LEV", "EGY"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "EUR", "name": "Temperate Europe", "lat": 50.0, "lon": 10.0, "adjacent": ["MED", "ANA", "CAU", "SIB", "ARC"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "CAS", "name": "Central Asia (Oxus, Jaxartes)", "lat": 40.0, "lon": 65.0, "adjacent": ["IRN", "CAU", "TAR", "MON", "SIB", "IDS", "HIM"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "TAR", "name": "Tarim, West Kunlun, Pamir", "lat": 39.0, "lon": 80.0, "adjacent": ["CAS", "TIB", "MON", "CHN", "HIM", "IDS"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "TIB", "name": "Tibetan Plateau", "lat": 33.0, "lon": 88.0, "adjacent": ["TAR", "HIM", "CHN", "SCN", "MON"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "HIM", "name": "Southern Himalaya", "lat": 28.0, "lon": 84.0, "adjacent": ["TIB", "IND", "TAR", "CAS", "IDS"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "IND", "name": "Indian subcontinent (Ganges, Deccan)", "lat": 21.0, "lon": 80.0, "adjacent": ["IDS", "HIM", "SEA"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "IDS", "name": "Indus basin (Harappan heartland)", "lat": 28.0, "lon": 70.0, "adjacent": ["IND", "IRN", "CAS", "HIM", "TAR"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "SEA", "name": "Southeast Asia", "lat": 10.0, "lon": 105.0, "adjacent": ["IND", "SCN", "AUS"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "CHN", "name": "Northern and central China", "lat": 35.0, "lon": 112.0, "adjacent": ["TIB", "TAR", "MON", "KOR", "SCN"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "SCN", "name": "Southern China", "lat": 25.0, "lon": 112.0, "adjacent": ["CHN", "SEA", "TIB"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "MON", "name": "Mongolia and Altai", "lat": 46.0, "lon": 103.0, "adjacent": ["CHN", "TAR", "CAS", "SIB", "KOR", "TIB"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "KOR", "name": "Korea and Manchuria", "lat": 40.0, "lon": 127.0, "adjacent": ["CHN", "MON", "JPN", "SIB"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "JPN", "name": "Japan", "lat": 36.0, "lon": 138.0, "adjacent": ["KOR", "SIB"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "SIB", "name": "Siberia", "lat": 60.0, "lon": 100.0, "adjacent": ["MON", "KOR", "JPN", "CAS", "EUR", "ARC", "NAM"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "AUS", "name": "Australia, New Guinea and Oceania", "lat": -25.0, "lon": 134.0, "adjacent": ["SEA"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "NAM", "name": "North America", "lat": 42.0, "lon": -100.0, "adjacent": ["MAM", "ARC", "SIB"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "MAM", "name": "Mesoamerica", "lat": 18.0, "lon": -95.0, "adjacent": ["NAM", "SAM"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "SAM", "name": "South America", "lat": -12.0, "lon": -60.0, "adjacent": ["MAM"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "ARC", "name": "Arctic and Iceland", "lat": 70.0, "lon": -30.0, "adjacent": ["EUR", "NAM", "SIB"], "kind": "terrestrial", "from": -4000, "to": -1000, "state": "living", "source": "Natural Earth / Holocene palaeogeography macro-region registry"}
+{"code": "NUB", "name": "Nubia and Upper Nile (Sudan)", "kind": "terrestrial", "lat": 18.5, "lon": 32.0, "adjacent": ["EGY", "NAF", "EAF", "S_RED"], "from": -4000, "to": -1000, "state": "living", "source": "Holocene Nile-Nubia archaeological geography"}
+{"code": "RED", "name": "Red Sea Rift Corridor", "kind": "marine", "lat": 20.0, "lon": 38.5, "adjacent": ["EGY", "NUB", "ARB", "EAF", "S_IND"], "from": -4000, "to": -1000, "state": "living", "source": "Red Sea Holocene marine geography"}
+{"code": "S_ARC", "name": "Arctic Ocean & Marginal Seas", "kind": "marine", "lat": 74.0, "lon": 100.0, "adjacent": ["SIB", "EUR", "NAM"], "from": -4000, "to": -1000, "state": "living", "source": "Holocene marine biogeography"}
+{"code": "S_ATL", "name": "Atlantic Ocean & Caribbean Sea", "kind": "marine", "lat": 25.0, "lon": -50.0, "adjacent": ["NAM", "MAM", "SAM", "EUR", "NAF", "WAF", "SAF"], "from": -4000, "to": -1000, "state": "living", "source": "Holocene marine biogeography"}
+{"code": "S_IND", "name": "Indian Ocean & Arabian Sea / Bay of Bengal", "kind": "marine", "lat": 5.0, "lon": 75.0, "adjacent": ["EAF", "ARB", "IRN", "IND", "SEA", "IDS", "AUS"], "from": -4000, "to": -1000, "state": "living", "source": "Holocene marine biogeography"}
+{"code": "S_MED", "name": "Mediterranean & Black Seas", "kind": "marine", "lat": 36.0, "lon": 18.0, "adjacent": ["MED", "EUR", "ANA", "LEV", "EGY", "NAF"], "from": -4000, "to": -1000, "state": "living", "source": "Holocene marine biogeography"}
+{"code": "S_PAC", "name": "Pacific Ocean & East Asian Marginal Seas", "kind": "marine", "lat": 20.0, "lon": 150.0, "adjacent": ["CHN", "SCN", "KOR", "JPN", "SIB", "SEA", "IDS", "AUS", "NAM", "MAM", "SAM"], "from": -4000, "to": -1000, "state": "living", "source": "Holocene marine biogeography"}
+{"code": "S_RED", "name": "Red Sea & Gulf of Aden", "kind": "marine", "lat": 20.0, "lon": 38.5, "adjacent": ["EGY", "NUB", "ARB", "EAF", "S_IND"], "from": -4000, "to": -1000, "state": "living", "source": "Holocene marine biogeography"}
