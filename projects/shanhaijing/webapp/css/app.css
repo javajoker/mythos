@@ -379,6 +379,35 @@ dialog.lightbox-dialog .lb-close {
 .muted { color: var(--ink-soft); font-size: 13px; }
 .mono { font-family: ui-monospace, monospace; font-size: 12px; }
 
+/* ── 子經單鏈聚焦與本鏈站點列表 ─────────────── */
+.lp-subchain-row {
+  display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; padding: 5px 6px;
+  background: rgba(247,243,232,0.85); border: 1px solid var(--line); border-radius: 6px;
+}
+.lp-sub-pill { font-size: 11px !important; padding: 2px 6px !important; }
+.roam-solo.on { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+.chain-list-box {
+  margin: 8px 0 10px; border: 1px solid var(--line); border-radius: 6px; background: #fffdf6;
+}
+.chain-list-box > summary {
+  cursor: pointer; padding: 6px 10px; font-size: 12.5px; font-weight: 600; color: var(--ink);
+  user-select: none;
+}
+.chain-list-scroll {
+  max-height: 210px; overflow-y: auto; border-top: 1px solid var(--line); padding: 4px;
+  display: grid; grid-template-columns: 1fr; gap: 2px;
+}
+.chain-list-item {
+  display: flex; align-items: baseline; gap: 6px; width: 100%; text-align: left;
+  border: none; background: transparent; padding: 4px 8px; border-radius: 4px;
+  font-family: inherit; font-size: 12.5px; color: var(--ink); cursor: pointer;
+}
+.chain-list-item:hover { background: var(--paper-2); }
+.chain-list-item.active { background: #f3e4e6; color: var(--accent); font-weight: 700; }
+.chain-list-item .cl-idx { font-family: ui-monospace, monospace; font-size: 11px; color: var(--ink-soft); min-width: 26px; }
+.chain-list-item .cl-name { flex: 1; }
+.chain-list-item .cl-km { font-family: ui-monospace, monospace; font-size: 11px; color: var(--ink-soft); }
+
 /* ── 響應式：移動端詳情卡改底部抽屜 ─────────── */
 @media (max-width: 820px) {
   main { padding: 12px 14px; }

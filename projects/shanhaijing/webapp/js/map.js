@@ -153,7 +153,7 @@ const SHJMap = (() => {
       t.textContent = shortTag;
       cg.appendChild(t);
       layers.chains.appendChild(cg);
-      chainGroups.push({ book: c.book, el: cg, gridEl: gridGroupBySlug.get(c.slug) });
+      chainGroups.push({ book: c.book, slug: c.slug, el: cg, gridEl: gridGroupBySlug.get(c.slug) });
     }
 
     // ── 402 框架地點（海外／海內／大荒經，100% 綁定同卷 entry）──
@@ -274,7 +274,10 @@ const SHJMap = (() => {
       let best = null, bestScore = Infinity;
       for (const h of hitTargets) {
         if (!layerState[h.layer]) continue;
-        if (h.layer === 'chains' && filterState.book && h.sel.chain.book !== filterState.book) continue;
+        if (h.layer === 'chains') {
+          if (filterState.book && h.sel.chain.book !== filterState.book) continue;
+          if (filterState.soloSlug && h.sel.chain.slug !== filterState.soloSlug) continue;
+        }
         if (h.layer === 'points' && !pointMatchesFilter(h.sel.pt.status || 'pending_anchor')) continue;
         const d = Math.hypot(h.x - wx, h.y - wy);
         if (d < thresh) {
@@ -336,9 +339,12 @@ const SHJMap = (() => {
       },
       setBookFilter(book) {
         filterState.book = book || '';
+        filterState.soloSlug = '';
         for (const cg of chainGroups) {
           const show = !filterState.book || cg.book === filterState.book;
           cg.el.style.display = show ? '' : 'none';
+          cg.el.style.opacity = '';
+          cg.el.removeAttribute('data-dimmed');
           if (cg.gridEl) cg.gridEl.style.display = show ? '' : 'none';
         }
         if (filterState.book) {
@@ -352,6 +358,31 @@ const SHJMap = (() => {
           eng.applyImmediate();
         }
       },
+      setSoloChain(slug, fit) {
+        filterState.soloSlug = slug || '';
+        for (const cg of chainGroups) {
+          const inBook = !filterState.book || cg.book === filterState.book;
+          if (!inBook) {
+            cg.el.style.display = 'none';
+            if (cg.gridEl) cg.gridEl.style.display = 'none';
+            continue;
+          }
+          cg.el.style.display = '';
+          const dim = !!filterState.soloSlug && cg.slug !== filterState.soloSlug;
+          cg.el.style.opacity = dim ? '0.10' : '';
+          if (dim) cg.el.setAttribute('data-dimmed', '1');
+          else cg.el.removeAttribute('data-dimmed');
+          if (cg.gridEl) cg.gridEl.style.display = dim ? 'none' : '';
+        }
+        if (filterState.soloSlug && fit) {
+          const c = chainIndex.get(filterState.soloSlug);
+          if (c) eng.focusBounds(c.points.map(p => [p.lon, p.lat]), 1.35);
+          else eng.applyImmediate();
+        } else {
+          eng.applyImmediate();
+        }
+      },
+      getSoloChain() { return filterState.soloSlug || ''; },
       setPointStatusFilter(mode) {
         filterState.pointStatus = mode || 'all';
         for (const pg of pointGroups) {

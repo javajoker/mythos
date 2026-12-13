@@ -199,11 +199,20 @@ const App = (() => {
     return `${Math.abs(lat).toFixed(2)}°${ns}, ${Math.abs(lon).toFixed(2)}°${ew}`;
   }
 
-  function stationHeaderCard(sel, entry) {
+  function haversineKm(lon1, lat1, lon2, lat2) {
+    const R = 6371, rad = Math.PI / 180;
+    const p1 = lat1 * rad, p2 = lat2 * rad;
+    const a = Math.sin((lat2 - lat1) * rad / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((lon2 - lon1) * rad / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+
+  function stationHeaderCard(sel, entry, soloSlug) {
     const p = sel.pt, c = sel.chain;
     const idx = typeof sel.idx === 'number' ? sel.idx : c.points.findIndex(x => x.o === p.o);
     const prevPt = idx > 0 ? c.points[idx - 1] : null;
     const nextPt = idx >= 0 && idx < c.points.length - 1 ? c.points[idx + 1] : null;
+    const legKm = prevPt ? haversineKm(prevPt.lon, prevPt.lat, p.lon, p.lat) : null;
+    const isSolo = soloSlug === c.slug;
     const srcLabel = p.coord_source === 'recalibrated_fit' ? '里程方位重校擬合'
       : p.coord_source === 'semantic_mapping' ? '正式映射站位 (1:1)' : '0.385 網格站位';
     const actions = [];
@@ -217,8 +226,17 @@ const App = (() => {
     const roamBar = `<div class="chain-roam-bar" aria-label="沿山經路線漫遊">
       <button type="button" class="roam-btn" data-roam-slug="${esc(c.slug)}" data-roam-idx="${idx - 1}"${prevPt ? '' : ' disabled'}>◀ ${prevPt ? esc(prevPt.n) : '首站'}</button>
       <button type="button" class="roam-btn roam-mid" data-roam-fit="${esc(c.slug)}" title="檢視整條路線">${idx + 1}/${c.points.length} · 全鏈</button>
+      <button type="button" class="roam-btn roam-solo${isSolo ? ' on' : ''}" data-roam-solo="${esc(c.slug)}" title="淡化其餘路線，僅突顯本鏈">${isSolo ? '顯示全部' : '僅看本鏈'}</button>
       <button type="button" class="roam-btn" data-roam-slug="${esc(c.slug)}" data-roam-idx="${idx + 1}"${nextPt ? '' : ' disabled'}>${nextPt ? esc(nextPt.n) : '終站'} ▶</button>
     </div>`;
+    const stationRows = c.points.map((sp, si) => {
+      const kmStr = si > 0 ? `${Math.round(haversineKm(c.points[si - 1].lon, c.points[si - 1].lat, sp.lon, sp.lat))} km` : '起點';
+      return `<button type="button" class="chain-list-item${si === idx ? ' active' : ''}" data-roam-slug="${esc(c.slug)}" data-roam-idx="${si}">
+        <span class="cl-idx">#${sp.o}</span>
+        <span class="cl-name">${esc(sp.n)}</span>
+        <span class="cl-km">${kmStr}</span>
+      </button>`;
+    }).join('');
     let h = `<h3>${esc(p.n)} <small class="muted">（${esc(c.label)} · 第 ${p.o} 站）</small></h3>
       ${roamBar}
       <div class="detail-meta">
@@ -229,10 +247,15 @@ const App = (() => {
       <div class="mapping-summary">
         ${p.modern ? `<div><b>現代映射：</b>${esc(p.modern)}</div>` : ''}
         <div><b>坐標：</b><span class="mono">${esc(fmtCoord(p.lon, p.lat))}</span>` +
+          (legKm !== null ? ` <span class="muted">（距上站約 ${Math.round(legKm)} km）</span>` : '') +
           (Math.hypot(p.lon - p.grid_lon, p.lat - p.grid_lat) > 0.6
-            ? ` <span class="muted">（0.385 網格：${esc(fmtCoord(p.grid_lon, p.grid_lat))}）</span>` : '') +
+            ? `<div class="muted" style="font-size:12px">0.385 網格參照：${esc(fmtCoord(p.grid_lon, p.grid_lat))}</div>` : '') +
         `</div>
       </div>
+      <details class="chain-list-box">
+        <summary>本鏈全部 ${c.points.length} 站導覽（點選快速定位）</summary>
+        <div class="chain-list-scroll">${stationRows}</div>
+      </details>
       <div class="card-actions">${actions.join('')}</div>`;
     if (entry) h += entryCardBody(entry);
     else h += `<p class="muted">本站在原典中對應條目 ${esc(p.entry || '（無）')}。</p>`;
@@ -422,11 +445,14 @@ async function bootIndex() {
   let byId = {};
   entriesReady.then(m => { byId = m; });
 
+  let mapRef = null;
+  let lastSel = null;
   async function onSelect(sel) {
+    lastSel = sel;
     if (!Object.keys(byId).length) byId = await entriesReady;
     if (sel.kind === 'station') {
       const e = sel.pt.entry ? byId[sel.pt.entry] : null;
-      App.openDetail(App.stationHeaderCard(sel, e));
+      App.openDetail(App.stationHeaderCard(sel, e, mapRef ? mapRef.getSoloChain() : ''));
     } else {
       const p = sel.pt;
       const e = p.entry ? byId[p.entry] : null;
@@ -452,7 +478,32 @@ async function bootIndex() {
 
   try {
     const map = await SHJMap.create(container, { onSelect });
+    mapRef = map;
     loading.remove();
+    const subchainRow = document.getElementById('subchain-row');
+    const SLUG_PRE = { nanci: '南', xici: '西', beici: '北', dongci: '東', zhongci: '中' };
+    const CN_N = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+    function renderSubchainRow(book) {
+      if (!subchainRow) return;
+      if (!book) { subchainRow.hidden = true; subchainRow.innerHTML = ''; return; }
+      const list = map.chains.filter(c => c.book === book);
+      const cur = map.getSoloChain();
+      subchainRow.innerHTML = `<button type="button" class="lp-pill lp-sub-pill${!cur ? ' on' : ''}" data-solo-slug="">全部(${list.length})</button>` +
+        list.map(c => {
+          const m = (c.slug || '').match(/^([a-z]+)(\d+)$/);
+          const tag = m && SLUG_PRE[m[1]] ? SLUG_PRE[m[1]] + (CN_N[+m[2]] || m[2]) : c.label;
+          return `<button type="button" class="lp-pill lp-sub-pill${cur === c.slug ? ' on' : ''}" data-solo-slug="${App.esc(c.slug)}" style="--c:${c.color}" title="${App.esc(c.label)}（${c.points.length}站）">${App.esc(tag)}</button>`;
+        }).join('');
+      subchainRow.hidden = false;
+      subchainRow.querySelectorAll('[data-solo-slug]').forEach(b => {
+        b.addEventListener('click', () => {
+          const slug = b.dataset.soloSlug;
+          map.setSoloChain(slug, true);
+          subchainRow.querySelectorAll('[data-solo-slug]').forEach(x => x.classList.toggle('on', x === b));
+          if (!slug) map.setBookFilter(book);
+        });
+      });
+    }
     document.querySelectorAll('[data-layer]').forEach(cb => {
       cb.addEventListener('change', () => map.setLayer(cb.dataset.layer, cb.checked));
     });
@@ -462,6 +513,7 @@ async function bootIndex() {
       const pf = document.getElementById('point-status-filter');
       if (pf) pf.value = 'all';
       map.setBookFilter('');
+      renderSubchainRow('');
       map.setPointStatusFilter('all');
       map.reset();
       App.closeDetail();
@@ -473,6 +525,7 @@ async function bootIndex() {
         const bk = btn.dataset.bookFilter;
         document.querySelectorAll('[data-book-filter]').forEach(b => b.classList.toggle('on', b === btn));
         map.setBookFilter(bk);
+        renderSubchainRow(bk);
         if (!bk) map.reset();
       });
     });
@@ -483,11 +536,22 @@ async function bootIndex() {
       ptStatusSel.addEventListener('change', () => map.setPointStatusFilter(ptStatusSel.value));
     }
 
-    // 沿山經路線漫遊（詳情卡內「上一站／全鏈／下一站」委派監聽）
+    // 沿山經路線漫遊（詳情卡內「上一站／全鏈／僅看本鏈／下一站」委派監聽）
     document.addEventListener('click', ev => {
       const roamBtn = ev.target.closest && ev.target.closest('[data-roam-slug]');
       if (roamBtn && !roamBtn.disabled) {
         map.focusStation(roamBtn.dataset.roamSlug, parseInt(roamBtn.dataset.roamIdx, 10), true);
+        return;
+      }
+      const soloBtn = ev.target.closest && ev.target.closest('[data-roam-solo]');
+      if (soloBtn) {
+        const slug = soloBtn.dataset.roamSolo;
+        const nextSolo = map.getSoloChain() === slug ? '' : slug;
+        map.setSoloChain(nextSolo, !!nextSolo);
+        if (subchainRow && !subchainRow.hidden) {
+          subchainRow.querySelectorAll('[data-solo-slug]').forEach(x => x.classList.toggle('on', x.dataset.soloSlug === nextSolo));
+        }
+        if (lastSel && lastSel.kind === 'station') onSelect(lastSel);
         return;
       }
       const fitBtn = ev.target.closest && ev.target.closest('[data-roam-fit]');
@@ -963,6 +1027,7 @@ async function bootReview() {
     { id: 'PR-09', title: '南次二經重校（F-0014 / 10-29）', note: '幕阜山→天目山（良渚太湖）→舟山島鏈', map: 'index.html?chain=nanci2', entity: 'entity.html?id=MTN%3ASHJ-01-2-007%231', doc: 'adjudications.html' },
     { id: 'PR-10', title: '北次三經終點與章尾山（F-0018）', note: '北貝加爾湖北岸終點；章尾山＝泰梅爾／科拉極圈候選', map: 'index.html?chain=beici3', entity: '', doc: 'adjudications.html' },
     { id: 'PR-11', title: '地理人文特產元數據審計（F-0026）', note: '已修正水文/坐標/古生物/年代層硬錯，7 項宏觀對立方案（M-01..M-07）待裁決', map: 'index.html', entity: '', doc: 'adjudications.html' },
+    { id: 'PR-12', title: '真實里程重錨與落海核查（F-0027）', note: '已重校南三與中山 12 鏈至 ~1.0× 真實里程並全數落陸；南二東段 10.5× 與中二/四張力（M-08/09）待裁決', map: 'index.html?chain=zhongci11', entity: '', doc: 'adjudications.html' },
   ];
   function render() {
     const q = Object.values(Store.reviewQueue());

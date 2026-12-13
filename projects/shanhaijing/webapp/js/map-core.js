@@ -220,14 +220,14 @@ const SHJMapCore = (() => {
     }
 
     function updateScaleBar() {
-      const { s: cssScale } = viewMetrics();
-      // 動態計算目前視口中心緯度的比例尺
-      const wyCenter = (H / 2 - ty) / scale;
+      const { r, s: cssScale, oy } = viewMetrics();
+      // 動態計算實際可見視口中心緯度的比例尺
+      const wyCenter = ((r.height / 2 - oy) / cssScale - ty) / scale;
       const latCenter = Math.max(-75, Math.min(75, win.lat1 - wyCenter / H * (win.lat1 - win.lat0)));
       const kmPerDeg = 111.32 * Math.cos(latCenter * Math.PI / 180);
       const pxPerDeg = cssScale * (W / (win.lon1 - win.lon0)) * scale;
       const pxPerKm = pxPerDeg / Math.max(10, kmPerDeg);
-      const seg = [10, 25, 50, 100, 200, 500, 1000, 2000, 4000].find(k => k * pxPerKm >= 55 && k * pxPerKm <= 190) || 1000;
+      const seg = [2, 5, 10, 25, 50, 100, 200, 500, 1000, 2000, 4000].find(k => k * pxPerKm >= 55 && k * pxPerKm <= 190) || (pxPerKm > 40 ? 2 : 1000);
       const wPx = Math.max(24, Math.min(200, seg * pxPerKm));
       scaleBar.innerHTML = `<div class="bar" style="width:${wPx.toFixed(0)}px"></div><span>${seg} km（${Math.abs(latCenter).toFixed(0)}°${latCenter < 0 ? 'S' : 'N'}）</span>`;
     }
@@ -242,25 +242,27 @@ const SHJMapCore = (() => {
       const latBot = win.lat1 - wy1 / H * (win.lat1 - win.lat0);
       const pxPerLon = W / (win.lon1 - win.lon0) * scale * cssScale;
       const pxPerLat = H / (win.lat1 - win.lat0) * scale * cssScale;
-      const lonStep = [1, 2, 5, 10, 15, 30, 45].find(st => st * pxPerLon >= 78) || 45;
-      const latStep = [1, 2, 5, 10, 15, 30].find(st => st * pxPerLat >= 64) || 30;
+      const lonStep = [0.2, 0.5, 1, 2, 5, 10, 15, 30, 45].find(st => st * pxPerLon >= 78) || 45;
+      const latStep = [0.2, 0.5, 1, 2, 5, 10, 15, 30].find(st => st * pxPerLat >= 64) || 30;
+      const lonDec = lonStep < 1 ? 1 : 0;
+      const latDec = latStep < 1 ? 1 : 0;
       gridOv.innerHTML = '';
       const gridFs = (12 / Math.max(0.45, cssScale)).toFixed(2);
-      for (let d = Math.ceil(dLon0 / lonStep) * lonStep; d <= dLon1; d += lonStep) {
+      for (let d = Math.ceil(dLon0 / lonStep) * lonStep; d <= dLon1 + 1e-6; d += lonStep) {
         const wx = (d - win.lon0) / (win.lon1 - win.lon0) * W;
         const sx = wx * scale + tx;
         if (sx < -5 || sx > W + 5) continue;
         gridOv.appendChild(el('line', { x1: sx, y1: 0, x2: sx, y2: H, stroke: '#9ab1c2', 'stroke-width': 0.55, opacity: 0.45 }));
         const trueLon = d > 180 ? d - 360 : d;
         const t = el('text', { x: sx + 4, y: H - 6, 'font-size': gridFs, fill: '#4e6373' });
-        t.textContent = trueLon === 0 ? '0°' : `${Math.abs(trueLon)}°${trueLon < 0 ? 'W' : 'E'}`;
+        t.textContent = Math.abs(trueLon) < 0.05 ? '0°' : `${Math.abs(trueLon).toFixed(lonDec)}°${trueLon < 0 ? 'W' : 'E'}`;
         gridOv.appendChild(t);
       }
-      for (let lat = Math.ceil(latBot / latStep) * latStep; lat <= latTop; lat += latStep) {
+      for (let lat = Math.ceil(latBot / latStep) * latStep; lat <= latTop + 1e-6; lat += latStep) {
         const wy = (win.lat1 - lat) / (win.lat1 - win.lat0) * H;
         const sy = wy * scale + ty;
         if (sy < -5 || sy > H + 5) continue;
-        const isEq = lat === 0;
+        const isEq = Math.abs(lat) < 0.05;
         gridOv.appendChild(el('line', {
           x1: 0, y1: sy, x2: W, y2: sy,
           stroke: isEq ? '#7e9cb3' : '#9ab1c2',
@@ -269,7 +271,7 @@ const SHJMapCore = (() => {
           opacity: isEq ? 0.65 : 0.45,
         }));
         const t = el('text', { x: 4, y: sy - 3, 'font-size': gridFs, fill: '#4e6373' });
-        t.textContent = lat === 0 ? '赤道 0°' : `${Math.abs(lat)}°${lat < 0 ? 'S' : 'N'}`;
+        t.textContent = isEq ? '赤道 0°' : `${Math.abs(lat).toFixed(latDec)}°${lat < 0 ? 'S' : 'N'}`;
         gridOv.appendChild(t);
       }
     }
@@ -321,10 +323,11 @@ const SHJMapCore = (() => {
       const safeCss = Math.max(0.35, cssScale);
       const pxToSvg = 1 / (scale * safeCss);
       const logZoom = Math.log2(Math.max(1, scale));
-      const textGrowth = Math.min(1.85, 1 + 0.24 * logZoom);
-      const iconGrowth = Math.min(1.55, 1 + 0.14 * logZoom);
+      const textGrowth = Math.min(1.65, 1 + 0.18 * logZoom);
+      // 高倍縮放時略微收斂圖標尺寸，避免密集區站點圓點黏成一團
+      const iconGrowth = scale > 24 ? Math.max(1.05, 1.38 - 0.08 * Math.log2(scale / 24)) : Math.min(1.38, 1 + 0.11 * logZoom);
       const MIN_SCREEN_PX = 12.5;
-      const MAX_SCREEN_PX = 22;
+      const MAX_SCREEN_PX = 21;
 
       // 標記先更新大小
       for (const c of iconEls) {
@@ -355,9 +358,10 @@ const SHJMapCore = (() => {
       }
 
       for (const t of labelEls) {
-        // 跳過 LOD 隱藏或圖層關閉的標籤
+        // 跳過 LOD 隱藏、淡化他鏈或圖層關閉的標籤
         if (tierNum === 0 && (t.classList.contains('shj-lod-mid') || t.classList.contains('shj-lod-detail'))) continue;
         if (tierNum === 1 && t.classList.contains('shj-lod-detail')) continue;
+        if (t.closest && t.closest('[data-dimmed="1"]')) { t.style.visibility = 'hidden'; continue; }
         if (!isNodeVisible(t)) continue;
 
         const baseFs = parseFloat(t.dataset.fs) || 12;
@@ -438,7 +442,7 @@ const SHJMapCore = (() => {
 
     function zoomAt(cx, cy, factor) {
       const p = toWorld(cx, cy);
-      const ns = Math.min(28, Math.max(0.75, scale * factor));
+      const ns = Math.min(150, Math.max(0.75, scale * factor));
       const k = ns / scale;
       tx = p.x - (p.x - tx) * k;
       ty = p.y - (p.y - ty) * k;
@@ -458,7 +462,7 @@ const SHJMapCore = (() => {
 
     function focusOn(lon, lat, targetScale) {
       const [wx, wy] = project(lon, lat);
-      scale = Math.min(24, Math.max(1, targetScale || 5.5));
+      scale = Math.min(100, Math.max(1, targetScale || 5.5));
       tx = W / 2 - wx * scale;
       ty = H / 2 - wy * scale;
       applyImmediate();
@@ -470,9 +474,9 @@ const SHJMapCore = (() => {
       const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
       const minX = Math.min(...xs), maxX = Math.max(...xs);
       const minY = Math.min(...ys), maxY = Math.max(...ys);
-      const bw = Math.max(40, (maxX - minX) * (pad || 1.45));
-      const bh = Math.max(30, (maxY - minY) * (pad || 1.45));
-      scale = Math.min(18, Math.max(1.2, Math.min(W / bw, H / bh)));
+      const bw = Math.max(18, (maxX - minX) * (pad || 1.45));
+      const bh = Math.max(14, (maxY - minY) * (pad || 1.45));
+      scale = Math.min(60, Math.max(1.2, Math.min(W / bw, H / bh)));
       const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
       tx = W / 2 - cx * scale;
       ty = H / 2 - cy * scale;
