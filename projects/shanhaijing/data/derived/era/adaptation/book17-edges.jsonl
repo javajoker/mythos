@@ -79,7 +79,7 @@
 {"book": "book17", "entry": "SHJ-17-1-029", "src": "POL:SHJ-17-1-029#1", "dst": "PER:SHJ-15-1-027#1", "type": "related_to", "layer": "textual", "quote": "驩頭生苗民", "note": "苗民為驩頭所生（譜系）"}
 {"book": "book17", "entry": "SHJ-17-1-029", "src": "POL:SHJ-17-1-029#1", "dst": "POL:SHJ-06-1-008#1", "type": "motif_of", "layer": "interpretive", "quote": "顓頊生驩頭，驩頭生苗民", "note": "海外南經讙頭國——驩頭/讙頭同源母題南北兩置，雙讀並存"}
 {"book": "book17", "entry": "SHJ-17-1-029", "src": "POL:SHJ-17-1-029#1", "dst": "POL:SHJ-06-1-011#1", "type": "motif_of", "layer": "interpretive", "quote": "名曰苗民", "note": "海外南經三苗國（三毛國）——苗民/三苗母題關聯"}
-{"book": "book17", "entry": "SHJ-17-1-029", "src": "POL:SHJ-17-1-029#1", "dst": "PER:SHJ-18-1-020#1", "type": "motif_of", "layer": "interpretive", "quote": "名曰苗民", "note": "海內經亦有苗民（驩頭生苗民）——同名跨卷"}
+{"book": "book17", "entry": "SHJ-17-1-029", "src": "POL:SHJ-17-1-029#1", "dst": "POL:SHJ-18-1-020#1", "type": "motif_of", "layer": "interpretive", "quote": "名曰苗民", "note": "海內經亦有苗民（驩頭生苗民）——同名跨卷"}
 {"book": "book17", "entry": "SHJ-17-1-030", "src": "MTN:SHJ-17-1-030#4", "dst": "PLA:SHJ-17-1-030#1", "type": "produces", "layer": "textual", "quote": "有衡石山、九陰山、灰野之山、泂野之山，上有赤樹，青葉赤華，名曰若木", "note": "「上有赤樹」承四山連列，就近繫於泂野之山；餘三山（衡石/九陰/灰野）同列並存"}
 {"book": "book17", "entry": "SHJ-17-1-030", "src": "PLA:SHJ-17-1-030#1", "dst": "LND:SHJ-18-1-009#1", "type": "motif_of", "layer": "interpretive", "quote": "名曰若木", "note": "海內經若木（黑水青水之間）同名神樹母題跨卷"}
 {"book": "book17", "entry": "SHJ-17-1-030", "src": "MTN:SHJ-17-1-030#2", "dst": "PER:SHJ-17-1-032#1", "type": "motif_of", "layer": "interpretive", "quote": "九陰山", "note": "032 燭龍「是燭九陰」——九陰為燭龍所照之極陰域，直接互文"}

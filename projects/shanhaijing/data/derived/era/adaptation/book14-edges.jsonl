@@ -49,11 +49,11 @@
 {"book": "book14", "entry": "SHJ-14-1-032", "src": "POL:SHJ-14-1-032#1", "dst": "MTN:SHJ-14-1-032#1", "type": "located_in", "layer": "textual", "quote": "東荒之中，有山名曰壑明俊疾，日月所出。有中容之國", "note": "文本並置，中容之國依壑明俊疾山"}
 {"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "CRE:SHJ-14-1-033#1", "type": "produces", "layer": "textual", "quote": "東北海外，又有三青馬、三騅、甘華"}
 {"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "CRE:SHJ-14-1-033#2", "type": "produces", "layer": "textual", "quote": "東北海外，又有三青馬、三騅、甘華。爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
-{"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "CRE:SHJ-14-1-033#3", "type": "produces", "layer": "textual", "quote": "東北海外，又有三青馬、三騅、甘華。爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
+{"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "PLA:SHJ-14-1-033#1", "type": "produces", "layer": "textual", "quote": "東北海外，又有三青馬、三騅、甘華。爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
 {"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "MIN:SHJ-14-1-033#1", "type": "produces", "layer": "textual", "quote": "爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
+{"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "CRE:SHJ-14-1-033#3", "type": "produces", "layer": "textual", "quote": "爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
 {"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "CRE:SHJ-14-1-033#4", "type": "produces", "layer": "textual", "quote": "爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
-{"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "CRE:SHJ-14-1-033#5", "type": "produces", "layer": "textual", "quote": "爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
-{"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "CRE:SHJ-14-1-033#6", "type": "produces", "layer": "textual", "quote": "爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
+{"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "PLA:SHJ-14-1-033#2", "type": "produces", "layer": "textual", "quote": "爰有遺玉、三青鳥、三騅、視肉、甘華、甘柤，百穀所在"}
 {"book": "book14", "entry": "SHJ-14-1-033", "src": "LND:SHJ-14-1-033#1", "dst": "WAT:SHJ-14-1-001#1", "type": "adjacent_to", "layer": "textual", "quote": "東北海外", "bearing": "東北", "note": "在東海之東北外；東海用001條框架海節點"}
 {"book": "book14", "entry": "SHJ-14-1-034", "src": "PER:SHJ-14-1-034#1", "dst": "POL:SHJ-14-1-034#1", "type": "inhabits", "layer": "textual", "quote": "有女和月母之國。有人名曰𪂧", "note": "「有人曰」繫於本條之國"}
 {"book": "book14", "entry": "SHJ-14-1-035", "src": "PER:SHJ-14-1-035#1", "dst": "LND:SHJ-14-1-035#1", "type": "related_to", "layer": "textual", "quote": "應龍出南極", "note": "出南極（異文 出／處）"}

@@ -41,10 +41,10 @@
 {"book": "book18", "entry": "SHJ-18-1-016", "src": "CRE:SHJ-18-1-016#1", "dst": "POL:SHJ-18-1-016#1", "type": "related_to", "layer": "interpretive", "quote": "又有朱卷之國。有黑蛇，青首，食象", "note": "黑蛇與朱卷之國同段並置，歸屬為序列推斷"}
 {"book": "book18", "entry": "SHJ-18-1-016", "src": "CRE:SHJ-18-1-016#1", "dst": "CRE:SHJ-10-1-016#1", "type": "motif_of", "layer": "interpretive", "quote": "有黑蛇，青首，食象", "note": "與海內南「巴蛇食象」同型記錄"}
 {"book": "book18", "entry": "SHJ-18-1-017", "src": "PER:SHJ-18-1-017#1", "dst": "POL:SHJ-10-1-006#1", "type": "motif_of", "layer": "interpretive", "quote": "南方有贑巨人，人面長脣，黑身有毛，反踵", "note": "與海內南梟陽國（人面長脣黑身有毛反踵）同型"}
-{"book": "book18", "entry": "SHJ-18-1-019", "src": "CRE:SHJ-18-1-019#1", "dst": "PER:SHJ-18-1-019#1", "type": "related_to", "layer": "textual", "quote": "有羸民，鳥足，有封豕", "note": "封豕與羸民同段並置（其地有封豕）"}
-{"book": "book18", "entry": "SHJ-18-1-020", "src": "CRE:SHJ-18-1-020#1", "dst": "PER:SHJ-18-1-020#1", "type": "inhabits", "layer": "textual", "quote": "有人曰苖民。有神焉，人首蛇身，長如轅，左右有首，衣紫衣，冠旃冠，名曰延維", "note": "「有神焉」之焉指苗民之地"}
+{"book": "book18", "entry": "SHJ-18-1-019", "src": "CRE:SHJ-18-1-019#1", "dst": "POL:SHJ-18-1-019#1", "type": "related_to", "layer": "textual", "quote": "有羸民，鳥足，有封豕", "note": "封豕與羸民同段並置（其地有封豕）"}
+{"book": "book18", "entry": "SHJ-18-1-020", "src": "CRE:SHJ-18-1-020#1", "dst": "POL:SHJ-18-1-020#1", "type": "inhabits", "layer": "textual", "quote": "有人曰苖民。有神焉，人首蛇身，長如轅，左右有首，衣紫衣，冠旃冠，名曰延維", "note": "「有神焉」之焉指苗民之地"}
 {"book": "book18", "entry": "SHJ-18-1-020", "src": "CRE:SHJ-18-1-020#1", "dst": "CRE:SHJ-15-1-003#2", "type": "motif_of", "layer": "interpretive", "quote": "名曰延維", "note": "大荒南經作委維，KG 已並記為同實（委維／延維）"}
-{"book": "book18", "entry": "SHJ-18-1-020", "src": "PER:SHJ-18-1-020#1", "dst": "POL:SHJ-17-1-029#1", "type": "motif_of", "layer": "interpretive", "quote": "有人曰苖民", "note": "大荒北苗民同名互見；海外南三苗國（POL:SHJ-06-1-011#1）同母題"}
+{"book": "book18", "entry": "SHJ-18-1-020", "src": "POL:SHJ-18-1-020#1", "dst": "POL:SHJ-17-1-029#1", "type": "motif_of", "layer": "interpretive", "quote": "有人曰苖民", "note": "大荒北苗民同名互見；海外南三苗國（POL:SHJ-06-1-011#1）同母題"}
 {"book": "book18", "entry": "SHJ-18-1-023", "src": "MTN:SHJ-18-1-023#1", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "南海之内有衡山，有菌山，有桂山。有山名三天子之都"}
 {"book": "book18", "entry": "SHJ-18-1-023", "src": "MTN:SHJ-18-1-023#2", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "南海之内有衡山，有菌山，有桂山。有山名三天子之都"}
 {"book": "book18", "entry": "SHJ-18-1-023", "src": "MTN:SHJ-18-1-023#3", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "南海之内有衡山，有菌山，有桂山。有山名三天子之都"}
@@ -60,9 +60,9 @@
 {"book": "book18", "entry": "SHJ-18-1-028", "src": "WAT:SHJ-18-1-028#1", "dst": "MTN:SHJ-03-3-047#3", "type": "rises_at", "layer": "textual", "quote": "北海之内，有山，名曰幽都之山，黑水出焉", "note": "幽都之山復用北三節點"}
 {"book": "book18", "entry": "SHJ-18-1-028", "src": "MTN:SHJ-03-3-047#3", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "北海之内，有山，名曰幽都之山", "note": "幽都之山復用北三節點"}
 {"book": "book18", "entry": "SHJ-18-1-028", "src": "MTN:SHJ-18-1-028#1", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "有大玄之山", "note": "承「北海之內」幽都序列"}
-{"book": "book18", "entry": "SHJ-18-1-028", "src": "PER:SHJ-18-1-028#1", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "有玄丘之民", "note": "承「北海之內」幽都序列"}
-{"book": "book18", "entry": "SHJ-18-1-028", "src": "POL:SHJ-18-1-028#1", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "有大幽之國", "note": "承「北海之內」幽都序列"}
-{"book": "book18", "entry": "SHJ-18-1-028", "src": "PER:SHJ-18-1-028#2", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "有赤脛之民", "note": "承「北海之內」幽都序列"}
+{"book": "book18", "entry": "SHJ-18-1-028", "src": "POL:SHJ-18-1-028#1", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "有玄丘之民", "note": "承「北海之內」幽都序列"}
+{"book": "book18", "entry": "SHJ-18-1-028", "src": "POL:SHJ-18-1-028#2", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "有大幽之國", "note": "承「北海之內」幽都序列"}
+{"book": "book18", "entry": "SHJ-18-1-028", "src": "POL:SHJ-18-1-028#3", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "有赤脛之民", "note": "承「北海之內」幽都序列"}
 {"book": "book18", "entry": "SHJ-18-1-029", "src": "POL:SHJ-18-1-029#1", "dst": "LND:SHJ-18-1-001#1", "type": "located_in", "layer": "textual", "quote": "有釘靈之國，其民從䣛已下有毛，馬蹏善走", "note": "承「北海之內」序列（026–029 段）"}
 {"book": "book18", "entry": "SHJ-18-1-037", "src": "PER:SHJ-18-1-031#1", "dst": "LND:SHJ-18-1-037#1", "type": "related_to", "layer": "textual", "quote": "禹、鯀是始布土，均定九州", "note": "鯀見 031 系譜節點；禹為鯀之子（039 鯀復生禹）"}
 {"book": "book18", "entry": "SHJ-18-1-038", "src": "PER:SHJ-18-1-038#1", "dst": "WAT:SHJ-01-2-001#2", "type": "genealogy", "layer": "textual", "quote": "炎帝之妻，赤水之子聽訞生炎居", "note": "炎帝妻族出赤水——「赤水之子聽訞」為系譜人名（妻族源地的人格化），非水體記錄；原水體復用（南二赤水）係範疇錯誤，已撤銷（ADJ-005 修訂，紅隊發現 6-2，2026-10-27）。本邊僅存系譜敘事關係，不作水體定位。"}

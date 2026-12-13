@@ -34,7 +34,7 @@
 {"book": "book15", "entry": "SHJ-15-1-008", "src": "MTN:SHJ-15-1-008#7", "dst": "LND:SHJ-15-1-006#1", "type": "located_in", "layer": "textual", "quote": "又有隗山，其西有丹，其東有玉", "note": "承上「大荒之中」框架；丹、玉無KG節點，產物邊從略"}
 {"book": "book15", "entry": "SHJ-15-1-008", "src": "MTN:SHJ-15-1-008#8", "dst": "LND:SHJ-15-1-006#1", "type": "located_in", "layer": "textual", "quote": "有尾山", "note": "承上「大荒之中」框架"}
 {"book": "book15", "entry": "SHJ-15-1-008", "src": "MTN:SHJ-15-1-008#9", "dst": "LND:SHJ-15-1-006#1", "type": "located_in", "layer": "textual", "quote": "有翠山", "note": "承上「大荒之中」框架"}
-{"book": "book15", "entry": "SHJ-15-1-010", "src": "POL:SHJ-15-1-010#1", "dst": "CRE:SHJ-15-1-010#1", "type": "related_to", "layer": "textual", "quote": "有不死之國，阿姓，甘木是食", "note": "不死國民食甘木"}
+{"book": "book15", "entry": "SHJ-15-1-010", "src": "POL:SHJ-15-1-010#1", "dst": "PLA:SHJ-15-1-010#1", "type": "related_to", "layer": "textual", "quote": "有不死之國，阿姓，甘木是食", "note": "不死國民食甘木"}
 {"book": "book15", "entry": "SHJ-15-1-011", "src": "MTN:SHJ-15-1-011#1", "dst": "LND:SHJ-15-1-006#1", "type": "located_in", "layer": "textual", "quote": "大荒之中，有山名曰去痓"}
 {"book": "book15", "entry": "SHJ-15-1-012", "src": "PER:SHJ-15-1-012#1", "dst": "WAT:SHJ-01-3-009#2", "type": "located_in", "layer": "textual", "quote": "南海渚中，有神，人面，珥兩青蛇，踐兩赤蛇，曰不廷胡余", "note": "在南海渚中"}
 {"book": "book15", "entry": "SHJ-15-1-013", "src": "PER:SHJ-15-1-013#1", "dst": "LND:SHJ-15-1-013#1", "type": "inhabits", "layer": "textual", "quote": "處南極以出入風"}
@@ -71,17 +71,17 @@
 {"book": "book15", "entry": "SHJ-15-1-028", "src": "MTN:SHJ-15-1-028#1", "dst": "CRE:SHJ-15-1-003#3", "type": "produces", "layer": "textual", "quote": "爰有文貝、離俞、𩿨久、鷹、賈、延維、視肉、熊、羆、虎、豹"}
 {"book": "book15", "entry": "SHJ-15-1-028", "src": "MTN:SHJ-15-1-028#1", "dst": "CRE:SHJ-15-1-003#2", "type": "produces", "layer": "textual", "quote": "爰有文貝、離俞、𩿨久、鷹、賈、延維、視肉、熊、羆、虎、豹", "note": "延維＝003委維之異名，同節點"}
 {"book": "book15", "entry": "SHJ-15-1-028", "src": "MTN:SHJ-15-1-028#1", "dst": "CRE:SHJ-15-1-003#1", "type": "produces", "layer": "textual", "quote": "爰有文貝、離俞、𩿨久、鷹、賈、延維、視肉、熊、羆、虎、豹"}
-{"book": "book15", "entry": "SHJ-15-1-028", "src": "MTN:SHJ-15-1-028#1", "dst": "CRE:SHJ-15-1-028#1", "type": "produces", "layer": "textual", "quote": "朱木，赤枝，青華，玄實"}
+{"book": "book15", "entry": "SHJ-15-1-028", "src": "MTN:SHJ-15-1-028#1", "dst": "PLA:SHJ-15-1-028#1", "type": "produces", "layer": "textual", "quote": "朱木，赤枝，青華，玄實"}
 {"book": "book15", "entry": "SHJ-15-1-029", "src": "MTN:SHJ-15-1-029#1", "dst": "LND:SHJ-15-1-006#1", "type": "located_in", "layer": "textual", "quote": "大荒之中，有山名曰天臺", "note": "異文「天臺高山」同指一山，同節點"}
 {"book": "book15", "entry": "SHJ-15-1-029", "src": "WAT:SHJ-01-3-009#2", "dst": "MTN:SHJ-15-1-029#1", "type": "flows_into", "layer": "textual", "quote": "有山名曰天臺，海水南入焉", "note": "海水（南海）南入天臺之山——與016融天同構"}
 {"book": "book15", "entry": "SHJ-15-1-030", "src": "POL:SHJ-15-1-030#1", "dst": "WAT:SHJ-01-3-009#2", "type": "adjacent_to", "layer": "textual", "quote": "東南海之外，甘水之間，有羲和之國", "bearing": "東南"}
 {"book": "book15", "entry": "SHJ-15-1-030", "src": "POL:SHJ-15-1-030#1", "dst": "WAT:SHJ-15-1-007#1", "type": "adjacent_to", "layer": "textual", "quote": "東南海之外，甘水之間，有羲和之國", "note": "在甘水之間（非單一方位字）"}
 {"book": "book15", "entry": "SHJ-15-1-030", "src": "PER:SHJ-15-1-030#1", "dst": "WAT:SHJ-15-1-030#1", "type": "related_to", "layer": "textual", "quote": "有女子名曰羲和，方浴日於甘淵", "note": "羲和浴日於甘淵"}
 {"book": "book15", "entry": "SHJ-15-1-030", "src": "PER:SHJ-15-1-030#1", "dst": "PER:SHJ-15-1-003#1", "type": "related_to", "layer": "textual", "quote": "羲和者，帝俊之妻，生十日", "note": "羲和為帝俊之妻（十日無KG節點，生十日邊從略）"}
-{"book": "book15", "entry": "SHJ-15-1-031", "src": "MTN:SHJ-15-1-031#1", "dst": "CRE:SHJ-15-1-031#2", "type": "produces", "layer": "textual", "quote": "其上有甘柤，枝幹皆赤，黃葉，白華，黑實。東又有甘華"}
+{"book": "book15", "entry": "SHJ-15-1-031", "src": "MTN:SHJ-15-1-031#1", "dst": "PLA:SHJ-15-1-031#1", "type": "produces", "layer": "textual", "quote": "其上有甘柤，枝幹皆赤，黃葉，白華，黑實。東又有甘華"}
 {"book": "book15", "entry": "SHJ-15-1-031", "src": "MTN:SHJ-15-1-031#1", "dst": "CRE:SHJ-15-1-031#1", "type": "produces", "layer": "textual", "quote": "有青馬，有赤馬，名曰三騅"}
 {"book": "book15", "entry": "SHJ-15-1-031", "src": "MTN:SHJ-15-1-031#1", "dst": "CRE:SHJ-15-1-003#1", "type": "produces", "layer": "textual", "quote": "有視肉"}
 {"book": "book15", "entry": "SHJ-15-1-033", "src": "MTN:SHJ-15-1-033#1", "dst": "CRE:SHJ-15-1-031#1", "type": "produces", "layer": "textual", "quote": "爰有遺玉、青馬、三騅、視肉、甘華，百穀所在"}
 {"book": "book15", "entry": "SHJ-15-1-033", "src": "MTN:SHJ-15-1-033#1", "dst": "CRE:SHJ-15-1-003#1", "type": "produces", "layer": "textual", "quote": "爰有遺玉、青馬、三騅、視肉、甘華，百穀所在"}
-{"book": "book15", "entry": "SHJ-15-1-033", "src": "MTN:SHJ-15-1-033#1", "dst": "CRE:SHJ-15-1-031#2", "type": "produces", "layer": "textual", "quote": "爰有遺玉、青馬、三騅、視肉、甘華，百穀所在", "note": "甘華屬甘柤·甘華節點"}
+{"book": "book15", "entry": "SHJ-15-1-033", "src": "MTN:SHJ-15-1-033#1", "dst": "PLA:SHJ-15-1-031#1", "type": "produces", "layer": "textual", "quote": "爰有遺玉、青馬、三騅、視肉、甘華，百穀所在", "note": "甘華屬甘柤·甘華節點"}
 {"book": "book15", "entry": "SHJ-15-1-030", "src": "WAT:SHJ-15-1-030#1", "dst": "WAT:SHJ-14-1-001#3", "type": "motif_of", "layer": "interpretive", "quote": "有女子名曰羲和，方浴日於甘淵", "note": "羲和浴日／十日母題與卷14大荒東甘淵跨卷互證（同名神話層水域）"}
