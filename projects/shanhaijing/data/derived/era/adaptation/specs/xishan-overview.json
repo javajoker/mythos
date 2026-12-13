@@ -28,7 +28,8 @@
    "label_pos": [
     82.5,
     30.9
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "xici3-station-grid.jsonl",
@@ -39,7 +40,8 @@
    "label_pos": [
     36.5,
     25.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "xici4-station-grid.jsonl",
@@ -50,7 +52,8 @@
    "label_pos": [
     -14.5,
     32.0
-   ]
+   ],
+   "fit": true
   }
  ],
  "basemap": [

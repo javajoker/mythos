@@ -3,11 +3,11 @@
  "out": "zhongci3-map.svg",
  "anchor_index": 4,
  "title": "《中次三經》（萯山之首）時代假想推理 × 現代映射參照圖",
- "subtitle": "adapt-zhongci3-1 ｜ 終點拓撲錨：和山＝河之九都（九水合流北注河的五曲港山，鞏義河洛交匯方向）｜ 黃河南岸微型鏈 ｜ 全部映射 proposed_pending_review",
+ "subtitle": "adapt-zhongci3-1 ｜ 終點拓撲錨：和山＝河之九都（九水合流北注河的五曲港山，鞏義河洛交匯方向）｜ 黃河南岸微型鏈 ｜ 全部映射 proposed_pending_review ｜ F-0027 真實里程校準（fit_coords 單一真相源）",
  "window": {
-  "lon0": 112.0,
-  "lon1": 113.6,
-  "lat0": 34.4,
+  "lon0": 111.8,
+  "lon1": 113.7,
+  "lat0": 34.3,
   "lat1": 35.2
  },
  "stations_short": {
@@ -342,5 +342,27 @@
    null
   ]
  ],
- "features_extra": []
+ "features_extra": [],
+ "fit_coords": {
+  "1": [
+   112.6,
+   34.8
+  ],
+  "2": [
+   112.64,
+   34.8
+  ],
+  "3": [
+   112.68,
+   34.8
+  ],
+  "4": [
+   112.85,
+   34.8
+  ],
+  "5": [
+   112.93,
+   34.8
+  ]
+ }
 }

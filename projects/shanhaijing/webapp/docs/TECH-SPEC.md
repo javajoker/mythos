@@ -17,7 +17,7 @@
 | `webapp/data/graph.json` | kg/nodes+edges+attributes | 完整知識圖譜（4,348 節點 / 1,316 邊 / 13,257 屬性） |
 | `webapp/data/graph-index.json` | kg/nodes+edges+attributes | 輕量檢索索引（供 `entities.html` 秒級搜尋與篩選） |
 | `webapp/data/entries.json` | working-text + draft-v2 | 869 條目：原文、白話解讀、存疑問題（82 條）、配圖引用、`review_status` |
-| `webapp/data/map-chains.json` | 26 站點網格＋`fit_coords`＋`semantic-coords-17chains.json`＋`*-mappings.jsonl` | 26 鏈 448 站 1:1 正式映射坐標＋0.385 對照網格＋`breaks`＋精準 `entry`/`node`/`modern`/`conf` |
+| `webapp/data/map-chains.json` | 26 站點網格＋單一真相源 `specs/*-map.json` `fit_coords`＋`*-mappings.jsonl` | 26 鏈 448 站 1:1 正式映射坐標＋0.385 對照網格＋`breaks`＋精準 `entry`/`node`/`modern`/`conf` |
 | `webapp/data/map-points.json` | book06-18 spec points＋`bookNN-mappings.jsonl` | 402 框架地點（402/402 精準同卷 `entry` 綁定＋`node`/`modern`/`conf`） |
 | `webapp/data/basemap.json` | `data/era/world-basemap-ne.json`＋`palaeo-coast.json` | 太平洋中心寫實世界底圖（315 閉合陸地 / 275 湖泊 / 359 河流 / 14 地形暈渲 / 9 全新世古環境特徵，lon_wrap_below=-25、lat -48°..80°） |
 | `webapp/data/timelapse.json` | 獨立時光資料 | 14 古水體＋6 野生動物三時期演變（含阿特拉斯獅、羅布泊、岷山大象等勘誤） |

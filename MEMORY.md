@@ -30,7 +30,7 @@
 
 - `working-text.jsonl` 基礎讀法仍為 `unreviewed`，正式定稿前須確認實質異文讀法。
 - 全部映射與裁決維持 `proposed_pending_review`，待項目發起人終審確認。
-- `audit_bearings.py` 揭示 17 條非重校準鏈目前尚未設置 `fit_coords`（其中 `beici2`/`dongci1`/`xici3` 積石存在真實語義方位張力，已於 `AUDIT-2026-10-29` 公開留痕）。
+- `audit_bearings.py` 已全面覆蓋 **26/26 條語義站位鏈（純網格盲區 0/26，單一真相源 `specs/{slug}-map.json` `fit_coords`）**；`beici2`/`dongci1`/`xici2`/`xici3` 之既登記結構性方位張力（`F-0017`/`F-0025`）透明列於 `specs/{slug}.json` `deviations` 待發起人終審。
 - `review/` 僅存 `undirected-review.json`；`ledgers/` 存 `cross-entry-links.jsonl`、`working-order-overrides.jsonl`、`variant-overrides.jsonl`（及後續人工覆核 `review-decisions.jsonl`）。
 
 ## 4. 下一步

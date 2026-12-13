@@ -29,7 +29,8 @@
    "label_pos": [
     76,
     26.2
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "xici3-station-grid.jsonl",
@@ -40,7 +41,8 @@
    "label_pos": [
     26,
     24.0
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "xici4-station-grid.jsonl",
@@ -51,7 +53,8 @@
    "label_pos": [
     -13,
     26.5
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci1-station-grid.jsonl",
@@ -61,7 +64,8 @@
    "label_pos": [
     116.2,
     37.9
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci2-station-grid.jsonl",
@@ -71,7 +75,8 @@
    "label_pos": [
     103.0,
     35.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci3-station-grid.jsonl",
@@ -81,7 +86,8 @@
    "label_pos": [
     111.2,
     36.5
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci4-station-grid.jsonl",
@@ -91,7 +97,8 @@
    "label_pos": [
     118.5,
     35.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci5-station-grid.jsonl",
@@ -101,7 +108,8 @@
    "label_pos": [
     97.0,
     31.2
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci6-station-grid.jsonl",
@@ -111,7 +119,8 @@
    "label_pos": [
     106.5,
     36.0
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci7-station-grid.jsonl",
@@ -121,7 +130,8 @@
    "label_pos": [
     116.3,
     34.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci8-station-grid.jsonl",
@@ -131,7 +141,8 @@
    "label_pos": [
     121.5,
     30.8
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci9-station-grid.jsonl",
@@ -141,7 +152,8 @@
    "label_pos": [
     104.5,
     29.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci10-station-grid.jsonl",
@@ -151,7 +163,8 @@
    "label_pos": [
     101.0,
     36.2
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci11-station-grid.jsonl",
@@ -161,7 +174,8 @@
    "label_pos": [
     127.0,
     34.5
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci12-station-grid.jsonl",
@@ -171,7 +185,8 @@
    "label_pos": [
     118.0,
     26.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "beici1-station-grid.jsonl",
@@ -194,7 +209,8 @@
    "label_pos": [
     107.5,
     54.0
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "beici3-station-grid.jsonl",
@@ -216,7 +232,8 @@
    "label_pos": [
     -70.0,
     47.0
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "dongci2-station-grid.jsonl",

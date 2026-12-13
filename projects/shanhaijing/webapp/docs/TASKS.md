@@ -50,7 +50,7 @@
 ## 階段 6：寫實地圖重構、1:1 正式映射與交互優化（2026-12-12）
 
 - [x] 離線 Natural Earth 50m 寫實矢量世界底圖 `data/era/world-basemap-ne.json`（315 閉合陸地含南美/澳洲/東南亞群島/格陵蘭無撕裂裁切＋275 湖泊＋359 河流＋14 地形暈渲）＋9 組 4000–1000 BCE 全新世古環境疊層
-- [x] `semantic-coords-17chains.json`：17 條非重校鏈 284 站 1:1 正式語義坐標（徹底消除 `dongci1` 入大西洋、`zhongci8/11` 入黃海等漂移），並保留 0.385 理論網格對照圖層與 `breaks` 跳接虛線
+- [x] 統一 26 鏈單一真相源（`specs/*-map.json` `fit_coords`，已併入並移除舊中間檔 `semantic-coords-17chains.json`）：26 條山經 448 站 1:1 真實里程正式坐標同步驅動靜態 SVG、概要圖與 Web App，保留 0.385 理論網格對照圖層與 `breaks` 跳接虛線
 - [x] 100% 條目精準綁定：448/448 山站直連 `entry`/`node`/`modern`/`conf`；402/402 框架地點 100% 精準同卷 `entry`（修復 203 空值與 32 跨卷錯配）
 - [x] 抽取共享地圖引擎 `js/map-core.js`：修復拖曳寬高比漂移、加入 rAF 節流、動態視口中心緯度比例尺、縮放按鈕列、`data-zoom-tier` 漸進標籤 LOD、地圖站內搜尋定位與 URL 深鏈（`?entry=`/`?chain=`/`?lon=&lat=`）
 - [x] 勘誤 `timelapse.json` 5 處地理/條目錯誤（阿特拉斯獅遷回摩洛哥阿特拉斯山、羅布泊 `SHJ-03-1-017`、岷山大象 `SHJ-05-9-002`、雙峰駝與昆侖虛條目）

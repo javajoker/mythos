@@ -30,7 +30,8 @@
    "label_pos": [
     76,
     26.2
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "xici3-station-grid.jsonl",
@@ -41,7 +42,8 @@
    "label_pos": [
     26,
     24.0
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "xici4-station-grid.jsonl",
@@ -52,7 +54,8 @@
    "label_pos": [
     -13,
     26.5
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci1-station-grid.jsonl",
@@ -62,7 +65,8 @@
    "label_pos": [
     116.2,
     37.9
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci2-station-grid.jsonl",
@@ -72,7 +76,8 @@
    "label_pos": [
     103.0,
     35.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci3-station-grid.jsonl",
@@ -82,7 +87,8 @@
    "label_pos": [
     111.2,
     36.5
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci4-station-grid.jsonl",
@@ -92,7 +98,8 @@
    "label_pos": [
     118.5,
     35.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci5-station-grid.jsonl",
@@ -102,7 +109,8 @@
    "label_pos": [
     97.0,
     31.2
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci6-station-grid.jsonl",
@@ -112,7 +120,8 @@
    "label_pos": [
     106.5,
     36.0
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci7-station-grid.jsonl",
@@ -122,7 +131,8 @@
    "label_pos": [
     116.3,
     34.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci8-station-grid.jsonl",
@@ -132,7 +142,8 @@
    "label_pos": [
     121.5,
     30.8
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci9-station-grid.jsonl",
@@ -142,7 +153,8 @@
    "label_pos": [
     104.5,
     29.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci10-station-grid.jsonl",
@@ -152,7 +164,8 @@
    "label_pos": [
     101.0,
     36.2
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci11-station-grid.jsonl",
@@ -162,7 +175,8 @@
    "label_pos": [
     127.0,
     34.5
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "zhongci12-station-grid.jsonl",
@@ -172,7 +186,8 @@
    "label_pos": [
     118.0,
     26.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "beici1-station-grid.jsonl",
@@ -195,7 +210,8 @@
    "label_pos": [
     107.5,
     54.0
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "beici3-station-grid.jsonl",
@@ -217,7 +233,8 @@
    "label_pos": [
     -70.0,
     47.0
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "dongci2-station-grid.jsonl",
@@ -5737,7 +5754,7 @@
   [
    "#2e86c1",
    "solid",
-   "南山經 3 鏈（中南半島／江南—舟山／嶺南—閩粵）"
+   "南山經 3 鏈（中南半島／幕阜—舟山／滇西—桂粵—閩南）"
   ],
   [
    "#2e86c1",
@@ -5857,6 +5874,6 @@
   "框架書點位（book06–18 各卷 14–46 點；明細見各卷補丁圖）：藍＝復用錨定、金＝區域方向、紅虛框＝待定錨（僅方向性位置，非精確定位）。",
   "全部記錄 proposed_pending_review。"
  ],
- "footer1": "推理說明：全書 18 卷全景——五臧山經 26 里程鏈（西：川西藏東→喜馬拉雅—印度河→吉薩—阿特拉斯；中：河洛—秦嶺—大別—岷巫—江南；北：晉西南/晉北/甘南→蒙古—外貝加爾—北貝加爾湖北岸；東：美洲四鏈；南：中南半島／幕阜—舟山／嶺南—閩粵）＋海外/海內/大荒 13 卷 402 個區域點位。",
- "footer2": "底圖＝世界海岸線簡化示意；山經站位＝語義適配站位（9/26 鏈啟用 fit）與算術網格並行參照；時代窗口 4000–1000 BCE。基礎判斷邏輯：靜態地理形狀優先／禁止因果倒置／古代通用詞義／承認文化歷史斷層／統一推論順序。"
+ "footer1": "推理說明：全書 18 卷全景——五臧山經 26 里程鏈（西：川西藏東→喜馬拉雅—印度河→吉薩—阿特拉斯；中：秦嶺—河洛—大別—岷巫—江南；北：晉西南/晉北/甘南→蒙古—外貝加爾—北貝加爾湖北岸；東：美洲四鏈；南：中南半島／幕阜—舟山／滇西—桂粵—閩南）＋海外/海內/大荒 13 卷 402 個區域點位。",
+ "footer2": "底圖＝離線 Natural Earth 50m 寫實世界底圖（含舟山群島與中原/華南關鍵水系）；山經站位＝統一單一真相源（26/26 鏈啟用 fit_coords）；時代窗口 4000–1000 BCE。基礎判斷邏輯：靜態地理形狀優先／禁止因果倒置／古代通用詞義／承認文化歷史斷層／統一推論順序。"
 }

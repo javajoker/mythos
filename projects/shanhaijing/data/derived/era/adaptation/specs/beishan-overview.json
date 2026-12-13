@@ -30,7 +30,8 @@
    "label_pos": [
     107.0,
     54.3
-   ]
+   ],
+   "fit": true
   },
   {
    "grid": "beici3-station-grid.jsonl",

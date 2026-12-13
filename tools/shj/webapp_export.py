@@ -286,10 +286,8 @@ def main():
         "with_unresolved": unresolved_count,
     }
 
-    # ---- 3. map-chains.json (1:1 formal mapping + grid comparison + breaks + entry/node IDs) ----
+    # ---- 3. map-chains.json (Single Source of Truth: specs/{slug}-map.json fit_coords) ----
     wz = json.loads((ADJ / "specs/wuzang-overview.json").read_text(encoding="utf-8"))
-    sem_spec = json.loads((ADJ / "specs/semantic-coords-17chains.json").read_text(encoding="utf-8"))
-    sem_chains = sem_spec.get("chains", {})
 
     map_window = {"lon0": -25, "lon1": 335, "lat0": -48, "lat1": 80}
     lon_wrap_below = wz.get("lon_wrap_below", -25)
@@ -310,9 +308,6 @@ def main():
         if is_recal:
             fit = {int(k): tuple(v) for k, v in spec_data.get("fit_coords", {}).items()}
 
-        sem_info = sem_chains.get(slug, {})
-        sem_coords = {int(k): tuple(v) for k, v in sem_info.get("coords", {}).items()}
-
         # Join 1:1 with *-mappings.jsonl by order
         m_recs = read_jsonl(ADJ / f"{slug}-mappings.jsonl")
         by_order = {}
@@ -320,7 +315,7 @@ def main():
             if r.get("order") is not None and r.get("kind") in ("MTN", "LND", None):
                 by_order.setdefault(int(r["order"]), r)
 
-        breaks = spec_data.get("breaks") or sem_info.get("breaks") or []
+        breaks = spec_data.get("breaks") or []
         pts = []
         for s in sts:
             o = int(s["order"])
@@ -329,9 +324,6 @@ def main():
             if o in fit:
                 lon, lat = round(float(fit[o][0]), 3), round(float(fit[o][1]), 3)
                 cs = "recalibrated_fit"
-            elif o in sem_coords:
-                lon, lat = round(float(sem_coords[o][0]), 3), round(float(sem_coords[o][1]), 3)
-                cs = "semantic_mapping"
             else:
                 lon, lat = glon, glat
                 cs = "grid_0385"
@@ -362,7 +354,7 @@ def main():
             "color": ch["color"],
             "recalibrated": is_recal,
             "breaks": breaks,
-            "coord_note": sem_info.get("note") or ("里程方位雙重重校擬合站位" if is_recal else ""),
+            "coord_note": spec_data.get("subtitle") or ("里程方位重校擬合站位" if is_recal else ""),
             "anchor_index": ch.get("anchor_index"),
             "label_pos": ch.get("label_pos"),
             "points": pts,

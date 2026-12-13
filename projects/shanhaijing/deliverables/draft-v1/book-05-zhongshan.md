@@ -506,7 +506,7 @@
   - `CRE:SHJ-05-2-009#1` 馬腹：人面虎身、音如嬰兒、食人——造像誇張＋食人記錄；`CRE:SHJ-05-2-009#2` 虎：形態基準（原型虎方向）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-2-009#1` 蔓渠之山 → 伏牛山西緣方向（伊水源區）；⛰伏牛山·伊河源區（欒川陶灣山嶺）（medium；living→living）
+- `MTN:SHJ-05-2-009#1` 蔓渠之山 → 秦嶺西段天水方向（蔓渠之山，F-0027 600 km 真實里程西展；伊水河源張力見 M-09）（medium；living→living）
 - `WAT:SHJ-05-2-009#1` 洛 → 洛河系統（伊水的受水體）（medium_high；living→living）
 
 #### 未決項
@@ -922,7 +922,7 @@
   - `LND:SHJ-05-4-009#1` 洛閒：**洛域閉合表述**——牡山/讙舉之山為「洛閒」（洛水之間/洛域之內）的西界。閉合表述＝水系拓扑證據①（無方向連接的區域級確認）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-4-009#1` 讙舉之山 → 商洛—洛南方向山地；⛰秦嶺·草鏈嶺（洛河源區）（medium；living→living）
+- `MTN:SHJ-05-4-009#1` 讙舉之山 → 秦嶺西段天水北方向（讙舉之山，F-0027 593 km 真實里程西展；洛水河源張力見 M-09）（medium；living→living）
 - `WAT:SHJ-05-4-009#1` 雒水 → 讙舉之山東北流溪（洛河上游段候選）（medium；living→living）
 - `WAT:SHJ-05-4-009#2` 玄扈之水 → 河洛交匯段水域（洛汭—鞏義方向，黃河—洛河交匯水域）——F-0020 追加裁決（2026-10-28，項目負責人批准）（medium；living→living）
 - `LND:SHJ-05-4-009#1` 洛閒 → 洛域閉合地標（medium；living→living）
@@ -977,7 +977,7 @@
   - `MIN:SHJ-05-5-001#1` 怪石：怪狀岩石——高海拔裸岩風化地貌（小秦嶺花崗岩主脊帶相符）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-001#1` 苟牀之山 → 秦嶺東段主脊（小秦嶺—華山方向）；⛰小秦嶺主脊（老鴉岔垴）—華山方向（medium；living→living）
+- `MTN:SHJ-05-5-001#1` 苟牀之山 → 青甘交界西傾山—阿尼瑪卿東緣（F-0027 起點西移，高海拔裸岩主脊）（medium；living→living）
 
 #### 未決項
 - 衝突：苟牀之山——里程：苟牀—陽虛實距約 150–300 km vs 腿程 2,990 里（超帶約 4–8×）——記「核心區層累放大」variant 待裁，里程不作證據
@@ -1000,7 +1000,7 @@
   - `CRE:SHJ-05-5-002#2` 梟：形態基準。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-002#1` 首山 → 小秦嶺東段—崤山西段方向；⛰小秦嶺東段—崤山西段山嶺（medium；living→living）
+- `MTN:SHJ-05-5-002#1` 首山 → 甘南迭山—西傾山東段（首山，東 300 里＝106 km）（medium；living→living）
 - `LND:SHJ-05-5-002#1` 机谷 → 首山谷地（low；living→living）
 
 #### 未決項
@@ -1019,7 +1019,7 @@
   - `MIN:SHJ-05-5-003#1` 文石：紋石（帶紋理的美石）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-003#1` 縣劚之山 → 崤山西段方向山地；⛰崤山·西段（low_medium；living→living）
+- `MTN:SHJ-05-5-003#1` 縣劚之山 → 甘南岷山北緣—白龍江北山（縣劚之山）（low_medium；living→living）
 
 
 ### 【SHJ-05-5-004】蔥聾之山（崤山方向）
@@ -1033,7 +1033,7 @@
   - `MIN:SHJ-05-5-004#1` 𢈦石：礦物（確指待考）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-004#1` 蔥聾之山 → 崤山方向山地；⛰崤山·西段山嶺（low_medium；living→living）
+- `MTN:SHJ-05-5-004#1` 蔥聾之山 → 隴南西秦嶺—徽成盆地北山（蔥聾之山）（low_medium；living→living）
 
 #### 未決項
 - 衝突：蔥聾之山——蔥聾之山與中一同名異實
@@ -1052,7 +1052,7 @@
   - `PLA:SHJ-05-5-005#3` 芍藥、`PLA:…#4` 虋冬：**芍藥＋虋冬（門冬/麥冬類）——藥草雙記**（豫西山地藥草帶）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-005#1` 條谷之山 → 崤山南麓—熊耳山北麓方向（東北折）（medium；living→living）
+- `MTN:SHJ-05-5-005#1` 條谷之山 → 隴山—關山／六盤山南麓（條谷之山，東北 500 里＝178 km）（medium；living→living）
 
 
 ### 【SHJ-05-5-006】超山（熊耳山—崤山方向）
@@ -1067,7 +1067,7 @@
   - `WAT:SHJ-05-5-006#1` 井、`WAT:…#2` 水：「其陽有井，冬有水而夏竭」——**冬水夏竭的季節泉井**＝季節性水文的精確記錄（豫西山地泉眼）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-006#1` 超山 → 熊耳山—崤山方向山地；⛰熊耳山—崤山山嶺（medium；living→living）
+- `MTN:SHJ-05-5-006#1` 超山 → 隴山東麓季節泉井（超山）（medium；living→living）
 - `WAT:SHJ-05-5-006#1` 井（超山） → 超山季節泉井（medium；living→changed）
 - `WAT:SHJ-05-5-006#2` 水 → 季節井泉（medium；living→living）
 
@@ -1083,7 +1083,7 @@
   - `PLA:SHJ-05-5-007#1` 櫄木（香椿類）、`PLA:…#2` 芃（草茂）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-007#1` 成侯之山 → 崤山方向山地；⛰崤山山嶺（medium；living→living）
+- `MTN:SHJ-05-5-007#1` 成侯之山 → 陝西渭北九嵕山—橋山南麓（成侯之山，東 500 里＝178 km）（medium；living→living）
 
 #### 未決項
 - 衝突：成侯之山——成侯＝封號式命名（借名標記）
@@ -1100,7 +1100,7 @@
   - `LND:SHJ-05-5-008#1` 谷、`MIN:SHJ-05-5-008#1` 美堊：白堊土谷（豫西黃土—白堊層物產）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-008#1` 朝歌之山 → 崤山—澠池方向山地；⛰崤山—澠池山嶺（medium；living→living）
+- `MTN:SHJ-05-5-008#1` 朝歌之山 → 華山—小秦嶺北麓靈寶黃土白堊谷（朝歌之山，東 500 里＝178 km）（medium；living→living）
 - `LND:SHJ-05-5-008#1` 谷 → 美堊谷地（low；living→living）
 
 #### 未決項
@@ -1118,7 +1118,7 @@
   - `LND:SHJ-05-5-009#1` 谷、`MIN:SHJ-05-5-009#1` 金、`MIN:…#2` 錫：金錫礦谷——**小秦嶺—崤山成礦帶方向**（豫陝金礦帶西起小秦嶺、東延崤山，是真實礦帶）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-009#1` 槐山 → 崤山北麓—黃河南岸方向山地；⛰崤山北麓（黃河南岸）（medium；living→living）
+- `MTN:SHJ-05-5-009#1` 槐山 → 崤山—洛陽北邙山西段金錫帶（槐山，東 500 里＝178 km）（medium；living→living）
 - `LND:SHJ-05-5-009#1` 谷 → 金錫谷（medium；living→living）
 
 
@@ -1133,7 +1133,7 @@
   - `PLA:SHJ-05-5-010#1` 槐、`MIN:SHJ-05-5-010#1` 玉：槐木＋陽坡玉。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-010#1` 歷山 → 崤山方向山地；⛰崤山山嶺（medium；living→living）
+- `MTN:SHJ-05-5-010#1` 歷山 → 崤山東段—洛陽北（歷山，東 10 里）（medium；living→living）
 
 #### 未決項
 - 衝突：歷山——歷山同名（借名標記）
@@ -1153,7 +1153,7 @@
   - `WAT:SHJ-05-5-011#2` 洛水：東南向受水體（洛河系統；借名標記——與 xici4 洛水同名異水待裁）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-011#1` 尸山 → 崤山方向山地；⛰崤山·中段（medium；living→living）
+- `MTN:SHJ-05-5-011#1` 尸山 → 邙山—河洛分水嶺西段（尸山，南注洛水）（medium；living→living）
 - `WAT:SHJ-05-5-011#1` 尸水 → 崤山南向溪（入洛方向）（medium；living→living）
 - `WAT:SHJ-05-5-011#2` 洛水／洛 → 洛河系統（東南向受水體）（medium；living→living）
 
@@ -1177,7 +1177,7 @@
   - **雙源分水**：一山北坡入黃河、南坡入洛河——黃河/洛河分水嶺（崤山）的拓撲自證 ✓（全鏈最有效證據站）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-012#1` 良餘之山 → 崤山主脊（黃河/洛河分水嶺）；⛰崤山·主脊（黃河—洛河分水嶺）（medium；living→living）
+- `MTN:SHJ-05-5-012#1` 良餘之山 → 邙山—河洛分水嶺主脊（良餘之山，北注河、東南注洛）（medium；living→living）
 - `WAT:SHJ-05-5-012#2` 河 → 黃河（豫西三門峽—孟津段）（medium；living→living）
 - `WAT:SHJ-05-5-012#1` 餘水 → 良餘之山北坡溪（medium；living→living）
 - `WAT:SHJ-05-5-012#3` 乳水 → 良餘之山南坡溪（medium；living→living）
@@ -1200,7 +1200,7 @@
   - `WAT:SHJ-05-5-013#1` 龍餘之水：東南流溪入洛。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-013#1` 蠱尾之山 → 崤山中段方向山地；⛰崤山·中段（medium；living→living）
+- `MTN:SHJ-05-5-013#1` 蠱尾之山 → 邙山南坡（蠱尾之山，東南注洛）（medium；living→living）
 - `WAT:SHJ-05-5-013#1` 龍餘之水 → 蠱尾之山東南流溪（medium；living→living）
 
 
@@ -1217,7 +1217,7 @@
   - `WAT:SHJ-05-5-014#1` 黃酸之水：北流溪入黃河，多璇玉（美玉）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-014#1` 升山 → 崤山北段—黃河南岸；⛰崤山·北段黃河南岸（陝州—澠池段）（medium；living→living）
+- `MTN:SHJ-05-5-014#1` 升山 → 邙山北段黃河南岸（升山，北注河）（medium；living→living）
 - `WAT:SHJ-05-5-014#1` 黃酸之水 → 升山北流溪（medium；living→living）
 
 
@@ -1232,7 +1232,7 @@
   - `WAT:SHJ-05-5-015#1` 玄扈之水：「臨于」＝濱水靜態關係。**跨鏈共享水體錨點——F-0020 追加裁決（2026-10-28）確指收束＝河洛交匯段水域（洛汭—鞏義方向，黃河—洛河交匯水域）**：中四讙舉之山「雒水東北流注于玄扈之水」與本站互鎖（中四自洛陽西南西行至商洛—洛南、中五自秦嶺東段東行至河洛交匯段，兩鏈夾河洛東西對列結構強化——雒水東北注在本讀法下為同水系順流匯注，較兩舊讀均順）；洛寧玄扈水（洛河上游）與黃河三門峽—孟津段兩舊讀降 rejected_rival 存冊。人文相容（不作證）：河洛交匯為中原核心心臟，與中五高規格祭祀敘事相容；名稱傳說不入證。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-5-015#1` 陽虛之山 → 邙山東段—鞏義北方向（約 34.85°N, 112.9°E 方向）——F-0020 追加裁決（2026-10-28，項目負責人批准）；⛰邙山東段—鞏義北方向（河洛交匯段南岸高地）（medium；living→living）
+- `MTN:SHJ-05-5-015#1` 陽虛之山 → 鞏義洛汭—河洛交匯南岸高地（陽虛之山，臨玄扈之水）（medium；living→living）
 - `WAT:SHJ-05-5-015#1` 玄扈之水 → 河洛交匯段水域（洛汭—鞏義方向，黃河—洛河交匯水域）——F-0020 追加裁決（2026-10-28，項目負責人批准）（medium；living→living）
 
 #### 未決項
@@ -1676,7 +1676,7 @@
   - `OBJ:SHJ-05-7-001#2` 簳：箭桿/籌策材（草稈製品）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-7-001#1` 休輿之山 → 鞏義—偃師西方向山地；⛰邙山·東段（偃師—鞏義）（medium；living→living）
+- `MTN:SHJ-05-7-001#1` 休輿之山 → 華山東麓—潼關南山（休輿之山，F-0027 起點西移）（medium；living→living）
 
 #### 未決項
 - 未知：休輿之山——帝臺之棋五色石確指（彩色礫石/玉髓類待考）
@@ -1698,7 +1698,7 @@
   - `MIN:SHJ-05-7-002#1` 礪、`MIN:SHJ-05-7-002#2` 砥：粗/細磨石雙產（上礪下砥的垂直分帶記錄）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-7-002#1` 鼓鍾之山 → 偃師方向山地；⛰邙山·偃師段（medium；living→living）
+- `MTN:SHJ-05-7-002#1` 鼓鍾之山 → 崤山西段—三門峽南（鼓鍾之山，東 300 里＝106 km）（medium；living→living）
 
 #### 未決項
 - 未知：鼓鍾之山——焉酸確指
@@ -1720,7 +1720,7 @@
   - `PER:SHJ-05-7-003#3` 人：「媚于人」之人（藥效對象）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-7-003#1` 姑媱之山 → 孟津—偃師方向山地；⛰邙山·孟津—偃師段（medium；living→living）
+- `MTN:SHJ-05-7-003#1` 姑媱之山 → 洛陽西—澠池/宜陽北（姑媱之山，東 200 里＝71 km）（medium；living→living）
 
 #### 未決項
 - 衝突：姑媱之山——T-RT05 遮蔽重判（2026-10-28）：盲評在無先驗下得出「豫中嵩山周邊→豫東（帝臺祭祀圈）」走向，自評低—中置信（無水系弱證據）；姑媱「帝女化䔄草」盲評按鏈內方向一致性排除巫山、取中原本地——與本站方向相容但證據弱，評為部分一致——僅記結論，置信 medium 維持不升級（注記非升級）
@@ -1746,7 +1746,7 @@
   - `PLA:SHJ-05-7-004#3` 無條：員葉無莖赤華不實——「服之不癭」＝治癭（甲狀腺腫類）藥草。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-7-004#1` 苦山 → 洛陽東方向山地；⛰邙山·洛陽東段（冠名冢級）（medium；living→living）
+- `MTN:SHJ-05-7-004#1` 苦山 → 洛陽南—伊洛交匯西側（苦山）（medium；living→living）
 
 #### 未決項
 - 未知：苦山——黃棘/無條確指
@@ -1882,7 +1882,7 @@
   - `CLIM:SHJ-05-7-009#1` 兵：災異語義。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-7-009#1` 少室之山 → 嵩山少室方向山地；⛰嵩山·少室山（medium；living→living）
+- `MTN:SHJ-05-7-009#1` 少室之山 → 嵩山·少室山（112.95°E，F-0027 真實里程精準命中）（medium；living→living）
 - `WAT:SHJ-05-7-009#1` 休水 → 嵩山少室北麓入洛河支流（medium；living→living）
 
 #### 未決項
@@ -1908,7 +1908,7 @@
   - `MIN:SHJ-05-7-010#1` 美石：美石礦產。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-7-010#1` 泰室之山 → 嵩山—萬安山雙候選的分水嶺中樞（山系段級——原「嵩山太室峰方向」峰級表述撤回，名稱污染清洗 2026-10-28）；⛰嵩山山系段（登封—鞏義南）—萬安山雙候選（山系段級，峰級斷言撤回）（medium_high；living→living）
+- `MTN:SHJ-05-7-010#1` 泰室之山 → 嵩山·泰室山（113.06°E，三受水分水嶺中樞）（medium_high；living→living）
 
 #### 未決項
 - 衝突：泰室之山——泰室/太室與嵩山太室峰同名——借名標記
@@ -1969,7 +1969,7 @@
   - `PLA:SHJ-05-7-013#3` 少辛：細辛類藥草——蛇谷多辛香藥草的微生境記錄。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-7-013#1` 浮戲之山 → 汜水河方向山地（滎陽西南）；⛰浮戲山（滎陽西南）（medium；living→living）
+- `MTN:SHJ-05-7-013#1` 浮戲之山 → 浮戲山（滎陽西南，113.18°E）（medium；living→living）
 - `WAT:SHJ-05-7-013#1` 汜水 → 汜水河方向（滎陽入黃河支流）（medium；living→living）
 - `WAT:SHJ-05-7-013#2` 河 → 黃河（豫中北緣段）（medium_high；living→living）
 - `LND:SHJ-05-7-013#1` 蛇谷 → 少辛谷（low；living→living）
@@ -2105,7 +2105,7 @@
   - `PLA:SHJ-05-7-019#2` 𦵧：狀如蓍而毛、青華白實——「服之不夭，可以為腹病」＝延壽＋腹病藥義。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-7-019#1` 大騩之山 → 新鄭具茨山方向山地；⛰具茨山（新鄭）（medium；living→living）
+- `MTN:SHJ-05-7-019#1` 大騩之山 → 鄭州—新鄭具茨山方向（大騩之山，113.81°E）（medium；living→living）
 
 #### 未決項
 - 衝突：大騩之山——大騩與新鄭具茨山同名——借名標記
@@ -2156,7 +2156,7 @@
   - `CRE:SHJ-05-8-001#1` 文魚：**文魚**（書內罕見魚種記錄——有紋彩之魚，確指待考）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-8-001#1` 景山 → 鄂西保康—荊山方向山地；⛰荊山·北段（保康）（medium；living→living）
+- `MTN:SHJ-05-8-001#1` 景山 → 鄂西巴東—巫山東緣（景山，F-0027 真實里程起點微西移）（medium；living→living）
 - `WAT:SHJ-05-8-001#1` 雎水 → 長江北岸支流（江漢平原北緣，東南入江）（medium；living→living）
 - `WAT:SHJ-05-8-001#2` 江 → 長江（中游段）（medium_high；living→living）
 
@@ -2253,7 +2253,7 @@
   - 受水體「漳」＝`WAT:SHJ-05-8-002#1`（跨條目引用）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-8-005#1` 宜諸之山 → 鄂北宜城方向山地；⛰荊山東麓·宜城西山嶺（medium；living→living）
+- `MTN:SHJ-05-8-005#1` 宜諸之山 → 荊山東麓—襄陽宜城西（宜諸之山，洈→漳→雎→江）（medium；living→living）
 - `WAT:SHJ-05-8-005#1` 洈水 → 漳水北岸支流（三級嵌套頂端）（medium；living→living）
 
 
@@ -2288,7 +2288,7 @@
   - `PLA:SHJ-05-8-007#1` 杻、`PLA:SHJ-05-8-007#2` 橿：杻橿（用材樹）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-8-007#1` 陸䣀之山 → 鄂北棗陽方向山地；⛰桐柏山·西南麓（棗陽段）（low_medium；living→living）
+- `MTN:SHJ-05-8-007#1` 陸䣀之山 → 桐柏山—信陽西（陸䣀之山）（low_medium；living→living）
 
 
 ### 【SHJ-05-8-008】光山（桐柏方向，33.1°N 115.7°E 原始腿程值）★龍首神
@@ -2366,7 +2366,7 @@
   - `MIN:SHJ-05-8-011#1` 金（上）、`MIN:SHJ-05-8-011#2` 青雘（下）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-8-011#1` 美山 → 豫南信陽方向山地；⛰桐柏山—信陽山嶺（low_medium；living→living）
+- `MTN:SHJ-05-8-011#1` 美山 → 大別山北麓—固始/霍邱方向（美山）（low_medium；living→living）
 
 #### 未決項
 - 衝突：美山——C1/C2：橘櫾／犀類（兕牛、白犀）屬窗口期非定位性證據（分布帶寬，只能否決不能釘點）——不作定位證據；待 G-6 對稱性重審（T-RT17）
@@ -2418,7 +2418,7 @@
   - `PLA:SHJ-05-8-014#2` 桃枝、`PLA:SHJ-05-8-014#3` 鉤端（草）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-8-014#1` 龍山 → 羅山—光山方向山地；⛰大別山·北麓（光山段）（low_medium；living→living）
+- `MTN:SHJ-05-8-014#1` 龍山 → 蚌埠塗山—荊山淮河峽口丘陵（龍山）（low_medium；living→living）
 
 
 ### 【SHJ-05-8-015】衡山（皖西霍山方向，34.4°N 118.6°E 原始腿程值）★東南折點
@@ -2466,7 +2466,7 @@
   - `PLA:SHJ-05-8-017#1` 寓木（四見）、`PLA:SHJ-05-8-017#2` 柘：**柘（染料/弓材樹）——自此至 23 站柘多見**（皖西—大別物產帶標誌）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-8-017#1` 若山 → 皖西方向山地；⛰大別山·金寨—霍山段（low_medium；living→living）
+- `MTN:SHJ-05-8-017#1` 若山 → 滁州—定遠江淮分水嶺丘陵（若山）（low_medium；living→living）
 
 #### 未決項
 - 未知：若山——邽石確指
@@ -2518,7 +2518,7 @@
   - `MIN:SHJ-05-8-020#3` 砥礪：水中磨刀石。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-8-020#1` 讙山 → 大別山東方向；⛰大別山·東段（low_medium；living→living）
+- `MTN:SHJ-05-8-020#1` 讙山 → 蕪湖—巢湖東丘陵（讙山）（low_medium；living→living）
 - `WAT:SHJ-05-8-020#1` 郁水 → 讙山伏流溪（岩溶水文）（low_medium；living→unknown）
 
 #### 未決項
@@ -2569,7 +2569,7 @@
   - `CRE:SHJ-05-8-023#1` 豕鹿、`CRE:SHJ-05-8-023#2` 白犀：**亞洲犀（爪哇犀／蘇門答臘犀淺灰或白化個體，非非洲白犀 Ceratotherium simum，F-0026 消歧）——犀類記錄再見**（與美山兕牛呼應）；`CRE:SHJ-05-8-023#3` 鴆（毒鳥再見）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-8-023#1` 琴鼓之山 → 皖西—鄂東方向（終點）；⛰大別山·東南麓（英山—羅田方向）（low_medium；living→living）
+- `MTN:SHJ-05-8-023#1` 琴鼓之山 → 皖南宣城—郎溪／廣德丘陵（琴鼓之山，古太湖西緣山地）（low_medium；living→living）
 
 #### 未決項
 - 衝突：琴鼓之山——C1/C2：橘櫾／犀類（兕牛、白犀）屬窗口期非定位性證據（分布帶寬，只能否決不能釘點）——不作定位證據；待 G-6 對稱性重審（T-RT17）
@@ -2616,7 +2616,7 @@
   - `CRE:SHJ-05-9-001#1` 虎、`CRE:…#2` 豹：虎豹獸群。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-9-001#1` 女几之山 → 岷山北麓方向山地（鏈起點）；⛰岷山·北麓（松潘南）（medium；living→living）
+- `MTN:SHJ-05-9-001#1` 女几之山 → 川西邛崍—大雪山北緣（女几之山，F-0027 真實里程起點）（medium；living→living）
 - `WAT:SHJ-05-9-001#1` 洛水（女几） → 女几之山東向溪（入江方向）（medium；living→living）
 - `WAT:SHJ-05-9-001#2` 江 → 長江（上游—中游幹流，全鏈南向受水體）（medium_high；living→living）
 
@@ -2647,7 +2647,7 @@
   - `CRE:SHJ-05-9-002#6` 翰鷩：翰鷩鳥（錦雞類方向）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-9-002#1` 岷山 → 岷江上游方向（大江源區山體）；⛰岷山·主脊（岷江源區）（medium_high；living→living）
+- `MTN:SHJ-05-9-002#1` 岷山 → 岷山主脊（103.5°E，江水所出）（medium_high；living→living）
 - `WAT:SHJ-05-9-002#1` 江水 → 長江上游源區諸水（岷山/崍山/崌山三出並記）（medium；living→living）
 - `WAT:SHJ-05-9-002#2` 海 → 東海方向（長江下游赴海方向）（low_medium；living→living）
 
@@ -2947,7 +2947,7 @@
   - `CRE:SHJ-05-9-016#1` 龍脩：龍脩（龍鬚草/席草類——沼澤草；KG 作 CRE 收錄，類屬待裁），江漢平原西緣濕地風物可比。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-9-016#1` 賈超之山 → 宜昌方向（終點）；⛰巫山·東段—宜昌西陵山嶺（終點）（medium；living→living）
+- `MTN:SHJ-05-9-016#1` 賈超之山 → 鄂北—大別山西段方向（賈超之山，115.41°E，F-0027 真實里程東展）（medium；living→living）
 
 #### 未決項
 - 衝突：賈超之山——C1：橘櫾屬窗口期非定位性證據（分布帶寬，只能否決不能釘點）——不作定位證據；待 G-6 對稱性重審（T-RT17）
@@ -3206,7 +3206,7 @@
   - `MIN:…#1` 赤金（陽）、`MIN:…#2` 珉（陰）：礦物格式。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-001#1` 翼望之山 → 南陽盆地北緣—伏牛山南麓方向；⛰伏牛山·南麓東段（南陽盆地北緣）（medium_high；living→living）
+- `MTN:SHJ-05-11-001#1` 翼望之山 → 川北米倉山—漢中南緣（F-0027 起點西移，南坡仍東南注漢）（medium_high；living→living）
 - `WAT:SHJ-05-11-001#1` 湍水 → 翼望之山北東坡溪（→濟方向）（medium；living→living）
 - `WAT:SHJ-05-11-001#2` 濟 → 伏牛山東麓東流的淮北上源（沙河—汝水方向）——F-0016 已裁決（medium；living→changed）
 - `WAT:SHJ-05-11-001#3` 貺水 → 翼望之山南東坡溪（→漢方向）（medium；living→living）
@@ -3237,7 +3237,7 @@
   - `PLA:…#3` 莽草：**莽草（毒魚草——「可以毒魚」＝毒魚民俗**，與中四「可以毒魚」並列為毒魚技術記錄）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-002#1` 朝歌之山 → 方城方向；⛰伏牛山·東麓（方城段）（medium；living→living）
+- `MTN:SHJ-05-11-002#1` 朝歌之山 → 米倉山東段—巴中北（F-0027 真實里程校準）（medium；living→living）
 - `WAT:SHJ-05-11-002#1` 潕水 → 朝歌之山東南溪（→滎方向）（medium；living→living）
 - `WAT:SHJ-05-11-002#2` 滎 → 滎澤候選（湖澤受水體）（low_medium；living→living）
 
@@ -3263,7 +3263,7 @@
   - `CRE:SHJ-05-11-003#1` 鳴蛇：鳴蛇（鳴叫的蛇——與大旱兆象傳統相關，見南山經；此處僅記其多）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-003#1` 帝囷之山 → 方城—社旗方向；⛰伏牛山東麓—方城—社旗山嶺（T-RT05 盲評：泌陽—桐柏北麓方向）（medium；living→living）
+- `MTN:SHJ-05-11-003#1` 帝囷之山 → 大巴山西段—萬源/城口方向（medium；living→living）
 - `WAT:SHJ-05-11-003#1` 帝囷之水 → 帝囷之山伏流（medium；living→living）
 
 #### 未決項
@@ -3286,7 +3286,7 @@
   - `PLA:…#2` 桑、`MIN:…#1` 美堊、`MIN:…#2` 金、`MIN:…#3` 玉：物產群。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-004#1` 視山 → 社旗方向；⛰伏牛山東麓余脈·社旗山嶺（medium；living→living）
+- `MTN:SHJ-05-11-004#1` 視山 → 大巴山中段—開州北（medium；living→living）
 - `WAT:SHJ-05-11-004#1` 天井 → 視山季節井（夏水冬竭型）（medium_high；living→living）
 - `WAT:SHJ-05-11-004#2` 水 → 天井季節泉（medium；living→living）
 
@@ -3305,7 +3305,7 @@
   - `PLA:SHJ-05-11-005#1` 櫧（櫧樹）、`PLA:…#2` 柏；`MIN:…#1` 金（陽）、`MIN:…#2` 赭（陰，赭石）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-005#1` 前山 → 唐河方向；⛰伏牛山東南麓·唐河西部山嶺（low_medium；living→living）
+- `MTN:SHJ-05-11-005#1` 前山 → 大巴山東段—巫溪西（low_medium；living→living）
 
 
 ### 【SHJ-05-11-006】豐山（唐河—桐柏方向）★耕父與九鍾
@@ -3326,7 +3326,7 @@
   - `MIN:…#1` 金；`PLA:…#1` 榖、`PLA:…#2` 柞、`PLA:…#3` 杻、`PLA:…#4` 橿：物產。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-006#1` 豐山 → 唐河—桐柏方向；⛰桐柏山·西北段（唐河—桐柏）（medium_high；living→living）
+- `MTN:SHJ-05-11-006#1` 豐山 → 巫山—神農架西緣（豐山）（medium_high；living→living）
 - `WAT:SHJ-05-11-006#1` 清泠之淵 → 豐山（一）淵水（神耕父常遊）（medium；living→living）
 
 #### 未決項
@@ -3348,7 +3348,7 @@
   - `PER:…#1` 人（食者）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-007#1` 兔牀之山 → 桐柏方向；⛰桐柏山·主脊西段（桐柏）（low_medium；living→living）
+- `MTN:SHJ-05-11-007#1` 兔牀之山 → 鄂西北十堰—武當山北麓（兔牀之山，東北 800 里實展 284 km）（low_medium；living→living）
 
 #### 未決項
 - 衝突：兔牀之山——東北800里長腿與前後站距（50–300里）不匹配——層累 variant
@@ -3365,7 +3365,7 @@
   - `MIN:SHJ-05-11-008#1` 堊、`MIN:…#2` 赭；`PLA:…#1` 松、`PLA:…#2` 柏。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-008#1` 皮山 → 桐柏東方向；⛰桐柏山·東段（low_medium；living→living）
+- `MTN:SHJ-05-11-008#1` 皮山 → 丹江口西—武當山東麓（low_medium；living→living）
 
 
 ### 【SHJ-05-11-009】瑤碧之山（桐柏東方向）
@@ -3381,7 +3381,7 @@
   - `CRE:…#1` 雉（基準）、`CRE:…#2` 蜚（蜚蠊——蟑螂類）、`CRE:…#3` 鴆：**鴆＝食蜚（蟑螂/毒蟲）的雉形鳥**——後世「鴆毒」傳統的動物原型（食毒蟲的鳥被神話化為毒鳥）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-009#1` 瑤碧之山 → 桐柏東方向；⛰桐柏山·東段（桐柏東）（medium；living→living）
+- `MTN:SHJ-05-11-009#1` 瑤碧之山 → 丹江口南—襄陽西（medium；living→living）
 
 #### 未決項
 - 未知：瑤碧之山——白金確指（銀/白色金屬）
@@ -3404,7 +3404,7 @@
   - `CRE:…#3` 㸲牛、`CRE:…#4` 羬羊：牛＋大角羊。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-010#1` 支離之山 → 信陽西方向；⛰桐柏山·東麓（信陽西）（medium；living→living）
+- `MTN:SHJ-05-11-010#1` 支離之山 → 丹江口—襄陽北（支離之山，濟水南流注于漢）（medium；living→living）
 - `WAT:SHJ-05-11-010#1` 濟水 → 支離之山南流溪（→漢）——桐柏山—信陽方向同名溪流（medium；living→living）
 - `WAT:SHJ-05-11-010#2` 漢 → 漢水方向受水（medium；living→living）
 
@@ -3423,7 +3423,7 @@
   - `PLA:SHJ-05-11-011#1` 松、`PLA:…#2` 柏、`PLA:…#3` 机（机木）、`PLA:…#4` 桓（桓樹）——林木群。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-011#1` 祑𥮐之山 → 信陽方向；⛰大別山·北麓西段（信陽）（low_medium；living→living）
+- `MTN:SHJ-05-11-011#1` 祑𥮐之山 → 南陽西南—鄧州西丘陵（low_medium；living→living）
 
 #### 未決項
 - 未知：祑𥮐之山——祑𥮐字義待考
@@ -3443,7 +3443,7 @@
   - `CRE:…#3` 鵲（基準）、`CRE:…#4` 青耕：鵲形青身白喙白目白尾——**「可以禦疫」＝防疫護佑鳥**（瘟疫民俗的動物承擔者）；`CLIM:…#1` 疫。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-012#1` 堇理之山 → 信陽方向（西北折返）；⛰大別山·北麓（信陽西北）（medium；living→living）
+- `MTN:SHJ-05-11-012#1` 堇理之山 → 伏牛山南麓—西峽/內鄉（西北折點）（medium；living→living）
 
 
 ### 【SHJ-05-11-013】依軲之山（信陽東方向）
@@ -3613,7 +3613,7 @@
   - `CRE:…#1` 人魚（大鯢）、`CRE:…#2` 蛟、`CRE:…#3` 頡（頡＝？水鳥/魚，待考）——水域生物群。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-022#1` 葴山 → 固始方向；⛰大別山·北麓（固始段）（medium_high；living→living）
+- `MTN:SHJ-05-11-022#1` 葴山 → 襄陽東—隨棗走廊西緣（葴山，視水正源）（medium_high；living→living）
 - `WAT:SHJ-05-11-022#1` 汝水 → 汝河候選（視水受水體）（medium；living→living）
 
 #### 未決項
@@ -3763,7 +3763,7 @@
   - `PLA:…#1` 桑（基準）、`PLA:…#2` **帝女之桑**：**巨桑——大五十尺、枝四衢（四向分叉）、葉大尺餘、赤理黃華青柎**——巨型桑樹的神話化記錄（帝女之桑＝帝女桑傳統——桑林神話/蠶桑神聖樹；與蠶桑生業相關的風物）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-031#1` 宣山 → 皖西方向；⛰大別山·岳西段（medium_high；living→living）
+- `MTN:SHJ-05-11-031#1` 宣山 → 隨州—桐柏山南麓（宣山）（medium_high；living→living）
 - `WAT:SHJ-05-11-031#1` 淪水 → 宣山東南溪（→視水）（medium；living→living）
 
 #### 未決項
@@ -3921,7 +3921,7 @@
   - `MIN:SHJ-05-11-040#1` 赤金（陽）、`MIN:…#2` 砥石（陰——磨刀石）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-040#1` 大騩之山 → 鄂東方向；⛰大別山·南麓西段（麻城方向）（low_medium；living→living）
+- `MTN:SHJ-05-11-040#1` 大騩之山 → 大別山中段西側—紅安北（low_medium；living→living）
 
 #### 未決項
 - 衝突：大騩之山——大騩與中七同名（借名標記）
@@ -3938,7 +3938,7 @@
   - `PLA:SHJ-05-11-041#1` 草、`PLA:…#2` 木：無草木（否定記錄）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-041#1` 踵臼之山 → 鄂東方向；⛰大別山·南麓（麻城段）（low_medium；living→living）
+- `MTN:SHJ-05-11-041#1` 踵臼之山 → 大別山中段—紅安/麻城北（low_medium；living→living）
 
 
 ### 【SHJ-05-11-042】歷石之山（鄂東方向）★梁渠兵兆
@@ -3954,7 +3954,7 @@
   - `CRE:…#1` 貍（基準）、`CRE:…#2` 虎（爪基準）、`CRE:…#3` 梁渠：貍形白首虎爪獸；「見則其國有大兵」（`CLIM:…#1` 大兵、`POL:…#1` 國）＝兵災兆象。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-042#1` 歷石之山 → 鄂東方向；⛰大別山·南麓（麻城—羅田段）（medium；living→living）
+- `MTN:SHJ-05-11-042#1` 歷石之山 → 大別山中段—麻城東北（medium；living→living）
 
 
 ### 【SHJ-05-11-043】求山（鄂東方向）★第四條伏流
@@ -3974,7 +3974,7 @@
   - `MIN:SHJ-05-11-043#2` 金（陽）、`MIN:…#3` 鐵（陰）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-043#1` 求山 → 鄂東方向；⛰大別山·南麓（羅田段）（medium；living→living）
+- `MTN:SHJ-05-11-043#1` 求山 → 大別山中段—麻城東/羅田北（求山）（medium；living→living）
 - `WAT:SHJ-05-11-043#1` 求水 → 求山伏流（medium；living→living）
 
 #### 未決項
@@ -3995,7 +3995,7 @@
   - `CLIM:SHJ-05-11-044#1` 火：「可以禦火」——佩之避火賦義（民俗功能記錄）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-044#1` 丑陽之山 → 鄂東方向；⛰大別山·南麓（羅田—英山段）（low_medium；living→living）
+- `MTN:SHJ-05-11-044#1` 丑陽之山 → 大別山東段—金寨/岳西（丑陽之山，東 200 里＝71 km）（low_medium；living→living）
 
 
 ### 【SHJ-05-11-045】奧山（鄂東方向）★視水第五支流
@@ -4012,7 +4012,7 @@
   - `WAT:SHJ-05-11-045#1` 奧水：東流溪→`WAT:SHJ-05-11-020#2` 視水（跨站引用——視水系統第五條支流，最東一支）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-045#1` 奧山 → 鄂東方向；⛰大別山·南麓（英山段）（medium；living→living）
+- `MTN:SHJ-05-11-045#1` 奧山 → 舒城—巢湖西丘陵（奧山，東 300 里＝106 km）（medium；living→living）
 - `WAT:SHJ-05-11-045#1` 奧水 → 奧山東流溪（→視水）（medium；living→living）
 
 #### 未決項
@@ -4031,7 +4031,7 @@
   - `MIN:SHJ-05-11-046#1` 封石（上）、`MIN:…#2` 赤錫（下）——與嬰侯之山封石/赤錫組合重現（礦產帶標記）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-046#1` 服山 → 鄂東方向；⛰大別山·南麓（英山—蘄春段）（low_medium；living→living）
+- `MTN:SHJ-05-11-046#1` 服山 → 廬江北—巢湖南緣丘陵（服山）（low_medium；living→living）
 
 
 ### 【SHJ-05-11-047】杳山（鄂東方向）
@@ -4046,7 +4046,7 @@
   - `MIN:SHJ-05-11-047#1` 金、`MIN:…#2` 玉。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-047#1` 杳山 → 鄂東方向；⛰大別山·南麓東段（蘄春—黃梅）（low_medium；living→living）
+- `MTN:SHJ-05-11-047#1` 杳山 → 巢湖北—合肥東南丘陵（杳山，東 110 里＝39 km）（low_medium；living→living）
 
 
 ### 【SHJ-05-11-048】几山（鄂東—大別山南麓方向）★終點·聞𧲂風兆
@@ -4063,7 +4063,7 @@
   - `CLIM:SHJ-05-11-048#1` 天下大風：「見則天下大風」——風災兆象；與本經神群「彘身人首」（049）的彘母題呼應。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-11-048#1` 几山 → 鄂東—大別山南麓方向（終點）；⛰大別山·南麓東端（黃梅方向，終點）（low_medium；living→living）
+- `MTN:SHJ-05-11-048#1` 几山 → 馬鞍山—南京南郊／溧水丘陵（几山，東 350 里實展 124 km，古長江口西緣）（low_medium；living→living）
 
 #### 未決項
 - 衝突：几山——東350里長腿——層累 variant
@@ -4118,7 +4118,7 @@
   - `MIN:SHJ-05-12-001#1` 黃金：金礦記錄。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-12-001#1` 篇遇之山 → 湘西—鄂西方向山地（武陵山北段—鄂西南方向）；⛰武陵山·北段（鄂西南—湘西）（low_medium；living→living）
+- `MTN:SHJ-05-12-001#1` 篇遇之山 → 鄂西南—湘西北武陵山北麓（篇遇之山，111.2°E）（low_medium；living→living）
 
 
 ### 【SHJ-05-12-002】雲山（湘西方向，30.0°N 111.2°E）★毒竹風物
@@ -4252,7 +4252,7 @@
   - `CRE:…#2` 怪鳥：異鳥群。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-12-007#1` 洞庭之山 → 洞庭湖區方向；⛰洞庭湖區·君山（湖中山嶽）（medium_high；living→living）
+- `MTN:SHJ-05-12-007#1` 洞庭之山 → 洞庭湖區·君山（113.0°E, 29.3°N，F-0027 真實里程精準錨定）（medium_high；living→living）
 - `WAT:SHJ-05-12-007#1` 澧沅 → 入湖河流層（澧水/沅水方向——借名標記）（medium；living→living）
 - `WAT:SHJ-05-12-007#2` 瀟湘之淵 → 湖澤深淵（瀟/湘方向水域交匯——借名標記）（medium；living→changed）
 - `WAT:SHJ-05-12-007#3` 九江 → 多水匯流區（湖—九河格局的『九河』層）（medium；living→changed）
@@ -4408,7 +4408,7 @@
   - `CRE:SHJ-05-12-015#1` 怪蛇、`CRE:…#2` 怪蟲：「其蟲多怪蛇怪蟲」＝蟲部記錄（蛇信仰序列收束）。
 
 #### 地理候選解釋（proposed_pending_review）
-- `MTN:SHJ-05-12-015#1` 榮余之山 → 幕阜山—贛西北方向山地；⛰幕阜山·主脊（贛西北修水段）（medium；living→living）
+- `MTN:SHJ-05-12-015#1` 榮余之山 → 贛東撫州—鷹潭山地方向（榮余之山，117.05°E）（medium；living→living）
 
 
 ### 【SHJ-05-12-016】總結段（鳥身龍首神群·四冢二神）
