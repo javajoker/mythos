@@ -19,7 +19,7 @@ description: Master orchestration runbook (v4.1) for the Shanhaijing sub-project
 | 3 時代世界庫 | `era-world-curator` | `era-world-modelling` | `projects/shanhaijing/data/era/*.jsonl`、`palaeo-coast.json` |
 | 4 五臧山經適配 | `classic-adapter` | `classic-adaptation`、`chain_grid.py` | 26 子經五件套（`station-grid` / `mappings` / `adaptation` / `sentence-analysis` / `assoc-ded`） |
 | 5 框架書適配 | `classic-adapter` | `framework-books` | 卷 6–18 三件套（`bookNN-mappings` / `sentence-analysis` / `edges` / `assoc-ded`）＋補丁圖 |
-| 6 圖譜與地圖 | `atlas-renderer` | `kg_v1_assemble` → `kg_edges_build`、`kg_validate.py`、`render_*.py`、`build_shanjing_overview.py` | KG v1（4,348 節點）＋ 46 張 SVG 地圖 |
+| 6 圖譜與地圖 | `atlas-renderer` | `kg_v1_assemble` → `kg_edges_build`、`kg_validate.py`、`basemap_ne.py`、`render_*.py`、`build_shanjing_overview.py` | KG v1（4,348 節點）＋ 46 張離線 Natural Earth 50m 寫實 SVG 地圖（26/26 `fit_coords` 單一真相源） |
 | 7 盲評與紅隊 | `semantic-matcher`、`devils-advocate` | `semantic-correlation-matching`、`blind_pack.py`、`audit_bearings.py` | 盲測重判、走向審計、紅隊報告 |
 | 8 衝突裁決 | `cross-validator` | `conflict-adjudication`、`ledgers/cross-entry-links.jsonl`、`apply_review.py` | `findings/F-*`、`adjudication-rec-*`、`conflict-resolutions.md` |
 | 9 交付與 Web App | `shj-lead` | `draft_wuzang_build.py`、`webapp_export.py`、`check_all.py --with-webapp` | `deliverables/draft-v1/v2/`、`projects/shanhaijing/webapp/` |
@@ -27,10 +27,10 @@ description: Master orchestration runbook (v4.1) for the Shanhaijing sub-project
 ## 一鍵回歸命令
 
 ```bash
-python3 tools/shj/check_all.py --with-webapp
+python3 tools/shj/check_all.py --with-webapp && python3 tools/shj/audit_bearings.py --strict-b
 ```
 
-涵蓋：KG 全層組裝 → 人工覆核帳本回套（`apply_review.py --apply-ledger`）→ `kg_validate.py` → `audit_bearings.py` → 全量 SVG 渲染與溢出審計 → `draft-v1` 重建 → JSONL/SVG/覆蓋零遺漏檢查 → `webapp_export.py`（含 `.js` 離線包與 SVG/配圖全量同步）→ `webapp/check_refs.py`。
+涵蓋：KG 全層組裝 → 人工覆核帳本回套（`apply_review.py --apply-ledger`）→ `kg_validate.py` → `audit_bearings.py --strict-b`（26/26 語義站位鏈全覆蓋，A/B 層 0 違背）→ 46 張寫實底圖 SVG 渲染與溢出審計 → `draft-v1` 重建 → JSONL/SVG/覆蓋零遺漏檢查 → `webapp_export.py`（含 `.js` 離線包、KG 18 卷分片與 SVG/配圖 SHA256 全量同步）→ `webapp/check_refs.py`。變更若影響地理或物產結論，須同步核對 `deliverables/draft-v2/` 與 `webapp/data/timelapse.json`。
 
 ## 第一版結構約束（2026-10-26 後實施口徑）
 

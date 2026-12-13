@@ -13,7 +13,8 @@ description: Runbook for adapting Shanhaijing Books 6–18 (海外/海內/大荒
 
 - **五層名稱證據禁令（§3.9）**：堯舜禹葬地、朝鮮、會稽、番禺、燕、齊、秦等後世地名與先秦戰國文獻名一律標為借名/晚出流變註記，不得作定位證據。
 - **水名與河字規則**：性狀類名水體（赤水/黑水/流沙/弱水/泰澤/北海）按 ADJ-005 附性狀依據；「河」按 F-0013 規則 A。
-- **範疇與否定句紀律**：系譜人名（「X 之子/之女」）歸 `PER` 非 `WAT`；否定句不建實體節點。
+- **範疇、年代分層與節點類型防呆（F-0026）**：系譜人名（「X 之子/之女」）歸 `PER` 非 `WAT`；植物必歸 `PLA`（勿混 `CRE`/`PLT`）、族群邦國歸 `POL`、天象歸 `AST`；否定句不建實體節點。晚於 1000 BCE 的技術或史料層（如牛耕、鐵漿染齒、戰國—漢代音譯層 `天毒=身毒`/`釘靈=丁零`）必標 `later_stratum` 或衝突待裁，不作窗口期定位證據。
+- **修改 `kind` 的防靜默重編號鐵律**：`kg_framework_build.py` 按 `(kind, entry)` 順序賦予 `#1, #2...` ID；**凡修改 `bookNN-mappings.jsonl` 任一記錄之 `kind`，必須比對修改前後的 `kg/nodes.jsonl` ID 映射表，同步更新 `bookNN-edges.jsonl` 與 `ledgers/cross-entry-links.jsonl` 的 `src`/`dst`**，防止同條目其餘節點發生靜默錯位！
 - **置信度繼承**：復用或依賴某節點者，置信度不得高於被復用/被依賴節點；依賴 `pending_anchor` 者置信度封頂。
 - **歷史演變寫實推理**：涉及古海岸、湖泊消長、物種滅絕或人文遷移時須給出窗口期（4000–1000 BCE）獨立依據，不以今果為因。
 
@@ -35,4 +36,4 @@ description: Runbook for adapting Shanhaijing Books 6–18 (海外/海內/大荒
 
 ## 入庫與回歸
 
-執行 `python3 tools/shj/check_all.py --with-webapp`，確認 `kg_framework_build`、`kg_edges_build`、`kg_assoc_ded_build`、`kg_validate`、地圖無溢出、草稿零遺漏與 `webapp/check_refs.py` 全部通過。
+執行 `python3 tools/shj/check_all.py --with-webapp && python3 tools/shj/audit_bearings.py --strict-b`，確認 `kg_framework_build`、`kg_edges_build`、`kg_assoc_ded_build`、`kg_validate`、地圖無溢出、草稿零遺漏與 `webapp/check_refs.py` 全部通過。
