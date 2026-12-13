@@ -962,6 +962,7 @@ async function bootReview() {
     { id: 'PR-08', title: '積石之山阿斯旺反向張力（F-0017）', note: '阿斯旺距吉薩 ~680 km 南偏東 vs 西三西行主軸', map: 'index.html?entry=SHJ-02-3-013', entity: 'entity.html?id=MTN%3ASHJ-02-3-013%231', doc: 'adjudications.html' },
     { id: 'PR-09', title: '南次二經重校（F-0014 / 10-29）', note: '幕阜山→天目山（良渚太湖）→舟山島鏈', map: 'index.html?chain=nanci2', entity: 'entity.html?id=MTN%3ASHJ-01-2-007%231', doc: 'adjudications.html' },
     { id: 'PR-10', title: '北次三經終點與章尾山（F-0018）', note: '北貝加爾湖北岸終點；章尾山＝泰梅爾／科拉極圈候選', map: 'index.html?chain=beici3', entity: '', doc: 'adjudications.html' },
+    { id: 'PR-11', title: '地理人文特產元數據審計（F-0026）', note: '已修正水文/坐標/古生物/年代層硬錯，7 項宏觀對立方案（M-01..M-07）待裁決', map: 'index.html', entity: '', doc: 'adjudications.html' },
   ];
   function render() {
     const q = Object.values(Store.reviewQueue());

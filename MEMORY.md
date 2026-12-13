@@ -1,6 +1,6 @@
 # Mythos 核心記憶庫 / Project Memory
 
-> 更新：2026-12-12
+> 更新：2026-12-13
 > 本文件只記錄已核驗狀態與下一步，不保存未經審查的地理結論。
 
 ## 1. 已確認的方法（框架 v4.1）
@@ -15,16 +15,16 @@
 - 卷六至十八地理提及復用山經節點，無法對齊者建 `status: "pending_anchor"` 佔位節點，新人文風物標 `new_entity`。
 - 程序做結構驗證、數值計算、覆蓋檢查與回寫執行；LLM 做語義判斷；**human > llm > auto**（人工覆核經 `apply_review.py` 持久化於 `ledgers/review-decisions.jsonl`）。
 
-## 2. 已完成（截至 2026-12-12）
+## 2. 已完成（截至 2026-12-13）
 
 - **文本層**：三見證本對勘、872 條 `working-text.jsonl`（869 base 條目＋3 `witness-only`；`reading_status` 仍 `unreviewed`）、448 站點、26 篇概況。
-- **時代世界庫（`projects/shanhaijing/data/era/`）**：全量升級為 4000–1000 BCE 結構化卡片（`regions` 41、`region-properties` 38、`waters-era` 308、`courses` 55、`fauna-era` 156、`cultures-era` 63 含窗口外標記、`sites` 24、`palaeo-coast.json` 9 組古環境特徵，零未定義區域碼）。
-- **適配層與紅隊／走向校準**：五臧山經 26 子經全量適配包＋卷六至十八 13 卷三件套＋46 張 SVG 地圖；首輪六路紅隊完成（T-RT04–T-RT21 全結案）；2026-10-29 9 鏈嚴格走向重校準＋北二腿錯位修復結案（`audit_bearings.py --strict-b` A/B 層 **0 違背**）；2026-12-12 完成 5 鏈殘留水體/地標同步、5 張概要圖更新、13 份 `findings/` 歷史變遷與科學舉證勘誤。
-- **知識圖譜 KG v1**：**4,348 節點／4,620 提及／1,316 邊／13,257 屬性**（含 `spatial.coordinates` 828 條、`era.period` 1,791 條、卷 6–18 跨卷邊 11 條與聯想/演繹屬性 40 條；移除 28 條過期 `anchors.jsonl` 屬性；`kg_validate.py` 0 錯）。
+- **時代世界庫（`projects/shanhaijing/data/era/`）**：全量升級為 4000–1000 BCE 結構化卡片（`regions` 41、`region-properties` 38、`waters-era` 308 含 21 處水文/窗口外修訂、`courses` 55、`fauna-era` 158 含韓愈鱷與斑海豹並清除 10 處跨洲誤標、`cultures-era` 63 含 25 處去窗口外古文化升級、`sites` 24、`palaeo-coast.json` 9 組古環境特徵，零未定義區域碼）。
+- **適配層與紅隊／走向校準**：五臧山經 26 子經全量適配包＋卷六至十八 13 卷三件套＋46 張寫實底圖 SVG 地圖；首輪六路紅隊完成（T-RT04–T-RT21 全結案）；2026-10-29 9 鏈嚴格走向重校準＋北二腿錯位修復結案（`audit_bearings.py --strict-b` A/B 層 **0 違背**）；2026-12-12/13 完成 5 鏈殘留同步、17 鏈方位量化審計（`F-0025`）及地理/人文/特產元數據全景審計與硬錯修復（`F-0026`，含 7 項宏觀對立方案 `M-01..M-07` 待發起人裁決）。
+- **知識圖譜 KG v1**：**4,348 節點／4,620 提及／1,316 邊／13,257 屬性**（含 `spatial.coordinates` 828 條、`era.period` 1,791 條、卷 6–18 跨卷邊 11 條與聯想/演繹屬性 40 條；13 處 `PLT/CRE/GOD/MYTH/PER` 類型修正與 19 處邊端點同步；`kg_validate.py` 0 錯）。
 - **工具與 Agent/Skill**：26 個現役工具腳本（刪除 4 個廢棄/一次性腳本，修復 17 處工具缺陷），9 個 Agent（合併 `era-world-curator`）、12 個 Skill（合併 `name-semantics` 至 `semantic-correlation-matching`）。
-- **草稿與 Web App**：`deliverables/draft-v1/`（18 卷結構版）＋ `deliverables/draft-v2/`（18 卷白話版，114 張本地圖含 11 張古地理/地景復原圖，零斷鏈/重複/孤兒）＋ `projects/shanhaijing/webapp/`（v0.2 離線寫實世界底圖 Natural Earth 50m＋全新世古環境疊層＋26 鏈 448 站 1:1 正式映射＋402/402 框架地點 100% 原典綁定＋全站交互/無障礙優化＋瀏覽器實測通過）。
+- **草稿與 Web App**：`deliverables/draft-v1/`（18 卷結構版）＋ `deliverables/draft-v2/`（18 卷白話版，114 張本地圖含 11 張古地理/地景復原圖，已同步 `F-0026` 科學與 §3.9 修訂）＋ `projects/shanhaijing/webapp/`（v0.2 離線 Natural Earth 50m 寫實世界底圖＋全新世古環境疊層＋26 鏈 448 站 1:1 正式映射且全部落陸＋402/402 框架地點 100% 原典綁定＋縮放字號自適應與即時避讓＋40 份研究檔案＋KG 按卷分片＋時光地圖 18 水體/8 動物含自動播放）。
 - **一鍵回歸與 CI**：`python3 tools/shj/check_all.py --with-webapp`（已接入 `.github/workflows/ci.yml` 自動門禁，含 `audit_bearings.py --strict-b` 與產物零漂移校驗）。
-- **發起人覆核入口**：`projects/shanhaijing/review/founder-priority-review.md`（Top 16 優先議題，含 `F-0025` 17 鏈方位實測審計與 `F-0007` 兩河全新世古地貌補證）及 Web App `review.html` Top 10 快捷覆核表。
+- **發起人覆核入口**：`projects/shanhaijing/review/founder-priority-review.md`（Top 16 優先議題＋`F-0026` `M-01..M-07` 宏觀對立提案）及 Web App `review.html` Top 11 快捷覆核表。
 
 ## 3. 注意事項與已知張力
 

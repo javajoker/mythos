@@ -5,7 +5,7 @@ window.SHJ_DATA=window.SHJ_DATA||{};window.SHJ_DATA["manifest"]={
   "attributes": 13257,
   "index": 4348,
   "shards": 18,
-  "sha": "da54d7ec60f01d03"
+  "sha": "b3749b5aca837267"
  },
  "entries": {
   "sections": 869,
@@ -20,7 +20,7 @@ window.SHJ_DATA=window.SHJ_DATA||{};window.SHJ_DATA["manifest"]={
   "points_matched": 402,
   "palaeo_features": 9
  },
- "adjudications": 39,
+ "adjudications": 40,
  "images": 114,
  "map_svgs": 46
 };

@@ -1,6 +1,6 @@
 # 發起人高優先終審覆核清單（Founder Priority Review Pack）
 
-> 生成日期：2026-12-12 · 原則：`human > llm > auto`
+> 更新日期：2026-12-13 · 原則：`human > llm > auto`
 > 使用方式：在 Web App 的 [review.html](../webapp/review.html) 或各實體詳情頁標記「採納／存疑／否決」，匯出 `review-actions.jsonl` 後執行：
 > ```bash
 > python3 tools/shj/apply_review.py review-actions.jsonl
@@ -44,3 +44,17 @@
 | **PR-14** | 跨經同名山水總表（F-0022 / ADJ-005） | 豐/衡/丙/共/少/嚻/肥/箕尾拆分；滽滿之水與食水跨鏈共享 | `findings/F-0022-homonym-cross-classic.md` |
 | **PR-15** | 基礎工作本實質異文讀法（`working-text.jsonl`） | 872 條記錄目前 `reading_status: "unreviewed"`，待依 `data/derived/collation/` 逐批確認實質異文並寫入 `ledgers/variant-overrides.jsonl` | `data/derived/working-text.jsonl`、`ledgers/variant-overrides.jsonl` |
 | **PR-16** | `undirected-review.json` 跨經複核項 | 定期複核無向衝突隊列並透過 `apply_review.py` 結案 | `review/undirected-review.json` |
+
+---
+
+## 四、領域元數據專項審計宏觀對立提案（優先級 P0–P1 — 見 `F-0026`）
+
+| 編號 | 提案 | 核心問題 | 更優歷史演變對立方案（待發起人裁決） | 檔案 |
+|---|---|---|---|---|
+| **M-01** | 西次三經「昆侖之丘—玉山—崦嵫」 | 錫瓦阿蒙神諭（~570 BCE）晚於窗口期、Wadi Howar 流向倒置、玉山非產玉地、阿斯旺反折 680 km | 保留埃及—撒哈拉錨點但撤回後世神諭論據，或並列重評「塔里木—崑崙北麓—河西」本土線（玉石/泑澤羅布泊/河源無反向折返） | `findings/F-0026-metadata-domain-audit-2026-12.md` |
+| **M-02** | 東山經美洲線（古巴「多虎」與佛州無馬無金） | 古巴全新世零貓科、佛州無原生馬/豬/金/玉，且東一阿巴拉契亞斜走 | 在 `F-0019` 基礎上，針對古巴/佛州物產硬衝突補測東亞東岸—島弧（山東→長江口→閩浙→台灣→呂宋）無生物地理硬衝突方案 | `findings/F-0026-metadata-domain-audit-2026-12.md` |
+| **M-03** | 西次二經跨青藏—印度河斷裂 | 加德滿都至印度河分水嶺隔 900 km，且藏南河谷與喜馬拉雅高程跨幅過大 | 縮窄至秦嶺—隴西—河西—青海東部本土連續水系，避免跨國界 900 km 水文斷裂 | `findings/F-0026-metadata-domain-audit-2026-12.md` |
+| **M-04** | 大荒西經「崑崙虛＝理查特構造」 | 40 km 構造地面無法識別同心圓，且濕潤期水系與晚段大流沙跨期層累 | 維持理查特為假說但標註層累張力，並列測試高阿特拉斯—德拉河谷或青藏高原東緣高山地標 | `findings/F-0026-metadata-domain-audit-2026-12.md` |
+| **M-05** | 海經「海外東經」島鏈生物地理 | 琉球列島全新世無虎（君子國文虎衝突）、阿伊努 1200 CE 後才成形 | 君子國—青丘—黑齒回歸朝鮮半島／山東／中南半島—東南亞大陸沿岸，毛民定位北海道繩文文化中晚期 | `findings/F-0026-metadata-domain-audit-2026-12.md` |
+| **M-06** | 卷 14/17「黍食」與跨太平洋／極圈定位 | 前哥倫布北美與極圈並無東亞黍作農業 | 確認大荒東/北經「黍食」邦國屬於東亞—東北亞華北/遼西農作圈或其神話外推，而非美洲/北極實作農業 | `findings/F-0026-metadata-domain-audit-2026-12.md` |
+| **M-07** | 卷 18「天毒／釘靈／牛耕」§3.9 與晚出層剝離 | `天毒=身毒`、`釘靈=丁零` 屬漢代音譯且 `牛耕` 為春秋戰國後技術 | 確立《海內經》含戰國—秦漢增補層（`later_stratum`），與 4000–1000 BCE 核心層分層處理 | `findings/F-0026-metadata-domain-audit-2026-12.md` |
