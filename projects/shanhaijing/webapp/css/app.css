@@ -162,8 +162,8 @@ main.full { max-width: none; padding: 0; }
 .roam-btn[disabled] { opacity: 0.45; cursor: default; }
 .roam-mid { font-weight: 600; color: var(--accent); }
 
-.shj-chain-tag, .shj-annot-lbl, .shj-modern-lbl {
-  paint-order: stroke; stroke: rgba(247, 243, 232, 0.88); stroke-width: 2.6px;
+.shj-chain-tag, .shj-annot-lbl, .shj-modern-lbl, .shj-halo {
+  paint-order: stroke; stroke: rgba(247, 243, 232, 0.9); stroke-width: 2.8px;
   stroke-linejoin: round; vector-effect: non-scaling-stroke;
 }
 

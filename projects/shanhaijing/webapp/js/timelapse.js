@@ -53,10 +53,10 @@ const SHJTimelapse = (() => {
         class: 'shj-icon', 'data-base': 2.3, 'vector-effect': 'non-scaling-stroke',
       }));
       const t = el('text', {
-        x: x + 5, y: y - 3, 'font-size': 9.2, fill: '#3b464f', class: 'shj-label', 'pointer-events': 'none',
-        'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5, 'data-oy': -3,
+        x: x + 6.5, y: y - 4, 'font-size': 11.5, fill: '#3b464f', class: 'shj-label shj-halo', 'pointer-events': 'none',
+        'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 6.5, 'data-oy': -4,
       });
-      t.dataset.fs = 9.2;
+      t.dataset.fs = 11.5;
       t.textContent = name;
       layers.modern.appendChild(t);
     }
@@ -84,8 +84,8 @@ const SHJTimelapse = (() => {
             stroke: '#a05a2c', 'stroke-width': 1.35, 'stroke-dasharray': '4,3',
             'vector-effect': 'non-scaling-stroke', class: 'shj-gone-outline',
           }));
-          const t = el('text', { x: cx, y: cy, 'font-size': 8.8, 'text-anchor': 'middle', fill: '#8e4a1f', class: 'shj-label', 'pointer-events': 'none' });
-          t.dataset.fs = 8.8;
+          const t = el('text', { x: cx, y: cy, 'font-size': 11, 'text-anchor': 'middle', fill: '#8e4a1f', class: 'shj-label shj-halo', 'pointer-events': 'none' });
+          t.dataset.fs = 11;
           t.textContent = f.label ? `${f.name}（已消失）` : '已消失';
           g.appendChild(t);
         } else {
@@ -95,8 +95,8 @@ const SHJTimelapse = (() => {
             stroke: '#164b6e', 'stroke-width': 0.85, 'vector-effect': 'non-scaling-stroke',
           }));
           if (f.label) {
-            const t = el('text', { x: cx, y: cy, 'font-size': 10, 'text-anchor': 'middle', fill: '#103b57', 'font-weight': '600', class: 'shj-label', 'pointer-events': 'none' });
-            t.dataset.fs = 10;
+            const t = el('text', { x: cx, y: cy, 'font-size': 12, 'text-anchor': 'middle', fill: '#103b57', 'font-weight': '600', class: 'shj-label shj-halo', 'pointer-events': 'none' });
+            t.dataset.fs = 12;
             t.textContent = f.name;
             g.appendChild(t);
           }
@@ -126,10 +126,10 @@ const SHJTimelapse = (() => {
           'stroke-dasharray': nowEra ? '5,3' : 'none', 'vector-effect': 'non-scaling-stroke',
         }));
         const lt = el('text', {
-          x: tx0, y: ty0 - tsy - 3, 'font-size': 10, 'text-anchor': 'middle',
-          fill: '#145a32', 'font-weight': '600', class: 'shj-label', 'pointer-events': 'none',
+          x: tx0, y: ty0 - tsy - 3, 'font-size': 12, 'text-anchor': 'middle',
+          fill: '#145a32', 'font-weight': '600', class: 'shj-label shj-halo', 'pointer-events': 'none',
         });
-        lt.dataset.fs = 10;
+        lt.dataset.fs = 12;
         lt.textContent = s.name;
         g.appendChild(lt);
 
@@ -148,8 +148,8 @@ const SHJTimelapse = (() => {
             fill: '#e67e22', 'fill-opacity': nowEra ? 0.58 : 0.36,
             stroke: '#a06008', 'stroke-width': 1.25, 'vector-effect': 'non-scaling-stroke',
           }));
-          const nt = el('text', { x: nx, y: ny + nsy + 11, 'font-size': 9, 'text-anchor': 'middle', fill: '#875206', class: 'shj-label', 'pointer-events': 'none' });
-          nt.dataset.fs = 9;
+          const nt = el('text', { x: nx, y: ny + nsy + 11, 'font-size': 11, 'text-anchor': 'middle', fill: '#875206', class: 'shj-label shj-halo', 'pointer-events': 'none' });
+          nt.dataset.fs = 11;
           nt.textContent = '現今殘存';
           g.appendChild(nt);
         } else {

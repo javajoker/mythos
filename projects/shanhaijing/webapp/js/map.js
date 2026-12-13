@@ -120,11 +120,11 @@ const SHJMap = (() => {
         }
         // 縮放進入精細層級（tier 2）時顯示各站山名（螢幕等距偏移，不隨縮放拉遠）
         const stLbl = el('text', {
-          x: x + 5, y: y + 3, 'font-size': 8.5, fill: '#2c2822',
-          class: 'shj-label shj-lod-detail', 'pointer-events': 'none',
-          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5.5, 'data-oy': 3,
+          x: x + 7.5, y: y + 4, 'font-size': 12.5, fill: '#2b2620', 'font-weight': '600',
+          class: 'shj-label shj-lod-detail shj-halo', 'pointer-events': 'none',
+          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 7.5, 'data-oy': 4,
         });
-        stLbl.dataset.fs = 8.5;
+        stLbl.dataset.fs = 12.5;
         stLbl.textContent = p.n;
         cg.appendChild(stLbl);
 
@@ -143,11 +143,11 @@ const SHJMap = (() => {
       const midPt = c.points[Math.floor(c.points.length / 2)];
       const [lx, ly] = project(midPt.lon, midPt.lat);
       const t = el('text', {
-        x: lx, y: ly - 7, 'font-size': 9.5, fill: c.color, 'font-weight': '700',
+        x: lx, y: ly - 9, 'font-size': 12.5, fill: c.color, 'font-weight': '700',
         'text-anchor': 'middle', class: 'shj-label shj-chain-tag shj-lod-mid', 'pointer-events': 'none',
-        'data-ax': lx.toFixed(2), 'data-ay': ly.toFixed(2), 'data-ox': 0, 'data-oy': -7,
+        'data-ax': lx.toFixed(2), 'data-ay': ly.toFixed(2), 'data-ox': 0, 'data-oy': -9,
       });
-      t.dataset.fs = 9.5;
+      t.dataset.fs = 12.5;
       t.textContent = shortTag;
       cg.appendChild(t);
       layers.chains.appendChild(cg);
@@ -180,20 +180,20 @@ const SHJMap = (() => {
       }
       if (pt.label) {
         const t = el('text', {
-          x: x + 5.5, y: y + 3, 'font-size': 8.5, fill: '#35312b',
-          class: 'shj-label shj-lod-mid', 'pointer-events': 'none',
-          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5.5, 'data-oy': 3,
+          x: x + 7.5, y: y + 4, 'font-size': 12, fill: '#2b2620',
+          class: 'shj-label shj-lod-mid shj-halo', 'pointer-events': 'none',
+          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 7.5, 'data-oy': 4,
         });
-        t.dataset.fs = 8.5;
+        t.dataset.fs = 12;
         t.textContent = pt.name;
         pg.appendChild(t);
       } else {
         const t = el('text', {
-          x: x + 5.5, y: y + 3, 'font-size': 8.0, fill: '#4f4a40',
-          class: 'shj-label shj-lod-detail', 'pointer-events': 'none',
-          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5.5, 'data-oy': 3,
+          x: x + 7.5, y: y + 4, 'font-size': 11.5, fill: '#35312b',
+          class: 'shj-label shj-lod-detail shj-halo', 'pointer-events': 'none',
+          'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 7.5, 'data-oy': 4,
         });
-        t.dataset.fs = 8.0;
+        t.dataset.fs = 11.5;
         t.textContent = pt.name;
         pg.appendChild(t);
       }
@@ -214,11 +214,11 @@ const SHJMap = (() => {
         class: 'shj-icon', 'data-base': 2.3, 'vector-effect': 'non-scaling-stroke',
       }));
       const t = el('text', {
-        x: x + 5, y: y - 3, 'font-size': 9.2, fill: '#3b464f',
+        x: x + 6.5, y: y - 4, 'font-size': 11.5, fill: '#3b464f',
         class: 'shj-label shj-modern-lbl', 'pointer-events': 'none',
-        'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 5, 'data-oy': -3,
+        'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 6.5, 'data-oy': -4,
       });
-      t.dataset.fs = 9.2;
+      t.dataset.fs = 11.5;
       t.textContent = name;
       layers.modern.appendChild(t);
     }
@@ -227,10 +227,10 @@ const SHJMap = (() => {
     for (const [text, lon, lat, color] of (base.annotations || [])) {
       const [x, y] = project(lon, lat);
       const t = el('text', {
-        x, y, 'font-size': 9.8, fill: color || '#444', 'font-weight': '600',
+        x, y, 'font-size': 11.5, fill: color || '#444', 'font-weight': '600',
         class: 'shj-label shj-annot-lbl', 'pointer-events': 'none',
       });
-      t.dataset.fs = 9.8;
+      t.dataset.fs = 11.5;
       t.textContent = text;
       layers.annotations.appendChild(t);
     }

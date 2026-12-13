@@ -134,11 +134,11 @@ const SHJMapCore = (() => {
     for (const [name, lon, lat, kind] of (base.seas || [])) {
       const [x, y] = project(lon, lat);
       const isOcean = kind === 'ocean';
-      const fs = isOcean ? 11.5 : 9;
+      const fs = isOcean ? 13.5 : 11;
       const t = el('text', {
         x, y, 'font-size': fs, 'text-anchor': 'middle',
         fill: '#476e8c', 'font-style': 'italic',
-        opacity: isOcean ? 0.72 : 0.62,
+        opacity: isOcean ? 0.76 : 0.68,
         class: isOcean ? 'shj-label' : 'shj-label shj-lod-mid',
       });
       t.dataset.fs = fs;
@@ -174,10 +174,10 @@ const SHJMapCore = (() => {
         const cy = poly.reduce((s, p) => s + p[1], 0) / poly.length;
         const [lx, ly] = project(cx, cy);
         const t = el('text', {
-          x: lx, y: ly, 'font-size': 8.5, 'text-anchor': 'middle',
-          fill: st.stroke, class: 'shj-label shj-lod-mid', 'pointer-events': 'none',
+          x: lx, y: ly, 'font-size': 11, 'text-anchor': 'middle',
+          fill: st.stroke, class: 'shj-label shj-lod-mid shj-halo', 'pointer-events': 'none',
         });
-        t.dataset.fs = 8.5;
+        t.dataset.fs = 11;
         t.textContent = pf.name.split('（')[0];
         palaeoG.appendChild(t);
       }
@@ -249,7 +249,7 @@ const SHJMapCore = (() => {
         if (sx < -5 || sx > W + 5) continue;
         gridOv.appendChild(el('line', { x1: sx, y1: 0, x2: sx, y2: H, stroke: '#9ab1c2', 'stroke-width': 0.55, opacity: 0.45 }));
         const trueLon = d > 180 ? d - 360 : d;
-        const t = el('text', { x: sx + 3, y: H - 6, 'font-size': 9, fill: '#4e6373' });
+        const t = el('text', { x: sx + 4, y: H - 6, 'font-size': 10.5, fill: '#4e6373' });
         t.textContent = trueLon === 0 ? '0°' : `${Math.abs(trueLon)}°${trueLon < 0 ? 'W' : 'E'}`;
         gridOv.appendChild(t);
       }
@@ -265,7 +265,7 @@ const SHJMapCore = (() => {
           'stroke-dasharray': isEq ? '4,3' : 'none',
           opacity: isEq ? 0.65 : 0.45,
         }));
-        const t = el('text', { x: 4, y: sy - 3, 'font-size': 9, fill: '#4e6373' });
+        const t = el('text', { x: 4, y: sy - 3, 'font-size': 10.5, fill: '#4e6373' });
         t.textContent = lat === 0 ? '赤道 0°' : `${Math.abs(lat)}°${lat < 0 ? 'S' : 'N'}`;
         gridOv.appendChild(t);
       }
@@ -281,11 +281,14 @@ const SHJMapCore = (() => {
       vp.setAttribute('transform', `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
       const tier = scale >= 3.2 ? '2' : (scale >= 1.7 ? '1' : '0');
       if (svg.getAttribute('data-zoom-tier') !== tier) svg.setAttribute('data-zoom-tier', tier);
+      // 補償容器 cssScale，讓字號與偏移在不同螢幕寬度都保持清晰一致的真實 CSS 像素
+      const { s: cssScale } = viewMetrics();
+      const effScale = scale * Math.max(0.72, Math.min(1.15, cssScale));
       for (const t of labelEls) {
-        t.style.fontSize = (parseFloat(t.dataset.fs) / scale) + 'px';
+        t.style.fontSize = (parseFloat(t.dataset.fs) / effScale) + 'px';
         if (t.dataset.ax !== undefined) {
-          t.setAttribute('x', (parseFloat(t.dataset.ax) + (parseFloat(t.dataset.ox) || 0) / scale).toFixed(2));
-          t.setAttribute('y', (parseFloat(t.dataset.ay) + (parseFloat(t.dataset.oy) || 0) / scale).toFixed(2));
+          t.setAttribute('x', (parseFloat(t.dataset.ax) + (parseFloat(t.dataset.ox) || 0) / effScale).toFixed(2));
+          t.setAttribute('y', (parseFloat(t.dataset.ay) + (parseFloat(t.dataset.oy) || 0) / effScale).toFixed(2));
         }
       }
       for (const c of iconEls) {
