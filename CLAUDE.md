@@ -44,6 +44,7 @@ The authoritative details are `docs/research-framework.md` and `projects/shanhai
 - **Referent distinctions**: names sharing a root are not automatically one object. Specific hills, ranges, hollows and named neighbours need separate `reference.scope`; hydrological names may denote segments, branches, vanished parts or alternatives. Linked configurations remain hypotheses until every component is reviewed.
 - **No generated prose by scripts**: interpretation and reasoning are produced by LLM, not Python templates. Python may generate deterministic data products and verify counts.
 - **Coverage is not correctness**: every entry and mention must be accounted for, but unresolved items remain explicit.
+- **Language policy (`docs/conventions.md` §1)**: Top-level and shared Mythos docs are bilingual with **English as primary** (`*.en.md` + `*.zh-Hant.md`, English-first in bilingual files). Each book sub-project (`projects/<corpus>/`) uses the **source language of that ancient text** (e.g., Traditional Chinese for `projects/shanhaijing/`). Code, JSON/JSONL keys, agent/skill names & frontmatter, and git commit messages remain English.
 - **Reproducibility**: standard-library Python 3.9+, run from the repository root with `python3 -I`; preserve source manifests and judgment hashes.
 - Commit each finished task. Keep one concern per commit and run the relevant validation before committing.
 
@@ -58,7 +59,7 @@ The authoritative details are `docs/research-framework.md` and `projects/shanhai
 ## Layout
 
 - `MEMORY.md`: current verified status and next actions, not a repository of conclusions.
-- `docs/`: common framework, conventions, architecture and decision record.
+- `docs/`: common framework, conventions, architecture, roadmap, decision record, [2026-12 audit report](docs/audit-report-2026-12.en.md) ([繁中](docs/audit-report-2026-12.zh-Hant.md)), and [project guidance plan](docs/project-plan.en.md) ([繁中](docs/project-plan.zh-Hant.md)) (Phase 0–4).
 - `reference/<corpus>/`: source snapshots, manifest, entries and clean reading text.
 - `projects/<corpus>/docs/`: corpus specification, data model, tasks and review logs.
 - `projects/<corpus>/data/`: era base, ontology and derived text/era/KG records.

@@ -25,7 +25,7 @@
 
 - **2026-10-27 首輪六路紅隊完成**：報告見 `findings/red-team-{xici,zhongci,beici,dongci,nanci,framework}.md`；處置方案（`findings/red-team-responses.md`）與 14 項阻斷級挑戰（西 1／中 2／北 4／東 4／南 2／框架 2，含跨路重疊項「河」字與跨經同名）已形成 T-RT04–T-RT21 並於 2026-10-28/29 全數結案。
 - **2026-10-29 走向合規審計**：9 鏈重校準＋北二腿錯位修復結案（`findings/AUDIT-2026-10-29-wuzang-route-compliance.md`）。
-- **2026-12-12 全項目深度審閱（第二輪綜合審計）**：完成工具/Agent/Skill 清理、5 鏈殘留舊址水體地標同步、古生物與古地理勘誤（F-0019 美國九帶犰狳撤銷、F-0017 阿斯旺 680 km 勘誤、F-0021 全新世洞庭湖沼與撤祠牲、ADJ-002 地面可視尺度與非洲濕潤期分層張力）、揭示 17 條純網格鏈方位盲區，詳見 [docs/audit-report-2026-12.md](../../../docs/audit-report-2026-12.md)。
+- **2026-12-12 全項目深度審閱（第二輪綜合審計）**：完成工具/Agent/Skill 清理、5 鏈殘留舊址水體地標同步、古生物與古地理勘誤（F-0019 美國九帶犰狳撤銷、F-0017 阿斯旺 680 km 勘誤、F-0021 全新世洞庭湖沼與撤祠牲、ADJ-002 地面可視尺度與非洲濕潤期分層張力）、揭示 17 條純網格鏈方位盲區，詳見 [docs/audit-report-2026-12.zh-Hant.md](../../../docs/audit-report-2026-12.zh-Hant.md)。
 - 全部映射維持 `proposed_pending_review`，不繼承任何舊版「實證/定論」措辭，待項目發起人終審覆核。
 
 ## 記錄格式 / Record format

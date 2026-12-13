@@ -1,5 +1,6 @@
 # Mythos 全項目審閱與更新報告（2026-12-12）
 
+> [English (Primary)](audit-report-2026-12.en.md) | **繁體中文**
 > 本報告彙整針對 Mythos 倉庫（含《山海經》子項目之工具、Agent/Skill、映射舉證、知識庫、配圖草稿、項目文檔與 Web App）的系統性審閱結果與實際落地優化記錄。
 
 ---

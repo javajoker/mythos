@@ -1,15 +1,15 @@
-# 路線圖 v4.1 / Roadmap v4.1
+# Roadmap v4.1 → v5.0 / 路線圖
 
-> 更新：2026-12-12
+> Updated: 2026-12-13 · Detailed execution phases and checklists: [Project Guidance Plan (EN)](project-plan.en.md) | [項目指導與推進計劃 (繁中)](project-plan.zh-Hant.md)
 
-| 階段 / Phase | 內容 / Content | 狀態 / Status | 退出條件 / Exit criteria |
+| Phase / 階段 | Scope / 內容 | Status / 狀態 | Exit Criteria / 退出條件 |
 |---|---|---|---|
-| **0 清理與基礎** | 移除舊解釋成果；統一框架、規格、本體和文本工具 | ✅ 完成 | 文本管線可重跑，快照與派生資料可驗證 |
-| **1 文本事實圖** | 建立工作文本、抽取實體、提及與文本關係 | ✅ 完成（讀法待終審） | 每段覆蓋有結果，無無主引用，未決項顯式列出 |
-| **2 時代世界與全卷適配** | 4000–1000 BCE 時代世界庫（含 `sites.jsonl`/`palaeo-coast.json`）與五臧 26 子經＋框架 13 卷整包適配 | ✅ 完成（`proposed_pending_review`） | 全部 MTN/WAT/LND 零遺漏映射、含對立候選與歷史演化邏輯 |
-| **3 知識圖譜 KG v1** | 地理映射、空間坐標、人文風物讀法、賦義/功用、框架書實體與跨卷關係入庫 | ✅ 完成 | `kg_validate.py` 0 錯、非 DOC 節點零遺漏 |
-| **4 迭代草稿與衝突裁決** | `draft-v1`／`draft-v2`（白話配圖版）、紅隊首輪、五層名稱禁令與嚴格走向重校準 | ✅ 完成 | `audit_bearings.py` A/B 層 0 違背、五步閉環落實 |
-| **5 互動 Web App 與寫實地圖交付** | 離線互動世界地圖（自然地理底圖＋全 26 鏈 1:1 正式映射）、檢索、圖譜、時光地圖與覆核閉環 | ⏳ 優化中 | `check_all.py --with-webapp` 全綠、瀏覽器實測通過 |
-| **6 終審與定稿** | 發起人終審覆核全部映射/異文讀法，決定接受/駁回並寫入 `review-decisions.jsonl` | ⬜ 待發起人覆核 | 確認讀法與映射升級為 `accepted` |
-| **7 中文跨語料擴展** | 《穆天子傳》《淮南子・地形訓》《尚書・禹貢》《水經》 | ⬜ 規劃中 | 不改公共 agent/skill，只新增語料適配、規格與本體 |
-| **8 多語種與宇宙觀** | 其他語種古籍、天文與曆法回推 | ⬜ 規劃中 | 共用時代世界方法，候選有年代、競爭與可證偽檢驗 |
+| **0 Cleanup & Foundation / 清理與基礎** | Remove legacy interpretations; unify framework, specs, ontology, and text tools | ✅ Done | Reproducible text pipeline; verifiable snapshots & derived data |
+| **1 Text Fact Graph / 文本事實圖** | Build working text, extract entities, mentions, and textual relations | ✅ Done (readings pending final review) | Full entry coverage, zero orphan citations, explicit unresolved items |
+| **2 Era World & Full Adaptation / 時代世界與全卷適配** | 4000–1000 BCE era-world base (`sites.jsonl`/`palaeo-coast.json`) + 26 mountain chains & 13 framework books | ✅ Done (`proposed_pending_review`) | Zero-omission MTN/WAT/LND mapping with rivals & historical evolution |
+| **3 Knowledge Graph KG v1 / 知識圖譜** | Geographic mappings, coordinates, cultural/myth readings, associative/deductive layers & cross-book links | ✅ Done | `kg_validate.py` 0 errors, zero missing non-DOC nodes |
+| **4 Drafts, Audits & Single Source of Truth / 草稿、審計與單一真相源** | `draft-v1`/`draft-v2` (114 images), Round-1 red team, `F-0025`/`F-0026`/`F-0027`, 26/26 `fit_coords` unification | ✅ Done | `audit_bearings.py --strict-b` 26/26 chains 0 A/B violations |
+| **5 Offline Realistic Web App / 寫實離線 Web App** | Offline Natural Earth 50m basemap (incl. Zhoushan & China rivers), 150× zoom, sub-chain focus, KG shards, timelapse & CI | ✅ Done (v0.2) | `check_all.py --with-webapp` green, 46 SVGs synced, browser 0 errors |
+| **6 Founder Adjudication & Scientific Auto-Gates / 終審閉環與科學自動門禁** | **Maps to [project-plan.en.md](project-plan.en.md) Phase 0–2**: initiator rulings (`Top 12` + `M-01..M-09`), DEM/HydroSHEDS/PBDB/MRDS/p3k14c integration, Web App rival switcher & terrain layers | ⬜ Pending | `review-decisions.jsonl` populated; triple automated audit gates green |
+| **7 Second Contemporaneous Corpus / 第二部同期古籍跨文獻驗證** | **Maps to [project-plan.en.md](project-plan.en.md) Phase 3**: onboard a 4000–1000 BCE companion corpus (Shang Oracle Bones / Mesopotamia / Egypt) in its source language & cross-validate | ⬜ Planned | Shared era-world base & corpus-agnostic agents; cross-corpus report `X-0001` |
+| **8 Multilingual Strata & Cosmology / 多語種、晚出對照與宇宙觀** | Post-window comparative strata (*Mu Tianzi Zhuan*, *Tianwen*, peripli), additional corpora, and archaeoastronomy | ⬜ Planned | Strict `later_stratum` separation; dated, falsifiable competing candidates |

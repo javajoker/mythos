@@ -1,17 +1,17 @@
-# 規範 v4 / Conventions v4
+# Conventions v4.1 / 規範 v4.1
 
-## 1. 語言 / Languages
+## 1. Languages / 語言規範
 
-| 代碼 / Code | 語言 / Language | 用途 / Use |
+| Code / 代碼 | Language / 語言 | Role / 用途 |
 |---|---|---|
-| `zh-Hant` | 繁體中文 | 主要文檔語言；古籍引文保留原字形 |
-| `en` | English | 國際協作 |
+| `en` | **English** | **Primary language** for top-level and shared Mythos project documentation, architecture, roadmap, plans, code, JSON/JSONL keys, agent/skill names & frontmatter, and git commit messages |
+| `zh-Hant` | **繁體中文** | Secondary bilingual companion for top-level project documentation; **primary working language for the Shanhaijing (`projects/shanhaijing/`) sub-project** (source texts retain original traditional glyphs) |
+| *(corpus native)* | **Book source language** | Each book sub-project (`projects/<corpus>/`) uses the source language of that ancient text for its adaptation packages, drafts, findings, and sub-project UI/companion materials (e.g., Traditional Chinese for Shanhaijing; Sumerian/Akkadian or Egyptian transliteration + English for Mesopotamian/Egyptian corpora) |
 
-- 敘述型文檔（白皮書、PRD）每種語言一個檔案：`<name>.<lang>.md`。
-- 規格型文檔採用段落級雙語，繁中在前；表格欄位雙語。工作記錄與衝突日誌可使用單語，但欄位名維持英文。
-- Agent 與 skill 的名稱和 frontmatter 使用英文；操作規程可雙語。
-- 新增語種時加入本表，並為白皮書和 PRD 建立對應語言版本。
-- 古籍引文不轉簡體，也不統一異體。
+- Narrative project-level documents (Whitepaper, PRD, Project Plan, Audit Reports) ship as bilingual file pairs: `<name>.en.md` (primary) and `<name>.zh-Hant.md` (Traditional Chinese).
+- Specification-level project documents (`README.md`, `docs/README.md`, `docs/roadmap.md`, `docs/conventions.md`) are English-first bilingual (`English` followed by `繁體中文`). Working records and conflict logs inside a corpus sub-project follow that corpus's source language while keeping English JSON/JSONL keys.
+- Agent and skill identifiers and YAML frontmatter are always in English.
+- Ancient source quotations are never simplified or silently normalized across variants.
 
 ## 2. 編號 / Identifiers
 

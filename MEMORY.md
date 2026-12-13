@@ -33,7 +33,11 @@
 - `audit_bearings.py` 已全面覆蓋 **26/26 條語義站位鏈（純網格盲區 0/26，單一真相源 `specs/{slug}-map.json` `fit_coords`）**；`beici2`/`dongci1`/`xici2`/`xici3` 之既登記結構性方位張力（`F-0017`/`F-0025`）透明列於 `specs/{slug}.json` `deviations` 待發起人終審。
 - `review/` 僅存 `undirected-review.json`；`ledgers/` 存 `cross-entry-links.jsonl`、`working-order-overrides.jsonl`、`variant-overrides.jsonl`（及後續人工覆核 `review-decisions.jsonl`）。
 
-## 4. 下一步
+## 4. 下一步（依 `docs/project-plan.en.md` / `docs/project-plan.zh-Hant.md` 按發起人指導逐步推進）
 
-- 發起人終審覆核全部適配與裁決（使用 Web App 覆核標記＋`apply_review.py` 寫入帳本）。
-- 針對 17 條純網格鏈（特別是 `beici2`、`dongci1`、`xici3` 積石）之方位張力做後續專項裁決。
+- **語言規範（2026-12-13 確認）**：項目頂層與共用文檔採**英文為主語言（Primary）＋繁體中文對照**（`*.en.md` / `*.zh-Hant.md`）；書籍子項目（`projects/<corpus>/`）採**古籍原語言**（如《山海經》子項目配套全面使用繁體中文）。
+- 全項目下一階段指導計劃已歸檔於 `docs/project-plan.en.md`（主）與 `docs/project-plan.zh-Hant.md`（Phase 0–4，當前均為待啟動狀態，待發起人確認後按階段推進）：
+  - **Phase 0**：發起人終審 Top 12 與 `M-01..M-09`（經 Web App `review.html` ＋ `apply_review.py` 寫入 `ledgers/review-decisions.jsonl`）及關鍵實質異文校勘。
+  - **Phase 1**：接入離線高程／流域、全新世海平面、古生物／礦產／碳十四遺址並建置 `audit_hydrology.py` 與 `audit_biogeography.py`。
+  - **Phase 2**：Web App 宏觀對立方案切換器、寫實等高線／礦產／遺址圖層與靜態發布。
+  - **Phase 3**：接入第二部 4000–1000 BCE 同期古籍（按該古籍原語言配套：殷墟甲骨文／兩河地理／古埃及邦特三選一）進行跨文獻三角驗證。

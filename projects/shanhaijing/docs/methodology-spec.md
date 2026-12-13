@@ -169,4 +169,4 @@
 
 ## 8. 目前狀態（2026-12-12 更新）/ Current state
 
-全 18 卷適配包、4000–1000 BCE 時代世界庫（含 `sites.jsonl` 與 `palaeo-coast.json`）、KG v1（4,348 節點／1,316 邊／13,257 屬性）、46 張 SVG 地圖、`draft-v1/v2`（114 張本地配圖）、首輪六路紅隊審查、嚴格走向重校準及 Web App 均已建成並通過 `check_all.py` 回歸。全部映射維持 `proposed_pending_review`，待發起人終審覆核；詳見 `docs/audit-report-2026-12.md`。
+全 18 卷適配包、4000–1000 BCE 時代世界庫（含 `sites.jsonl` 與 `palaeo-coast.json`）、KG v1（4,348 節點／1,316 邊／13,257 屬性）、46 張 SVG 地圖、`draft-v1/v2`（114 張本地配圖）、首輪六路紅隊審查、嚴格走向重校準及 Web App 均已建成並通過 `check_all.py` 回歸。全部映射維持 `proposed_pending_review`，待發起人終審覆核；詳見 `docs/audit-report-2026-12.zh-Hant.md`。

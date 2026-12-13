@@ -1,14 +1,18 @@
-# 文檔索引 / Documentation Index
+# Documentation Index / 文檔索引
 
-| 文件 / Doc | 繁中 | English |
+> **Language Policy**: Top-level Mythos documentation is bilingual with **English as primary** (`*.en.md` + `*.zh-Hant.md`). Each book sub-project (`projects/<corpus>/`) uses the source language of that ancient text (e.g., Traditional Chinese for Shanhaijing). See [conventions.md](conventions.md).
+
+| Document / 文件 | English (Primary) | 繁體中文 |
 |---|---|---|
-| 白皮書 / Whitepaper | [whitepaper.zh-Hant.md](whitepaper.zh-Hant.md) | [whitepaper.en.md](whitepaper.en.md) |
-| 產品需求 / PRD | [prd.zh-Hant.md](prd.zh-Hant.md) | [prd.en.md](prd.en.md) |
-| 研究框架 / Research framework | [research-framework.md](research-framework.md)（雙語 / bilingual） | ← |
-| 架構與代理 / Architecture & agents | [architecture.md](architecture.md)（雙語） | ← |
-| 規範 / Conventions | [conventions.md](conventions.md)（雙語） | ← |
-| 詞彙表 / Glossary | [glossary.md](glossary.md)（雙語） | ← |
-| 路線圖 / Roadmap | [roadmap.md](roadmap.md)（雙語） | ← |
-| 項目清理與方法決策 / Cleanup & method decisions | [project-review.md](project-review.md)（D01–D29 已裁決 / decided） | ← |
+| Project Guidance Plan / 項目指導與推進計劃 | [project-plan.en.md](project-plan.en.md) | [project-plan.zh-Hant.md](project-plan.zh-Hant.md) |
+| Roadmap / 路線圖 | [roadmap.md](roadmap.md) (bilingual) | → |
+| Whitepaper / 白皮書 | [whitepaper.en.md](whitepaper.en.md) | [whitepaper.zh-Hant.md](whitepaper.zh-Hant.md) |
+| Product Requirements / 產品需求 (PRD) | [prd.en.md](prd.en.md) | [prd.zh-Hant.md](prd.zh-Hant.md) |
+| Research Framework / 研究框架 | [research-framework.md](research-framework.md) (bilingual) | → |
+| Architecture & Agents / 架構與代理 | [architecture.md](architecture.md) (bilingual) | → |
+| Conventions / 規範 | [conventions.md](conventions.md) (bilingual) | → |
+| Glossary / 詞彙表 | [glossary.md](glossary.md) (bilingual) | → |
+| 2026-12 Audit Report / 審閱與更新報告 | [audit-report-2026-12.en.md](audit-report-2026-12.en.md) | [audit-report-2026-12.zh-Hant.md](audit-report-2026-12.zh-Hant.md) |
+| Cleanup & Method Decisions / 清理與方法決策 | [project-review.md](project-review.md) (D01–D29 decided) | → |
 
-子項目 / Sub-projects: [山海經 Shanhaijing](../projects/shanhaijing/README.md)
+Sub-projects / 子項目: [Shanhaijing 《山海經》 (Traditional Chinese)](../projects/shanhaijing/README.md)
