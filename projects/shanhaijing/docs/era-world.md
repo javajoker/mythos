@@ -24,7 +24,7 @@
 1. 每個文本實體至少三個候選、至少兩個大區；候選卡先於評分建立並凍結版本，修改須記錄原因與雜湊。
 2. 未確認候選可作 `initialization` 錨點，提供正向或反向搜索的起始坐標；它沒有證據優先權，可校準、替換或否決。
 3. 如有多個具支持條目的錨點，可共同初始化並在後續推理中聯合校準，不得讓單一錨點鎖定全書。
-4. 最終觀察原點由多個可共同確認的地標及其關係反推；只有經迭代驗證的錨點才進入共識並以穩定 ID 寫入 `anchors.jsonl`。
+4. 最終觀察原點由多個可共同確認的地標及其關係反推；經裁決的錨點統一記錄於 `findings/adjudication-rec-*.md`、`findings/conflict-resolutions.md` 與 `specs/<slug>-map.json` `fit_coords`（早期獨立 `anchors.jsonl` 已廢止）。
 5. 初始化與共識狀態必須分開記錄；每次校準保留歷史、反向證據和替換理由。
 
 ## 4. 比例尺與古環境 / Scale and reverse reconstruction
@@ -34,14 +34,11 @@
 - 古海岸與河道必須來自獨立古地理資料。
 - 只有經獨立驗證的文本對應才能用於古環境反推；反推結果不得循環證明原對應。
 
-## 5. 目前資料與缺口 / Current data and gaps
+## 5. 目前資料現況與後續演進（2026-12-13 更新）
 
-現有 `regions`、`region-properties`、`waters-era`、`fauna-era`、`cultures-era`、`courses` 與 `coastlines-present` 是種子資料，部分沿用現代世界資訊，尚未全部轉換成窗口內狀態。
+`projects/shanhaijing/data/era/` 已完成首輪 4000–1000 BCE 時代窗口標準化（詳見 [data/era/README.md](../data/era/README.md)）：
+- 結構化時代資料表（全表含 `from/to/state/source`，零未定義區域碼）：`regions.jsonl`（41）、`region-properties.jsonl`（38）、`waters-era.jsonl`（308）、`courses.jsonl`（55）、`fauna-era.jsonl`（158）、`cultures-era.jsonl`（63）、`sites.jsonl`（24）；
+- 古地理與離線底圖：`palaeo-coast.json`（9 組全新世古環境特徵）與 `world-basemap-ne.json`（Natural Earth 50m 寫實矢量底圖，含 328 閉合陸地含舟山群島、275 湖泊、367 河流與地形暈渲；原簡化 `coastlines-present.json` 已淘汰移除）；
+- 窗口外參照與晚出層一律顯式標為 `out_of_window_reference` 或 `later_stratum`，不作 4000–1000 BCE 定位證據。
 
-尚需完成：
-
-- 為每筆資料補齊 `from`、`to`、`state`、當時屬性與一般性來源；
-- 移除窗口外出現的事物，保留窗口內可見的遺跡並標明狀態；
-- 新建 `sites.jsonl` 與約前 2500 年代表時點的 `palaeo-coast.json`；
-- 補齊對立候選並審查各地區資料詳度；
-- 在有效圖譜形成前，不生成新的「時代地圖」。
+後續擴充（DEM/HydroSHEDS 高程與流域、ICE-6G 全新世海平面、PBDB/Neotoma 古生物、USGS MRDS 礦產、p3k14c 120+ 考古遺址）規劃於 [docs/project-plan.zh-Hant.md](../../../docs/project-plan.zh-Hant.md) Phase 1。

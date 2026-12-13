@@ -54,15 +54,16 @@ The authoritative details are `docs/research-framework.md` and `projects/shanhai
 - **Era World Base (`projects/shanhaijing/data/era/`)**: Upgraded to 4000–1000 BCE schema (`from/to/state/source`, 0 undefined region codes; `waters-era` 308, `fauna-era` 158, `cultures-era` 63, `sites` 24, `palaeo-coast.json` 9 Holocene features, offline realistic basemap `world-basemap-ne.json` with 328 land polygons incl. Zhoushan Archipelago & 367 rivers).
 - **Adaptation, Audits & KG v1**: All 26 Mountain Classic sub-packages + 13 Framework Book packages unified onto Single Source of Truth (`specs/<slug>-map.json` `fit_coords`, **26/26 semantic chains**, `audit_bearings.py --strict-b` A/B layers 0 violations), with `F-0025` (17-chain bearing audit), `F-0026` (full domain metadata audit), and `F-0027` (true-mileage onshore re-anchoring of `nanci3` & Zhongshan 12 chains) closed (41 research dossiers). KG v1 = **4,348 nodes / 4,620 mentions / 1,316 edges / 13,257 attributes**.
 - **Deliverables & Webapp**: `deliverables/draft-v1/` (18 books), `deliverables/draft-v2/` (18 vernacular books, 114 unique images, 0 broken/orphan links), 46 offline realistic SVG maps (SHA256-synced to `webapp/maps/`), `projects/shanhaijing/webapp/` (150× zoom, sub-chain focus/isolate, KG 18-book shards, timelapse 18 waters / 8 fauna, Top 12 founder review pack). All mappings remain `proposed_pending_review` pending initiator final confirmation.
-- **Regression command**: `python3 tools/shj/check_all.py --with-webapp && python3 tools/shj/audit_bearings.py --strict-b`.
+- **Regression command**: `python3 tools/shj/check_all.py --with-webapp` (already runs `audit_bearings.py --strict-b` internally along with full KG assembly, ontology validation, 46 SVG renders, `draft-v1` rebuild, Web App export, and `webapp/check_refs.py`).
 
 ## Layout
 
 - `MEMORY.md`: current verified status and next actions, not a repository of conclusions.
+- `.claude/`: corpus-agnostic shared agents (6) & skills (8). Corpus-specific agents & skills live under `projects/<corpus>/.claude/` (e.g., `projects/shanhaijing/.claude/` holds 3 SHJ agents & 4 SHJ skills).
 - `docs/`: common framework, conventions, architecture, roadmap, decision record, [2026-12 audit report](docs/audit-report-2026-12.en.md) ([繁中](docs/audit-report-2026-12.zh-Hant.md)), and [project guidance plan](docs/project-plan.en.md) ([繁中](docs/project-plan.zh-Hant.md)) (Phase 0–4).
 - `reference/<corpus>/`: source snapshots, manifest, entries and clean reading text.
-- `projects/<corpus>/docs/`: corpus specification, data model, tasks and review logs.
+- `projects/<corpus>/docs/`: corpus specification, data model, tasks (incl. merged delivery checklist) and review logs.
 - `projects/<corpus>/data/`: era base, ontology and derived text/era/KG records.
-- `projects/<corpus>/deliverables/`: future draft versions.
+- `projects/<corpus>/deliverables/`: draft versions (`draft-v1/` structured, `draft-v2/` vernacular illustrated).
 - `projects/<corpus>/findings/`: findings and LLM conflict-resolution log.
-- `tools/<corpus>/`: standard-library text and validation tools.
+- `tools/<corpus>/`: standard-library text, KG, map, audit, and export tools (26 active `.py` scripts for SHJ).

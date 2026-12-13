@@ -31,7 +31,7 @@ description: Runbook for producing and recalibrating a Shanhaijing Five Mountain
 ## 交付前必過校驗
 
 ```bash
-python3 tools/shj/check_all.py --with-webapp && python3 tools/shj/audit_bearings.py --strict-b
+python3 tools/shj/check_all.py --with-webapp
 ```
 
 確認：KG 全層與 `kg_validate` 通過、`audit_bearings.py --strict-b` 達成 **26/26 語義站位鏈且 A/B 層 0 違背**、46 張 SVG 良構且 `overflow: none`（並與 `webapp/maps/` SHA256 一致）、JSONL 全合法、`webapp/check_refs.py` 通過、`git diff --check` 無誤後提交。

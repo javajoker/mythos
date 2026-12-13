@@ -50,8 +50,8 @@ def main():
         step("apply_review_ledger", ["python3", "tools/shj/apply_review.py", "--apply-ledger"])
     step("kg_validate", ["python3", "-I", "tools/shj/kg_validate.py", "--require-graph"], grep_bad=r"ERROR")
 
-    # 2. 走向審計
-    step("audit_bearings", ["python3", "tools/shj/audit_bearings.py"])
+    # 2. 走向審計（嚴格 A+B 層全檢，26/26 fit_coords 單一真相源）
+    step("audit_bearings", ["python3", "tools/shj/audit_bearings.py", "--strict-b"])
 
     # 3. 地圖審計
     for f in sorted(f for f in g.glob(str(ADJ / "specs/*-map.json")) if not Path(f).name.startswith("book")):

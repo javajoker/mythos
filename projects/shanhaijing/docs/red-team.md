@@ -21,12 +21,15 @@
 15. **水體映射完整性**：452 個水體是否全部有候選與人工決定；共享水是否被錯誤拆分，改道、消亡、人工渠道與沼澤化是否被忽略。
 16. **語義指稱混淆**：昆侖之丘、昆侖、昆侖虛與西胡白玉山是否被錯誤合併；河、黑水、洋水等是否被強制對應成一條完整現代河道。
 
-## 目前狀態 / Current status（2026-12-12 更新）
+## 目前狀態 / Current status（2026-12-13 更新）
 
-- **2026-10-27 首輪六路紅隊完成**：報告見 `findings/red-team-{xici,zhongci,beici,dongci,nanci,framework}.md`；處置方案（`findings/red-team-responses.md`）與 14 項阻斷級挑戰（西 1／中 2／北 4／東 4／南 2／框架 2，含跨路重疊項「河」字與跨經同名）已形成 T-RT04–T-RT21 並於 2026-10-28/29 全數結案。
+- **2026-10-27 首輪六路紅隊完成**：報告見 `findings/red-team-{xici,zhongci,beici,dongci,nanci,framework}.md`；處置方案（`findings/red-team-responses.md`）與 14 項阻斷級挑戰已形成 T-RT04–T-RT21 並於 2026-10-28/29 全數結案。
 - **2026-10-29 走向合規審計**：9 鏈重校準＋北二腿錯位修復結案（`findings/AUDIT-2026-10-29-wuzang-route-compliance.md`）。
-- **2026-12-12 全項目深度審閱（第二輪綜合審計）**：完成工具/Agent/Skill 清理、5 鏈殘留舊址水體地標同步、古生物與古地理勘誤（F-0019 美國九帶犰狳撤銷、F-0017 阿斯旺 680 km 勘誤、F-0021 全新世洞庭湖沼與撤祠牲、ADJ-002 地面可視尺度與非洲濕潤期分層張力）、揭示 17 條純網格鏈方位盲區，詳見 [docs/audit-report-2026-12.zh-Hant.md](../../../docs/audit-report-2026-12.zh-Hant.md)。
-- 全部映射維持 `proposed_pending_review`，不繼承任何舊版「實證/定論」措辭，待項目發起人終審覆核。
+- **2026-12-12 第二輪全項目審閱**：完成工具／Agent／Skill 清理、5 鏈殘留舊址水體地標同步、古生物與古地理勘誤、離線 Natural Earth 50m 寫實地圖與 Web App 重構。
+- **2026-12-13 第三輪領域元數據與真實里程專項審計**：
+  - `F-0025`（17 鏈方位量化審計）、`F-0026`（全庫地理水文／動植物礦物古氣候／人文考古 §3.9 硬錯修復與 7 項宏觀對立方案 `M-01..M-07`）、`F-0027`（`nanci3` 落海與中山 12 鏈等距壓縮重錨至真實里程，`M-08..M-09`）；
+  - 26/26 條山經全面收斂至 `specs/<slug>-map.json` `fit_coords` 單一真相源，`audit_bearings.py --strict-b` 達成 **26/26 鏈 A/B 層 0 違背**，詳見 [docs/audit-report-2026-12.zh-Hant.md](../../../docs/audit-report-2026-12.zh-Hant.md)。
+- 全部映射維持 `proposed_pending_review`，不繼承任何舊版「實證/定論」措辭，待項目發起人依 [founder-priority-review.md](../review/founder-priority-review.md)（Top 12 ＋ `M-01..M-09`）終審覆核。
 
 ## 記錄格式 / Record format
 

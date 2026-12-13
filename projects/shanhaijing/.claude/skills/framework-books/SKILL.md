@@ -36,4 +36,4 @@ description: Runbook for adapting Shanhaijing Books 6–18 (海外/海內/大荒
 
 ## 入庫與回歸
 
-執行 `python3 tools/shj/check_all.py --with-webapp && python3 tools/shj/audit_bearings.py --strict-b`，確認 `kg_framework_build`、`kg_edges_build`、`kg_assoc_ded_build`、`kg_validate`、地圖無溢出、草稿零遺漏與 `webapp/check_refs.py` 全部通過。
+執行 `python3 tools/shj/check_all.py --with-webapp`（內建 `audit_bearings.py --strict-b`），確認 `kg_framework_build`、`kg_edges_build`、`kg_assoc_ded_build`、`kg_validate`、地圖無溢出、草稿零遺漏與 `webapp/check_refs.py` 全部通過。

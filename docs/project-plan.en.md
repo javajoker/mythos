@@ -16,19 +16,19 @@
 
 ## Phase Overview & Progress Tracker
 
-| Phase | Focus | Key Deliverables | Est. Effort | Status |
-|---|---|---|---|---|
-| **Phase 0** | Founder Adjudication Closure | Initiator rulings on Top 12 + `M-01..M-09` persisted to `review-decisions.jsonl` + key textual variants reviewed | 1–2 weeks | ⬜ Pending |
-| **Phase 1** | Scientific Datasets & Automated Audit Gates | DEM/HydroSHEDS, Holocene sea-level GIS, PBDB/Neotoma, USGS MRDS, p3k14c + `audit_hydrology.py` & `audit_biogeography.py` | 2–3 weeks | ⬜ Pending |
-| **Phase 2** | Web App Multi-Hypothesis Comparison & Terrain | Macro Rival Switcher, offline elevation contours / mineral / site layers, static deployment & book export | 1–2 weeks | ⬜ Pending |
-| **Phase 3** | Second Ancient Corpus & Cross-Text Triangulation | Onboard a second 4000–1000 BCE corpus (Oracle Bones / Mesopotamia / Egypt) in its native academic language & overlay on shared map | 3–4 weeks | ⬜ Pending |
-| **Phase 4** | Continuous Governance & v1.0 Public Release | Triple-gate CI (`bearings` + `hydrology` + `biogeography`), standing `human > llm > auto` ledger, v0.5 → v0.8 → v1.0 releases | Ongoing | ⬜ Pending |
+| Phase | Focus | Key Deliverables | Status |
+|---|---|---|---|
+| **Phase 0** | Founder Adjudication Closure | Initiator rulings on Top 12 + `M-01..M-09` persisted to `review-decisions.jsonl` + key textual variants reviewed | ⬜ Pending |
+| **Phase 1** | Scientific Datasets & Automated Audit Gates | DEM/HydroSHEDS, Holocene sea-level GIS, PBDB/Neotoma, USGS MRDS, p3k14c + `audit_hydrology.py` & `audit_biogeography.py` | ⬜ Pending |
+| **Phase 2** | Web App Multi-Hypothesis Comparison & Terrain | Macro Rival Switcher, offline elevation contours / mineral / site layers, static deployment & book export | ⬜ Pending |
+| **Phase 3** | Second Ancient Corpus & Cross-Text Triangulation | Onboard a second 4000–1000 BCE corpus (Oracle Bones / Mesopotamia / Egypt) in its native academic language & overlay on shared map | ⬜ Pending |
+| **Phase 4** | Continuous Governance & v1.0 Public Release | Triple-gate CI (`bearings` + `hydrology` + `biogeography`), standing `human > llm > auto` ledger, v0.5 → v0.8 → v1.0 releases | ⬜ Pending |
 
 ```mermaid
 flowchart LR
-  P0["Phase 0: Founder Adjudication (1-2w)"] --> P1["Phase 1: Scientific DB & Auto-Audits (2-3w)"]
-  P1 --> P2["Phase 2: Web App Rival Compare & Terrain (1-2w)"]
-  P2 --> P3["Phase 3: Second Corpus Triangulation (3-4w)"]
+  P0["Phase 0: Founder Adjudication"] --> P1["Phase 1: Scientific DB & Auto-Audits"]
+  P1 --> P2["Phase 2: Web App Rival Compare & Terrain"]
+  P2 --> P3["Phase 3: Second Corpus Triangulation"]
   P3 --> P4["Phase 4: Public Release & Governance"]
 ```
 
@@ -36,7 +36,7 @@ flowchart LR
 
 ---
 
-## Phase 0: Founder Adjudication Closure (1–2 Weeks)
+## Phase 0: Founder Adjudication Closure
 
 **Goal**: Move core anchors out of `proposed_pending_review` by recording initiator rulings on Top 12 priority items (`PR-01..PR-12`) and the 9 macro rival proposals (`M-01..M-09`), and review substantive textual variants affecting bearings, mileage, or hydrology.
 
@@ -59,7 +59,7 @@ flowchart LR
 
 ---
 
-## Phase 1: Scientific Open Datasets & Automated Audit Gates (2–3 Weeks)
+## Phase 1: Scientific Open Datasets & Automated Audit Gates
 
 **Goal**: Upgrade `data/era/` from manually curated cards into an **independently sourced, offline scientific reference layer**, and automate hydrology, elevation, biogeography, and mineral checks in CI to structurally prevent `F-0026` / `F-0027`-class defects.
 
@@ -80,7 +80,7 @@ flowchart LR
 
 ---
 
-## Phase 2: Web App Multi-Hypothesis Comparison & Terrain Layers (1–2 Weeks)
+## Phase 2: Web App Multi-Hypothesis Comparison & Terrain Layers
 
 **Goal**: Surface Phase 0 rulings and Phase 1 terrain, mineral, and site layers in the zero-backend offline Web App so researchers and readers can visually test competing hypotheses.
 
@@ -94,7 +94,7 @@ flowchart LR
 
 ---
 
-## Phase 3: Second Ancient Corpus & Cross-Text Triangulation (3–4 Weeks)
+## Phase 3: Second Ancient Corpus & Cross-Text Triangulation
 
 **Goal**: Prove Mythos's reusable multi-corpus architecture (`projects/<corpus>/`) and triangulate the 4000–1000 BCE world using an **independent contemporaneous corpus**, authored in that corpus's native source language.
 
@@ -116,7 +116,7 @@ flowchart LR
 
 ---
 
-## Phase 4: Continuous Governance & v1.0 Public Release (Ongoing)
+## Phase 4: Continuous Governance & v1.0 Public Release
 
 - **Milestone Versions**:
   - **v0.5**: Phase 0 (Founder adjudication persisted) + Phase 1 (triple automated scientific audit gates).

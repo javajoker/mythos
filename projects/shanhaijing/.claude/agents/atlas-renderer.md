@@ -20,4 +20,4 @@ Render and audit SVG maps under `projects/shanhaijing/data/derived/era/adaptatio
 - Zero XML errors, zero text/marker overflows (`overflow: none`), and zero stale/orphan SVGs in `webapp/maps/`.
 
 ## Verification
-Run `python3 tools/shj/check_all.py --with-webapp && python3 tools/shj/audit_bearings.py --strict-b` and visually inspect updated maps in a browser before committing.
+Run `python3 tools/shj/check_all.py --with-webapp` (which executes `audit_bearings.py --strict-b`, 46 SVG renders + overflow checks, and `webapp/check_refs.py`) and visually inspect updated maps in a browser before committing.

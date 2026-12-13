@@ -26,4 +26,4 @@ reference/<corpus>/
 tools/<corpus>/fetch_sources.py, ingest.py
 ```
 
-山海經實作：`tools/shj/fetch_sources.py`、`tools/shj/ingest.py`、`reference/shanhaijing/README.md`。
+各子項目之具體腳本路徑與快照清單見 `projects/<corpus>/README.md` 與 `reference/<corpus>/README.md`。

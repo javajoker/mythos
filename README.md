@@ -35,9 +35,9 @@ For Shanhaijing v1, geographic mentions in Books 6–18 reuse Five Mountain Clas
 |---|---|
 | [docs/](docs/README.md) | Framework, specs, architecture, conventions, roadmap, [project plan](docs/project-plan.en.md) & audit reports |
 | [reference/](reference/README.md) | Raw witness snapshots, SHA-256 manifest, structured entries & clean texts |
-| [projects/shanhaijing/](projects/shanhaijing/README.md) | Shanhaijing sub-project (Traditional Chinese): specs, ontology, era-world DB, adaptation packages, KG, drafts & Web App |
-| [tools/shj/](tools/shj) | Text collation, route/bearing audit, KG assembly, map rendering & Web App export tools |
-| [.claude/](.claude/) | Research agents & skills |
+| [projects/shanhaijing/](projects/shanhaijing/README.md) | Shanhaijing sub-project (Traditional Chinese): specs, ontology, era-world DB, adaptation packages, KG, drafts, Web App & SHJ-specific `.claude/` agents/skills |
+| [tools/shj/](tools/shj) | 26 active standard-library tools for collation, route/bearing audit, KG assembly, map rendering & Web App export |
+| [.claude/](.claude/) | Corpus-agnostic shared agents (6) & skills (8); corpus-specific agents/skills live inside `projects/<corpus>/.claude/` |
 
 ## Current Status (2026-12-13)
 

@@ -37,7 +37,7 @@
 
 ## 階段 4：交付
 
-- [ ] 掛載入口（項目 README 鏈接）
+- [x] 掛載入口（項目 README 鏈接）（`README.md` 與 `projects/shanhaijing/README.md` 已掛載）
 - [ ] 紅隊/覆核工作流（P2，可後置）
 
 ## 階段 5：交互深化（2026-10-29）
@@ -64,5 +64,11 @@
 - [x] `kg.html` 新增純離線 1-hop 放射狀 SVG 關係圖（點擊節點沿圖譜漫遊）
 - [x] `timelapse.html` 擴充至 18 古水體＋8 野生動物（補齊東亞古渤海/太湖/洞庭與揚子鱷/大鯢）並加入三時期自動播放按鈕
 - [x] 知識圖譜按卷分片（`graph-edges.json` ＋ 18 份 `graph-shards/book-NN.json/.js`），`kg.html` 與 `entity.html` 改按需載入
-- [x] `review.html` 內建發起人高優先待審核心議題（Top 10 快捷入口）對接 `F-0025`、`F-0007` 與 `review/founder-priority-review.md`
+- [x] `review.html` 內建發起人高優先待審核心議題（Top 12 快捷入口＋`M-01..M-09`）對接 `F-0025`、`F-0026`、`F-0027`、`F-0007` 與 `review/founder-priority-review.md`
 - [x] 建立 `.github/workflows/ci.yml` 自動回歸門禁
+
+## 階段 8：領域審計與真實里程重錨同步（2026-12-13）
+
+- [x] 離線底圖 `world-basemap-ne.json` 升級至 328 陸地多邊形（增補舟山群島 13 島）＋275 湖泊＋367 河流（增補中原/華南 8 條水系），同步 46 張靜態 SVG 與 Web App 底圖
+- [x] 同步 `F-0026` 領域元數據修訂與 `F-0027` 真實里程重錨（`nanci3` 13/13 落陸＋中山 12 鏈 197/197 落陸與真實里程展開）
+- [x] 互動地圖縮放上限提升至 `150×`，新增「單鏈聚焦／隔離」按鈕與本鏈站點實距列表，解決中山高密度站點重疊問題

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generic per-classic station grid builder (Zhongshan set).
+"""Generic Scheme ② per-classic station grid builder for all 26 Wuzang sub-classics.
 
 Reads a spec JSON: {"stations": [...], "legs": [[bearing_deg, li] or null...],
 "anchor": {"index": i, "lat": ..., "lon": ...}, "meta": {...}, "out": path}.

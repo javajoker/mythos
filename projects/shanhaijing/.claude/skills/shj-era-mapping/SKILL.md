@@ -27,7 +27,7 @@ description: Master orchestration runbook (v4.1) for the Shanhaijing sub-project
 ## 一鍵回歸命令
 
 ```bash
-python3 tools/shj/check_all.py --with-webapp && python3 tools/shj/audit_bearings.py --strict-b
+python3 tools/shj/check_all.py --with-webapp
 ```
 
 涵蓋：KG 全層組裝 → 人工覆核帳本回套（`apply_review.py --apply-ledger`）→ `kg_validate.py` → `audit_bearings.py --strict-b`（26/26 語義站位鏈全覆蓋，A/B 層 0 違背）→ 46 張寫實底圖 SVG 渲染與溢出審計 → `draft-v1` 重建 → JSONL/SVG/覆蓋零遺漏檢查 → `webapp_export.py`（含 `.js` 離線包、KG 18 卷分片與 SVG/配圖 SHA256 全量同步）→ `webapp/check_refs.py`。變更若影響地理或物產結論，須同步核對 `deliverables/draft-v2/` 與 `webapp/data/timelapse.json`。

@@ -1,23 +1,25 @@
 # 架構 v4 / Architecture v4
 
-> 2026-12-12（v4.1）· 對應研究框架 v4.1 與山海經規格 v4.1。
+> 2026-12-13（v4.1）· 對應研究框架 v4.1 與山海經規格 v4.1。
 
 ## 1. 分層 / Layers
 
 ```text
 reference/<corpus>/                 projects/<corpus>/
-  sources/<witness>/  原始快照        data/era/               時代世界種子與卡片
-  sources/manifest    快照雜湊        data/kg-ontology.json   語料專用本體（SHJ）
-  data/entries        穩定條目         data/derived/
-  text/               乾淨閱讀文本       working-text / collation / variants
-                                      stations / sections / era judgments
-                                      kg/ nodes·mentions·edges·attributes
-                                    deliverables/draft-vN/  草稿與交付
-                                    findings/               發現與 LLM 衝突日誌
+  sources/<witness>/  原始快照        .claude/                語料專屬 Agent 與 Skill
+  sources/manifest    快照雜湊        data/era/               時代世界種子與卡片
+  data/entries        穩定條目         data/kg-ontology.json   語料專用本體
+  text/               乾淨閱讀文本      data/derived/
+                                        working-text / collation / variants
+                                        stations / sections / era judgments
+                                        kg/ nodes·mentions·edges·attributes
+                                      ledgers/                人工與跨條目覆核帳本
+                                      deliverables/draft-vN/  草稿與交付
+                                      findings/               發現與 LLM 衝突日誌
+                                      webapp/                 離線互動檢視器
 
 tools/<corpus>/       可重現文本處理、結構校驗和計算
-.claude/agents/       通用研究角色與子項目主持
-.claude/skills/       可組合的操作規程
+.claude/              跨語料共用 Agent（6）與 Skill（8）
 docs/                 公共方法與規範，不含語料專用固定答案
 ```
 
@@ -65,23 +67,29 @@ docs/                 公共方法與規範，不含語料專用固定答案
 | `kg_validate.py` | 本體、schema、引用、類型及第一版地理約束校驗 |
 | `audit_bearings.py` | 五臧 26 鏈嚴格走向（A 層 `±22.5°`）、原文腿（B 層）與語義覆蓋（C 層）審計 |
 | `blind_pack.py` | 生成無名稱/無先驗盲測重判包（T-RT05） |
+| `basemap_ne.py` | 共用 Natural Earth 50m 寫實矢量底圖載入器（供全靜態 SVG 與 Web App 同源使用） |
 | `render_nanci_map.py` / `render_overview_map.py` / `build_shanjing_overview.py` | Spec 驅動子經圖、概要圖、補丁圖與全書總圖渲染（內置溢出審計） |
 | `draft_wuzang_build.py` | 結構版草稿 `draft-v1` 組裝（18 卷） |
-| `s2t_convert.py` | 語料域優先簡轉繁與簡體殘留檢查工具 |
 | `webapp_export.py` | 導出 Web App JSON/JS 離線包、圖譜索引、SVG 與配圖同步 |
-| `check_all.py` | 一鍵全量回歸腳本（支援 `--with-webapp` 連同 `webapp/check_refs.py` 一併驗證） |
+| `check_all.py` | 一鍵全量回歸腳本（內建 `audit_bearings.py --strict-b`；支援 `--with-webapp` 連同 `webapp/check_refs.py` 一併驗證） |
 
 語義候選生成、判斷、合併與草稿推理由 LLM agent 產生結構化記錄；不得以硬編碼腳本代替。
 
-## 5. Agent 與 skill / Catalogue（9 名 Agent · 12 個 Skill）
+## 5. Agent 與 skill / Catalogue（兩層拆分：共用 6+8 ／ 山海經專屬 3+4）
 
-- 主持：`shj-lead`；總控 runbook：`shj-era-mapping`。
+### 根目錄 `.claude/`（跨語料共用 · 6 名 Agent · 8 個 Skill）
+
 - 文本：`textual-critic`；`source-ingest`、`witness-collation`、`transmission-error-tolerance`。
 - 實體與圖譜：`entity-extractor`；`entity-graph-extraction`。
-- 時代世界：`era-world-curator`（合併原 `palaeo-geographer`＋`civilization-scout`）；`era-world-modelling`。
+- 時代世界：`era-world-curator`；`era-world-modelling`。
+- 語義與框架：`semantic-matcher`；`semantic-correlation-matching`、`observer-frame`。
+- 驗證與紅隊：`cross-validator`、`devils-advocate`；`graph-cross-validation`。
+
+### 子項目 `projects/shanhaijing/.claude/`（《山海經》專屬 · 3 名 Agent · 4 個 Skill）
+
+- 主持：`shj-lead`；總控 runbook：`shj-era-mapping`。
 - 適配與地圖：`classic-adapter`、`atlas-renderer`；`classic-adaptation`、`framework-books`。
-- 語義與框架：`semantic-matcher`；`semantic-correlation-matching`（整合原 `name-semantics`）、`observer-frame`。
-- 驗證、裁決與紅隊：`cross-validator`、`devils-advocate`；`graph-cross-validation`、`conflict-adjudication`。
+- 語料裁決級聯：`conflict-adjudication`。
 
 ## 6. 可重現與語義裁決 / Reproducibility and adjudication
 
