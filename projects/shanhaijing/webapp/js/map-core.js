@@ -140,6 +140,7 @@ const SHJMapCore = (() => {
         fill: '#476e8c', 'font-style': 'italic',
         opacity: isOcean ? 0.76 : 0.68,
         class: isOcean ? 'shj-label' : 'shj-label shj-lod-mid',
+        'data-prio': isOcean ? 9 : 4,
       });
       t.dataset.fs = fs;
       t.textContent = name;
@@ -176,6 +177,7 @@ const SHJMapCore = (() => {
         const t = el('text', {
           x: lx, y: ly, 'font-size': 11, 'text-anchor': 'middle',
           fill: st.stroke, class: 'shj-label shj-lod-mid shj-halo', 'pointer-events': 'none',
+          'data-prio': 4,
         });
         t.dataset.fs = 11;
         t.textContent = pf.name.split('（')[0];
@@ -272,8 +274,39 @@ const SHJMapCore = (() => {
       }
     }
 
+    function estCharUnits(str) {
+      let w = 0;
+      for (const ch of String(str || '')) {
+        const code = ch.codePointAt(0);
+        w += (code > 0x2e7f || (code >= 0x2190 && code <= 0x27bf)) ? 1.0 : 0.58;
+      }
+      return Math.max(1, w);
+    }
+
+    function isNodeVisible(node) {
+      let cur = node;
+      while (cur && cur !== vp) {
+        if (cur.style && cur.style.display === 'none') return false;
+        cur = cur.parentNode;
+      }
+      return true;
+    }
+
     function collect() {
       labelEls = [...vp.querySelectorAll('.shj-label')];
+      for (const t of labelEls) {
+        t._units = estCharUnits(t.textContent);
+        t._prio = parseFloat(t.dataset.prio || '5');
+        if (t.dataset.baseAnchor === undefined) {
+          t.dataset.baseAnchor = t.getAttribute('text-anchor') || 'start';
+        }
+        if (t.dataset.ax === undefined && t.dataset.origX === undefined) {
+          t.dataset.origX = t.getAttribute('x') || '0';
+          t.dataset.origY = t.getAttribute('y') || '0';
+        }
+      }
+      // 高優先級標籤優先排布，確保核心山站、路線與城市不被次要標籤擠掉
+      labelEls.sort((a, b) => b._prio - a._prio);
       iconEls = [...vp.querySelectorAll('.shj-icon')];
     }
 
@@ -281,26 +314,19 @@ const SHJMapCore = (() => {
       rafId = 0;
       vp.setAttribute('transform', `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
       const tier = scale >= 3.2 ? '2' : (scale >= 1.7 ? '1' : '0');
+      const tierNum = +tier;
       if (svg.getAttribute('data-zoom-tier') !== tier) svg.setAttribute('data-zoom-tier', tier);
-      // 縮放時字體隨放大平滑變大，並鎖定最小真實螢幕字號（12.5px）與合理上限（26px）
-      const { s: cssScale } = viewMetrics();
-      const pxToSvg = 1 / (scale * Math.max(0.35, cssScale));
+      // 縮放時字體隨放大平滑變大，並鎖定最小真實螢幕字號（12.5px）與上限（22px）
+      const { r: svgRect, s: cssScale, ox: viewOx, oy: viewOy } = viewMetrics();
+      const safeCss = Math.max(0.35, cssScale);
+      const pxToSvg = 1 / (scale * safeCss);
       const logZoom = Math.log2(Math.max(1, scale));
-      const textGrowth = Math.min(2.15, 1 + 0.30 * logZoom);
-      const iconGrowth = Math.min(1.65, 1 + 0.16 * logZoom);
+      const textGrowth = Math.min(1.85, 1 + 0.24 * logZoom);
+      const iconGrowth = Math.min(1.55, 1 + 0.14 * logZoom);
       const MIN_SCREEN_PX = 12.5;
-      const MAX_SCREEN_PX = 26;
-      for (const t of labelEls) {
-        const baseFs = parseFloat(t.dataset.fs) || 12;
-        const screenFs = Math.min(MAX_SCREEN_PX, Math.max(MIN_SCREEN_PX, baseFs * textGrowth));
-        t.style.fontSize = (screenFs * pxToSvg).toFixed(3) + 'px';
-        if (t.dataset.ax !== undefined) {
-          const ox = (parseFloat(t.dataset.ox) || 0) * iconGrowth * pxToSvg;
-          const oy = (parseFloat(t.dataset.oy) || 0) * iconGrowth * pxToSvg;
-          t.setAttribute('x', (parseFloat(t.dataset.ax) + ox).toFixed(2));
-          t.setAttribute('y', (parseFloat(t.dataset.ay) + oy).toFixed(2));
-        }
-      }
+      const MAX_SCREEN_PX = 22;
+
+      // 標記先更新大小
       for (const c of iconEls) {
         const baseR = parseFloat(c.dataset.base) * iconGrowth;
         if (c.tagName === 'circle') {
@@ -314,6 +340,94 @@ const SHJMapCore = (() => {
           c.setAttribute('height', s.toFixed(2));
         }
       }
+
+      // 螢幕空間即時避碰排布（高優先先放；錨點標籤自動嘗試 右/左/上/下 4 方向，仍重疊則自動避讓）
+      const placed = []; // [x0, y0, x1, y1] in screen px relative to svg
+      const PAD = 3.5;
+      const vw = svgRect.width || 1200;
+      const vh = svgRect.height || 700;
+      function collides(x0, y0, x1, y1) {
+        for (let i = 0; i < placed.length; i++) {
+          const b = placed[i];
+          if (x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) return true;
+        }
+        return false;
+      }
+
+      for (const t of labelEls) {
+        // 跳過 LOD 隱藏或圖層關閉的標籤
+        if (tierNum === 0 && (t.classList.contains('shj-lod-mid') || t.classList.contains('shj-lod-detail'))) continue;
+        if (tierNum === 1 && t.classList.contains('shj-lod-detail')) continue;
+        if (!isNodeVisible(t)) continue;
+
+        const baseFs = parseFloat(t.dataset.fs) || 12;
+        const screenFs = Math.min(MAX_SCREEN_PX, Math.max(MIN_SCREEN_PX, baseFs * textGrowth));
+        const textW = t._units * screenFs;
+        const textH = screenFs * 1.15;
+        t.style.fontSize = (screenFs * pxToSvg).toFixed(3) + 'px';
+
+        const hasAnchor = t.dataset.ax !== undefined;
+        const ax = hasAnchor ? parseFloat(t.dataset.ax) : parseFloat(t.dataset.origX || t.getAttribute('x') || '0');
+        const ay = hasAnchor ? parseFloat(t.dataset.ay) : parseFloat(t.dataset.origY || t.getAttribute('y') || '0');
+        const scrX = (ax * scale + tx) * safeCss + viewOx;
+        const scrY = (ay * scale + ty) * safeCss + viewOy;
+
+        // 離屏裁切（不佔用碰撞清單）
+        if (scrX + textW < -40 || scrX - textW > vw + 40 || scrY < -40 || scrY > vh + 40) {
+          t.style.visibility = 'hidden';
+          continue;
+        }
+
+        let placedOk = false;
+        if (hasAnchor && t.dataset.baseAnchor !== 'middle') {
+          const oxPx = Math.abs(parseFloat(t.dataset.ox) || 7.5) * iconGrowth;
+          const oyPx = (parseFloat(t.dataset.oy) || 4) * iconGrowth;
+          // 依序嘗試：右、左、上、下 4 個候選方位
+          const slots = [
+            { dx: oxPx, dy: oyPx, anchor: 'start', bx0: scrX + oxPx, by0: scrY + oyPx - textH * 0.85 },
+            { dx: -oxPx, dy: oyPx, anchor: 'end', bx0: scrX - oxPx - textW, by0: scrY + oyPx - textH * 0.85 },
+            { dx: 0, dy: -(oxPx + 3), anchor: 'middle', bx0: scrX - textW / 2, by0: scrY - oxPx - 3 - textH * 0.85 },
+            { dx: 0, dy: oxPx + textH * 0.85, anchor: 'middle', bx0: scrX - textW / 2, by0: scrY + oxPx },
+          ];
+          for (const sl of slots) {
+            const x0 = sl.bx0 - PAD, y0 = sl.by0 - PAD, x1 = sl.bx0 + textW + PAD, y1 = sl.by0 + textH + PAD;
+            if (!collides(x0, y0, x1, y1)) {
+              placed.push([x0, y0, x1, y1]);
+              t.setAttribute('text-anchor', sl.anchor);
+              t.setAttribute('x', (ax + sl.dx * pxToSvg).toFixed(2));
+              t.setAttribute('y', (ay + sl.dy * pxToSvg).toFixed(2));
+              t.style.visibility = '';
+              placedOk = true;
+              break;
+            }
+          }
+        } else {
+          // 居中或自由注記（先試原位，碰撞則嘗試微上／微下，再碰撞則避讓）
+          const baseAnchor = t.dataset.baseAnchor;
+          const baseOx = hasAnchor ? (parseFloat(t.dataset.ox) || 0) * iconGrowth : 0;
+          const baseOy = hasAnchor ? (parseFloat(t.dataset.oy) || 0) * iconGrowth : 0;
+          const shifts = [0, -(textH + 4), textH + 4];
+          for (const dyExtra of shifts) {
+            const cx = scrX + baseOx;
+            const cy = scrY + baseOy + dyExtra;
+            const bx0 = baseAnchor === 'middle' ? cx - textW / 2 : (baseAnchor === 'end' ? cx - textW : cx);
+            const by0 = cy - textH * 0.85;
+            const x0 = bx0 - PAD, y0 = by0 - PAD, x1 = bx0 + textW + PAD, y1 = by0 + textH + PAD;
+            if (!collides(x0, y0, x1, y1)) {
+              placed.push([x0, y0, x1, y1]);
+              t.setAttribute('x', (ax + baseOx * pxToSvg).toFixed(2));
+              t.setAttribute('y', (ay + (baseOy + dyExtra) * pxToSvg).toFixed(2));
+              t.style.visibility = '';
+              placedOk = true;
+              break;
+            }
+          }
+        }
+        if (!placedOk) {
+          t.style.visibility = 'hidden';
+        }
+      }
+
       updateScaleBar();
       drawGrid();
     }

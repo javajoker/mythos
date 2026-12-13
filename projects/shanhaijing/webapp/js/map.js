@@ -118,11 +118,12 @@ const SHJMap = (() => {
             class: 'shj-icon', 'data-base': 2.0,
           }));
         }
-        // 縮放進入精細層級（tier 2）時顯示各站山名（螢幕等距偏移，不隨縮放拉遠）
+        // 縮放進入精細層級（tier 2）時顯示各站山名（螢幕等距偏移＋四向自動避碰）
         const stLbl = el('text', {
           x: x + 7.5, y: y + 4, 'font-size': 12.5, fill: '#2b2620', 'font-weight': '600',
           class: 'shj-label shj-lod-detail shj-halo', 'pointer-events': 'none',
           'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 7.5, 'data-oy': 4,
+          'data-prio': isAnchor ? 8 : 6,
         });
         stLbl.dataset.fs = 12.5;
         stLbl.textContent = p.n;
@@ -146,6 +147,7 @@ const SHJMap = (() => {
         x: lx, y: ly - 9, 'font-size': 12.5, fill: c.color, 'font-weight': '700',
         'text-anchor': 'middle', class: 'shj-label shj-chain-tag shj-lod-mid', 'pointer-events': 'none',
         'data-ax': lx.toFixed(2), 'data-ay': ly.toFixed(2), 'data-ox': 0, 'data-oy': -9,
+        'data-prio': 8,
       });
       t.dataset.fs = 12.5;
       t.textContent = shortTag;
@@ -183,6 +185,7 @@ const SHJMap = (() => {
           x: x + 7.5, y: y + 4, 'font-size': 12, fill: '#2b2620',
           class: 'shj-label shj-lod-mid shj-halo', 'pointer-events': 'none',
           'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 7.5, 'data-oy': 4,
+          'data-prio': pt.status === 'mapped' ? 6 : 4.5,
         });
         t.dataset.fs = 12;
         t.textContent = pt.name;
@@ -192,6 +195,7 @@ const SHJMap = (() => {
           x: x + 7.5, y: y + 4, 'font-size': 11.5, fill: '#35312b',
           class: 'shj-label shj-lod-detail shj-halo', 'pointer-events': 'none',
           'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 7.5, 'data-oy': 4,
+          'data-prio': pt.status === 'mapped' ? 5 : 3,
         });
         t.dataset.fs = 11.5;
         t.textContent = pt.name;
@@ -217,6 +221,7 @@ const SHJMap = (() => {
         x: x + 6.5, y: y - 4, 'font-size': 11.5, fill: '#3b464f',
         class: 'shj-label shj-modern-lbl', 'pointer-events': 'none',
         'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 6.5, 'data-oy': -4,
+        'data-prio': 7,
       });
       t.dataset.fs = 11.5;
       t.textContent = name;
@@ -229,6 +234,7 @@ const SHJMap = (() => {
       const t = el('text', {
         x, y, 'font-size': 11.5, fill: color || '#444', 'font-weight': '600',
         class: 'shj-label shj-annot-lbl', 'pointer-events': 'none',
+        'data-prio': 8.5,
       });
       t.dataset.fs = 11.5;
       t.textContent = text;
@@ -326,6 +332,7 @@ const SHJMap = (() => {
       setLayer(name, on) {
         layerState[name] = !!on;
         if (layers[name]) layers[name].style.display = on ? '' : 'none';
+        eng.applyImmediate();
       },
       setBookFilter(book) {
         filterState.book = book || '';
@@ -340,6 +347,9 @@ const SHJMap = (() => {
             if (c.book === filterState.book) c.points.forEach(p => pts.push([p.lon, p.lat]));
           }
           if (pts.length) eng.focusBounds(pts, 1.35);
+          else eng.applyImmediate();
+        } else {
+          eng.applyImmediate();
         }
       },
       setPointStatusFilter(mode) {
@@ -347,6 +357,7 @@ const SHJMap = (() => {
         for (const pg of pointGroups) {
           pg.el.style.display = pointMatchesFilter(pg.status) ? '' : 'none';
         }
+        eng.applyImmediate();
       },
       focusStation(slug, idx, openCard) {
         const c = chainIndex.get(slug);

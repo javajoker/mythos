@@ -54,7 +54,7 @@ const SHJTimelapse = (() => {
       }));
       const t = el('text', {
         x: x + 6.5, y: y - 4, 'font-size': 11.5, fill: '#3b464f', class: 'shj-label shj-halo', 'pointer-events': 'none',
-        'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 6.5, 'data-oy': -4,
+        'data-ax': x.toFixed(2), 'data-ay': y.toFixed(2), 'data-ox': 6.5, 'data-oy': -4, 'data-prio': 5,
       });
       t.dataset.fs = 11.5;
       t.textContent = name;
@@ -218,6 +218,7 @@ const SHJTimelapse = (() => {
           renderPeriod();
         } else if (layers[name]) {
           layers[name].style.display = on ? '' : 'none';
+          eng.applyImmediate();
         }
       },
       reset() { eng.reset(); },
