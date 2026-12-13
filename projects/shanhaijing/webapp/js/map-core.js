@@ -243,13 +243,14 @@ const SHJMapCore = (() => {
       const lonStep = [1, 2, 5, 10, 15, 30, 45].find(st => st * pxPerLon >= 78) || 45;
       const latStep = [1, 2, 5, 10, 15, 30].find(st => st * pxPerLat >= 64) || 30;
       gridOv.innerHTML = '';
+      const gridFs = (12 / Math.max(0.45, cssScale)).toFixed(2);
       for (let d = Math.ceil(dLon0 / lonStep) * lonStep; d <= dLon1; d += lonStep) {
         const wx = (d - win.lon0) / (win.lon1 - win.lon0) * W;
         const sx = wx * scale + tx;
         if (sx < -5 || sx > W + 5) continue;
         gridOv.appendChild(el('line', { x1: sx, y1: 0, x2: sx, y2: H, stroke: '#9ab1c2', 'stroke-width': 0.55, opacity: 0.45 }));
         const trueLon = d > 180 ? d - 360 : d;
-        const t = el('text', { x: sx + 4, y: H - 6, 'font-size': 10.5, fill: '#4e6373' });
+        const t = el('text', { x: sx + 4, y: H - 6, 'font-size': gridFs, fill: '#4e6373' });
         t.textContent = trueLon === 0 ? '0°' : `${Math.abs(trueLon)}°${trueLon < 0 ? 'W' : 'E'}`;
         gridOv.appendChild(t);
       }
@@ -265,7 +266,7 @@ const SHJMapCore = (() => {
           'stroke-dasharray': isEq ? '4,3' : 'none',
           opacity: isEq ? 0.65 : 0.45,
         }));
-        const t = el('text', { x: 4, y: sy - 3, 'font-size': 10.5, fill: '#4e6373' });
+        const t = el('text', { x: 4, y: sy - 3, 'font-size': gridFs, fill: '#4e6373' });
         t.textContent = lat === 0 ? '赤道 0°' : `${Math.abs(lat)}°${lat < 0 ? 'S' : 'N'}`;
         gridOv.appendChild(t);
       }
@@ -281,27 +282,36 @@ const SHJMapCore = (() => {
       vp.setAttribute('transform', `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
       const tier = scale >= 3.2 ? '2' : (scale >= 1.7 ? '1' : '0');
       if (svg.getAttribute('data-zoom-tier') !== tier) svg.setAttribute('data-zoom-tier', tier);
-      // 補償容器 cssScale，讓字號與偏移在不同螢幕寬度都保持清晰一致的真實 CSS 像素
+      // 縮放時字體隨放大平滑變大，並鎖定最小真實螢幕字號（12.5px）與合理上限（26px）
       const { s: cssScale } = viewMetrics();
-      const effScale = scale * Math.max(0.72, Math.min(1.15, cssScale));
+      const pxToSvg = 1 / (scale * Math.max(0.35, cssScale));
+      const logZoom = Math.log2(Math.max(1, scale));
+      const textGrowth = Math.min(2.15, 1 + 0.30 * logZoom);
+      const iconGrowth = Math.min(1.65, 1 + 0.16 * logZoom);
+      const MIN_SCREEN_PX = 12.5;
+      const MAX_SCREEN_PX = 26;
       for (const t of labelEls) {
-        t.style.fontSize = (parseFloat(t.dataset.fs) / effScale) + 'px';
+        const baseFs = parseFloat(t.dataset.fs) || 12;
+        const screenFs = Math.min(MAX_SCREEN_PX, Math.max(MIN_SCREEN_PX, baseFs * textGrowth));
+        t.style.fontSize = (screenFs * pxToSvg).toFixed(3) + 'px';
         if (t.dataset.ax !== undefined) {
-          t.setAttribute('x', (parseFloat(t.dataset.ax) + (parseFloat(t.dataset.ox) || 0) / effScale).toFixed(2));
-          t.setAttribute('y', (parseFloat(t.dataset.ay) + (parseFloat(t.dataset.oy) || 0) / effScale).toFixed(2));
+          const ox = (parseFloat(t.dataset.ox) || 0) * iconGrowth * pxToSvg;
+          const oy = (parseFloat(t.dataset.oy) || 0) * iconGrowth * pxToSvg;
+          t.setAttribute('x', (parseFloat(t.dataset.ax) + ox).toFixed(2));
+          t.setAttribute('y', (parseFloat(t.dataset.ay) + oy).toFixed(2));
         }
       }
       for (const c of iconEls) {
-        const baseR = parseFloat(c.dataset.base);
+        const baseR = parseFloat(c.dataset.base) * iconGrowth;
         if (c.tagName === 'circle') {
-          c.setAttribute('r', baseR / scale);
+          c.setAttribute('r', (baseR * pxToSvg).toFixed(3));
         } else if (c.tagName === 'rect') {
-          const s = baseR / scale;
+          const s = baseR * pxToSvg;
           const cx = parseFloat(c.dataset.cx), cy = parseFloat(c.dataset.cy);
-          c.setAttribute('x', cx - s / 2);
-          c.setAttribute('y', cy - s / 2);
-          c.setAttribute('width', s);
-          c.setAttribute('height', s);
+          c.setAttribute('x', (cx - s / 2).toFixed(2));
+          c.setAttribute('y', (cy - s / 2).toFixed(2));
+          c.setAttribute('width', s.toFixed(2));
+          c.setAttribute('height', s.toFixed(2));
         }
       }
       updateScaleBar();
